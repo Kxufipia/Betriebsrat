@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  BookOpen,
   Building2,
   CheckCheck,
   CheckCircle2,
   Download,
   FileDown,
   FileText,
-  Filter,
+  Flame,
   Info,
   Moon,
   Printer,
@@ -16,10 +17,12 @@ import {
   Search,
   Sparkles,
   Sun,
+  Tag,
   Trash2,
   X,
 } from 'lucide-react';
 import type { CourtLevel, PipelineMeta, RelevanceLevel, Ruling } from './types';
+import { FilterSelect } from './components/FilterSelect';
 import { RulingCard } from './components/RulingCard';
 import { RulingDrawer } from './components/RulingDrawer';
 import {
@@ -617,113 +620,131 @@ export default function App() {
 
         {/* Search & Filter Controls */}
         <section className="mb-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          {/* Row 1: Search */}
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Suche nach Thema, Branche (z. B. Callcenter, Retail), Aktenzeichen, § 87 BetrVG, Kündigung ..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-500 dark:focus:bg-slate-950 dark:focus:ring-indigo-900/50"
-            />
-          </div>
-
-          {/* Row 2: Dropdown Filters */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-              <Filter className="h-3.5 w-3.5" />
+          {/* Row 1: Search + Reset */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Suche nach Thema, Branche (z. B. Callcenter, Retail), Aktenzeichen, § 87 BetrVG, Kündigung ..."
+                className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/90 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700/90 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600 dark:focus:border-indigo-500 dark:focus:bg-slate-950 dark:focus:ring-indigo-500/30"
+              />
             </div>
-
-            <select
-              value={courtFilter}
-              onChange={(e) => setCourtFilter(e.target.value as CourtFilterValue)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-              aria-label="Gerichtsebene filtern"
-            >
-              <option value="ALL">Alle Gerichte</option>
-              <option value="BAG">BAG ({stats.bag})</option>
-              <option value="LAG_ARBG">LAG & ArbG ({stats.lag + stats.arbg})</option>
-              <option value="LAG">Nur LAG ({stats.lag})</option>
-              <option value="ArbG">Nur ArbG ({stats.arbg})</option>
-              <option value="EuGH">EuGH ({stats.eugh})</option>
-            </select>
-
-            <select
-              value={industryFilter}
-              onChange={(e) => setIndustryFilter(e.target.value)}
-              className="rounded-xl border border-teal-200 bg-teal-50/40 px-3 py-2 text-xs font-semibold text-teal-900 focus:border-teal-400 focus:outline-none dark:border-teal-800/80 dark:bg-teal-950/40 dark:text-teal-200"
-              aria-label="Branche filtern"
-            >
-              <option value="ALL">Alle Branchen</option>
-              {industryCounts.map(([ind, count]) => (
-                <option key={ind} value={ind}>
-                  {ind} ({count})
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={betrvgFilter}
-              onChange={(e) => setBetrvgFilter(e.target.value)}
-              className="rounded-xl border border-indigo-200 bg-indigo-50/40 px-3 py-2 text-xs font-semibold text-indigo-900 focus:border-indigo-400 focus:outline-none dark:border-indigo-800/80 dark:bg-indigo-950/40 dark:text-indigo-200"
-              aria-label="BetrVG-Paragraph filtern"
-            >
-              <option value="ALL">Alle BetrVG-§</option>
-              {betrvgSections.map(([sec, count]) => (
-                <option key={sec} value={sec}>
-                  {sec} ({count})
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={relevanceFilter}
-              onChange={(e) => setRelevanceFilter(e.target.value as RelevanceLevel | 'ALL')}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-              aria-label="Relevanz filtern"
-            >
-              <option value="ALL">Alle Relevanzen</option>
-              <option value="hoch">Hohe BR-Relevanz</option>
-              <option value="mittel">Mittlere Relevanz</option>
-              <option value="gering">Zur Kenntnis</option>
-            </select>
-
-            <select
-              value={topicFilter}
-              onChange={(e) => setTopicFilter(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-              aria-label="Thema filtern"
-            >
-              <option value="ALL">Alle Themen</option>
-              {allTopics.map(([topic, count]) => (
-                <option key={topic} value={topic}>
-                  {topic} ({count})
-                </option>
-              ))}
-            </select>
 
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
               >
-                <X className="h-3.5 w-3.5" /> Zurücksetzen
+                <X className="h-3.5 w-3.5" />
+                Filter zurücksetzen
               </button>
             )}
           </div>
 
+          {/* Row 2: Uniform 5-Column Dropdown Grid */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            <FilterSelect
+              label="Gerichtsebene filtern"
+              icon={Scale}
+              value={courtFilter}
+              isActive={courtFilter !== 'ALL'}
+              onChange={(v) => setCourtFilter(v as CourtFilterValue)}
+              options={[
+                { value: 'ALL', label: 'Alle Gerichte', count: stats.total },
+                { value: 'BAG', label: 'BAG', count: stats.bag },
+                { value: 'LAG_ARBG', label: 'LAG & ArbG', count: stats.lag + stats.arbg },
+                { value: 'LAG', label: 'Nur LAG', count: stats.lag },
+                { value: 'ArbG', label: 'Nur ArbG', count: stats.arbg },
+                { value: 'EuGH', label: 'EuGH', count: stats.eugh },
+              ]}
+            />
+
+            <FilterSelect
+              label="Branche filtern"
+              icon={Building2}
+              value={industryFilter}
+              isActive={industryFilter !== 'ALL'}
+              onChange={setIndustryFilter}
+              options={[
+                { value: 'ALL', label: 'Alle Branchen' },
+                ...industryCounts.map(([ind, count]) => ({
+                  value: ind,
+                  label: ind,
+                  count,
+                })),
+              ]}
+            />
+
+            <FilterSelect
+              label="BetrVG-Paragraph filtern"
+              icon={BookOpen}
+              value={betrvgFilter}
+              isActive={betrvgFilter !== 'ALL'}
+              onChange={setBetrvgFilter}
+              options={[
+                { value: 'ALL', label: 'Alle BetrVG-§' },
+                ...betrvgSections.map(([sec, count]) => ({
+                  value: sec,
+                  label: sec,
+                  count,
+                })),
+              ]}
+            />
+
+            <FilterSelect
+              label="Relevanz filtern"
+              icon={Flame}
+              value={relevanceFilter}
+              isActive={relevanceFilter !== 'ALL'}
+              onChange={(v) => setRelevanceFilter(v as RelevanceLevel | 'ALL')}
+              options={[
+                { value: 'ALL', label: 'Alle Relevanzen', count: stats.total },
+                { value: 'hoch', label: 'Hohe BR-Relevanz', count: stats.high },
+                {
+                  value: 'mittel',
+                  label: 'Mittlere Relevanz',
+                  count: rulings.filter((r) => r.relevance === 'mittel').length,
+                },
+                {
+                  value: 'gering',
+                  label: 'Zur Kenntnis',
+                  count: rulings.filter((r) => r.relevance === 'gering').length,
+                },
+              ]}
+            />
+
+            <FilterSelect
+              label="Thema filtern"
+              icon={Tag}
+              align="right"
+              value={topicFilter}
+              isActive={topicFilter !== 'ALL'}
+              onChange={setTopicFilter}
+              options={[
+                { value: 'ALL', label: 'Alle Themen' },
+                ...allTopics.map(([topic, count]) => ({
+                  value: topic,
+                  label: topic,
+                  count,
+                })),
+              ]}
+            />
+          </div>
+
           {/* Optional cross-industry helper when a specific industry is chosen */}
           {industryFilter !== 'ALL' && industryFilter !== 'Branchenübergreifend' && (
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200/70 bg-indigo-50/50 px-3 py-2 text-xs text-slate-700 dark:border-indigo-900/70 dark:bg-indigo-950/35 dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={includeCrossIndustry}
                 onChange={(e) => setIncludeCrossIndustry(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+                className="h-3.5 w-3.5 rounded border-slate-300 accent-indigo-600 focus:ring-indigo-500"
               />
-              <Building2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              <Building2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>
                 Auch <strong>branchenübergreifende Grundsatzurteile</strong> mit anzeigen (relevant für{' '}
                 {industryFilter})
@@ -733,7 +754,7 @@ export default function App() {
 
           {/* Row 3: Quick BetrVG Paragraph Chips */}
           {betrvgSections.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
               <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
                 BetrVG-Schnellfilter:
               </span>
@@ -744,10 +765,10 @@ export default function App() {
                     key={sec}
                     type="button"
                     onClick={() => setBetrvgFilter(active ? 'ALL' : sec)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-all ${
                       active
-                        ? 'bg-indigo-700 text-white dark:bg-indigo-500'
-                        : 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-200'
+                        ? 'border-indigo-500 bg-indigo-600 text-white shadow-2xs dark:border-indigo-400 dark:bg-indigo-500'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/70 hover:text-indigo-800 dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-200'
                     }`}
                   >
                     {sec} <span className="opacity-70">({count})</span>

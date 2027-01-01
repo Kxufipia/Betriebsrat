@@ -277,7 +277,8 @@ export default function App() {
 
       if (e.key === '/' && !isInput && !selectedRuling) {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        e.stopPropagation();
+        requestAnimationFrame(() => searchInputRef.current?.focus());
       } else if (e.key === 'Escape' && document.activeElement === searchInputRef.current) {
         searchInputRef.current?.blur();
       }

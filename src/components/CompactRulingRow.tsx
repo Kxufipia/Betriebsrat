@@ -49,7 +49,7 @@ export function CompactRulingRow({
 
   return (
     <article
-      className={`group flex flex-col gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:border-indigo-300 hover:shadow-xs sm:flex-row sm:items-center sm:gap-3 dark:bg-slate-900 dark:hover:border-indigo-500/60 ${
+      className={`group flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border bg-white px-4 py-3 transition-all hover:border-indigo-300 hover:shadow-xs sm:flex-row sm:items-center sm:gap-3 dark:bg-slate-900 dark:hover:border-indigo-500/60 ${
         isNew
           ? 'border-emerald-300/90 dark:border-emerald-800/80'
           : 'border-slate-200/90 dark:border-slate-800'
@@ -77,9 +77,9 @@ export function CompactRulingRow({
       <button
         type="button"
         onClick={() => onSelect(ruling)}
-        className="min-w-0 flex-1 text-left focus:outline-none"
+        className="min-w-0 flex-1 overflow-hidden text-left focus:outline-none"
       >
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           {isNew && (
             <span className="shrink-0 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-500 dark:text-slate-950">
               NEU

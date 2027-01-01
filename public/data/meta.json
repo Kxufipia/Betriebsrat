@@ -1,12 +1,11 @@
 {
-  "lastUpdated": "2027-01-01T19:05:13.286Z",
+  "lastUpdated": "2027-01-01T19:12:23.144Z",
   "totalRulings": 30,
   "sources": [
     {
       "name": "Bundesarbeitsgericht (BAG RSS)",
-      "status": "error",
-      "fetchedCount": 9,
-      "note": "BAG feed https://www.bundesarbeitsgericht.de/feed/presse/neueste: fetch failed"
+      "status": "ok",
+      "fetchedCount": 9
     },
     {
       "name": "18 LAGs & ArbG (Open Legal Data)",

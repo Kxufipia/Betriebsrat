@@ -83,3 +83,47 @@ export function buildEmployeeNotice(r: Ruling): string {
     .filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''))
     .join('\n');
 }
+
+export function buildAiResearchPrompt(r: Ruling, note?: string): string {
+  const refsDetailed =
+    r.betrvgRefs.length > 0
+      ? r.betrvgRefs.map((b) => `${b.paragraph} (${b.title})`).join(', ')
+      : '§ 80 BetrVG (Allgemeine Aufgaben des Betriebsrats)';
+  const topics = r.topics.join(', ');
+  const industries = (r.industries || ['Branchenübergreifend']).join(', ');
+  const bvs = r.affectedBVs.length > 0 ? r.affectedBVs.join(', ') : 'Allgemeine betriebliche Regelungen / BVs';
+
+  const lines = [
+    'Du bist ein erfahrener Fachreferent für deutsches und europäisches Arbeits- sowie Betriebsverfassungsrecht mit Fokus auf die Praxis von Betriebsräten.',
+    '',
+    'Ich möchte die folgende Gerichtsentscheidung vertieft recherchieren und weiterführende, belastbare Quellen sowie verwandte Rechtsprechung dazu finden:',
+    '',
+    '=== AUSGANGS-ENTSCHEIDUNG ===',
+    `- Gericht: ${r.court} (${r.courtLevel})`,
+    `- Aktenzeichen: ${r.aktenzeichen}${r.ecli ? ` | ECLI: ${r.ecli}` : ''}`,
+    `- Datum: ${formatDateDe(r.date)}`,
+    `- Thema / Kurzfassung: ${r.headline}`,
+    `- Sachverhalt & Entscheidung: ${r.summary}`,
+    `- Einschlägige Rechtsnormen: ${refsDetailed}`,
+    `- Themenfelder: ${topics} | Branchen: ${industries}`,
+    `- Potenziell betroffene Betriebsvereinbarungen: ${bvs}`,
+    `- Originalquelle: ${r.sourceUrl}`,
+  ];
+
+  if (note && note.trim()) {
+    lines.push(`- Unser konkreter betrieblicher Kontext: ${note.trim()}`);
+  }
+
+  lines.push(
+    '',
+    '=== DEINE RECHERCHE-AUFGABE ===',
+    '1. Weiterführende Rechtsprechung & Rechtsentwicklung: Nenne thematisch verwandte, wegweisende Entscheidungen (BAG, LAG, EuGH) sowie ggf. Vorinstanzen oder wichtige Ausnahmen zu dieser Rechtsfrage.',
+    `2. Gesetzliche Einordnung & Kommentierung: Erläutere das Zusammenspiel der genannten Normen (${refsDetailed}) mit weiteren relevanten Vorschriften (z. B. BetrVG, BGB, KSchG, ArbZG, AGG, DSGVO/BDSG) und nenne konkrete Suchstichworte für Standardkommentare (z. B. Fitting, Erfurter Kommentar, Däubler).`,
+    '3. Verlässliche Quellen & Suchstrategien: Liste öffentlich zugängliche, seriöse Anlaufstellen für die weitere Prüfung auf (z. B. bundesarbeitsgericht.de, rechtsprechung-im-internet.de, gesetze-im-internet.de, eur-lex.europa.eu, Hans-Böckler-Stiftung / Gewerkschafts-Praxishilfen) inkl. konkreter Suchbegriffe.',
+    '4. Konkrete Prüffragen für den Betriebsrat: Formuliere 3–5 praxisnahe Fragen, mit denen wir prüfen können, ob und wie dieses Urteil auf unseren Betrieb und bestehende Betriebsvereinbarungen übertragbar ist.',
+    '',
+    'WICHTIGE REGEL: Nenne ausschließlich reale, verifizierbare Aktenzeichen, Gesetzesnormen und Quellen. Wenn du eine Fundstelle oder ein Aktenzeichen nicht sicher verifizieren kannst, weise transparent darauf hin, statt etwas zu erfinden.'
+  );
+
+  return lines.join('\n');
+}

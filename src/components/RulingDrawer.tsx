@@ -15,12 +15,14 @@ import {
   MessageSquareQuote,
   Scale,
   ShieldAlert,
+  Sparkles,
   StickyNote,
   X,
 } from 'lucide-react';
 import type { Ruling } from '../types';
 import { formatDateDe } from '../utils/format';
 import {
+  buildAiResearchPrompt,
   buildEmployeeNotice,
   buildEmployerInquiryEmail,
   buildProtocolSnippet,
@@ -39,7 +41,7 @@ interface RulingDrawerProps {
   onCopyLink: (ruling: Ruling) => void;
 }
 
-type TemplateTab = 'top' | 'employer' | 'employees';
+type TemplateTab = 'top' | 'employer' | 'employees' | 'ai-prompt';
 
 async function copyToClipboard(text: string) {
   try {
@@ -93,7 +95,9 @@ export function RulingDrawer({
       ? buildEmployerInquiryEmail(ruling, note)
       : activeTemplate === 'employees'
         ? buildEmployeeNotice(ruling)
-        : buildProtocolSnippet(ruling, note);
+        : activeTemplate === 'ai-prompt'
+          ? buildAiResearchPrompt(ruling, note)
+          : buildProtocolSnippet(ruling, note);
 
   const handleCopyTemplate = async (tab: TemplateTab) => {
     const text =
@@ -101,7 +105,9 @@ export function RulingDrawer({
         ? buildEmployerInquiryEmail(ruling, note)
         : tab === 'employees'
           ? buildEmployeeNotice(ruling)
-          : buildProtocolSnippet(ruling, note);
+          : tab === 'ai-prompt'
+            ? buildAiResearchPrompt(ruling, note)
+            : buildProtocolSnippet(ruling, note);
     await copyToClipboard(text);
     setCopiedTemplate(tab);
     setTimeout(() => setCopiedTemplate((cur) => (cur === tab ? null : cur)), 2000);
@@ -336,7 +342,26 @@ export function RulingDrawer({
                 <FileText className="h-3.5 w-3.5" />
                 Tagesordnungspunkt (TOP)
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTemplate('ai-prompt')}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  activeTemplate === 'ai-prompt'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/70 dark:text-indigo-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                KI-Recherche-Prompt
+              </button>
             </div>
+
+            {activeTemplate === 'ai-prompt' && (
+              <p className="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+                Zum Kopieren & Einfügen in eine KI deiner Wahl (z. B. ChatGPT, Gemini, Claude oder
+                Perplexity) für vertiefende Rechtsprechungs- und Quellenrecherche.
+              </p>
+            )}
 
             <pre className="mt-3 max-h-52 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-3 font-sans text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
               {templateContent}

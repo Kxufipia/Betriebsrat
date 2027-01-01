@@ -10,7 +10,7 @@ Tägliches Rechtsprechungs-Briefing für Betriebsräte: Ruft einmal täglich akt
   - **EuGH:** Offizieller [EUR-Lex RSS-Feed](https://eur-lex.europa.eu/DE/display-feed.rss?rssId=164) gefiltert auf Arbeitsrecht & Sozialpolitik.
 - **Tägliche Pipeline:** GitHub Actions (`.github/workflows/daily-update.yml`, täglich 06:00 Uhr MEZ) → `node pipeline/run.mjs` → aktualisiert `public/data/rulings.json`, `public/data/meta.json` und `public/rss.xml`.
 - **KI-Aufbereitung (optional, ~0–2 €/Monat):**
-  - **Google Gemini API** (`gemini-2.5-flash`, kostenloser Free Tier verfügbar) oder jede **OpenAI-kompatible API** (`OPENAI_API_KEY`).
+  - **Google Gemini API** (`gemini-3.5-flash-lite`, kostenloser Free Tier verfügbar) oder jede **OpenAI-kompatible API** (`OPENAI_API_KEY`).
   - Ohne API-Key greift automatisch das integrierte **BetrVG-Regelwerk (Basis-Modus)**, sodass die Seite sofort lauffähig ist. Sobald ein API-Key hinterlegt wird, wertet die Pipeline Basis-Einträge automatisch auf KI-Analysen auf.
 - **Frontend & Hosting:** React + Vite + Tailwind CSS → statischer Build (`dist/`) für **GitHub Pages** oder **Cloudflare Pages** (0 €/Monat).
 
@@ -28,7 +28,7 @@ npm run dev        # Lokale Vorschau unter http://localhost:5173
    ```env
    LLM_PROVIDER=gemini
    GEMINI_API_KEY=dein-key-aus-aistudio
-   GEMINI_MODEL=gemini-2.5-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
    ```
 2. `npm run pipeline` ausführen — bestehende Basis-Analysen werden automatisch per KI neu bewertet.
 

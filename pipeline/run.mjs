@@ -127,7 +127,7 @@ async function main() {
       console.log(
         `  ✓ [${analyzed.courtLevel}] ${analyzed.aktenzeichen} | Relevanz: ${analyzed.relevance} (${analyzed.relevanceScore}/5) | ${analyzed.headline.slice(0, 65)}`
       );
-      if (llmActive) await sleep(500); // Respect free-tier rate limits
+      if (llmActive) await sleep(1500); // Respect free-tier rate limits
     } catch (err) {
       console.warn(`  ✗ Fehler bei ${raw.aktenzeichen}: ${err.message} — nutze Fallback`);
       const fallback = await analyzeRuling(raw, { provider: 'heuristic' });
@@ -136,12 +136,14 @@ async function main() {
     }
   }
 
-  // 3. Sort newest first & save outputs
-  const allRulings = [...byId.values()].sort((a, b) => {
-    const dateDiff = (b.date || '').localeCompare(a.date || '');
-    if (dateDiff !== 0) return dateDiff;
-    return (b.relevanceScore || 0) - (a.relevanceScore || 0);
-  });
+  // 3. Sort newest first, filter out clearly non-labor EuGH noise identified by LLM, & save outputs
+  const allRulings = [...byId.values()]
+    .filter((r) => !(r.courtLevel === 'EuGH' && r.analysisMode === 'llm' && !r.brRelevant && r.relevanceScore <= 1))
+    .sort((a, b) => {
+      const dateDiff = (b.date || '').localeCompare(a.date || '');
+      if (dateDiff !== 0) return dateDiff;
+      return (b.relevanceScore || 0) - (a.relevanceScore || 0);
+    });
 
   const modes = new Set(allRulings.map((r) => r.analysisMode));
   const analysisMode = modes.size > 1 ? 'mixed' : modes.has('llm') ? 'llm' : 'heuristic';

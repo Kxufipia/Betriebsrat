@@ -271,7 +271,9 @@ export default function App() {
                 <strong className="text-slate-200">
                   {meta.analysisMode === 'llm'
                     ? 'KI-Tiefenanalyse aktiv'
-                    : 'Basis-Modus (BetrVG-Regelwerk)'}
+                    : meta.analysisMode === 'mixed'
+                      ? 'KI-Analyse aktiv (teilweise Basis)'
+                      : 'Basis-Modus (BetrVG-Regelwerk)'}
                 </strong>
               </span>
               <div className="flex flex-wrap items-center gap-2">

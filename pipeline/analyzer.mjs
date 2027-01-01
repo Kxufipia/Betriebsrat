@@ -202,7 +202,7 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
   };
 }
 
-async function analyzeWithGemini(raw, apiKey, model = 'gemini-2.5-flash') {
+async function analyzeWithGemini(raw, apiKey, model = 'gemini-3.5-flash-lite', attempt = 1) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const body = {
     system_instruction: { parts: [{ text: buildSystemPrompt() }] },
@@ -217,8 +217,15 @@ async function analyzeWithGemini(raw, apiKey, model = 'gemini-2.5-flash') {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(45000),
   });
+
+  if ((res.status === 429 || res.status === 503) && attempt <= 3) {
+    const waitMs = attempt * 10000;
+    console.warn(`  ⏳ Gemini transient (${res.status}) bei ${raw.aktenzeichen} – warte ${waitMs / 1000}s und versuche erneut...`);
+    await new Promise((r) => setTimeout(r, waitMs));
+    return analyzeWithGemini(raw, apiKey, model, attempt + 1);
+  }
 
   if (!res.ok) {
     const errText = await res.text();
@@ -377,7 +384,7 @@ export async function analyzeRuling(raw, config = {}) {
     return await analyzeWithGemini(
       raw,
       geminiKey,
-      config.geminiModel || process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+      config.geminiModel || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
     );
   }
 

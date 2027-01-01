@@ -1,182 +1,52 @@
 [
   {
-    "id": "eugh-c-799-23",
-    "aktenzeichen": "C-799/23",
+    "id": "eugh-c-420-24",
+    "aktenzeichen": "C-420/24",
     "court": "Europäischer Gerichtshof (EuGH)",
     "courtLevel": "EuGH",
     "date": "2027-01-01",
-    "publishedAt": "2027-01-01T09:39:20.111Z",
+    "publishedAt": "2027-01-01T09:44:07.638Z",
     "sourceName": "EUR-Lex (EuGH)",
-    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0799",
-    "documentStage": "volltext",
-    "originalTitle": "Europäische Kommission gegen Slowakische Republik. – Vertragsverletzung eines Mitgliedstaats – Sozialpolitik – Gleichbehandlung – Richtlinie 2000/43/EG…",
-    "rawExcerpt": "62023CJ0799 URTEIL DES GERICHTSHOFS (Große Kammer) 15. Dezember 2026 ( *1 ) „Vertragsverletzung eines Mitgliedstaats – Sozialpolitik – Gleichbehandlung – Richtlinie 2000/43/EG – Mittelbare Diskriminierung der Roma-Gemeinschaft im Bildungswesen – Systematische und andauernde Vertragsverletzung – Der Europäischen Kommission obliegende Beweislast – Unterbringung unverhältnismäßig vieler Roma-Kinder in Sonderschulen für Kinder mit geistiger Behinderung – Eingeschränktes Bildungsprogramm – Segregation von Roma-Kindern in separaten Klassen in Regelschulen oder in separaten Schulen…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62024CJ0420_SUM",
+    "documentStage": "pressemitteilung",
+    "originalTitle": "Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi. – Vorlage zur Vorabentscheidung – Sozialpolitik – Schutz der…",
+    "rawExcerpt": "Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi. – Vorlage zur Vorabentscheidung – Sozialpolitik – Schutz der Sicherheit und der Gesundheit der Arbeitnehmer – Richtlinie 2003/88/EG – Arbeitszeitgestaltung – Art. 2 Nr. 1 – Begriff ‚Arbeitszeit‘ – Art. 6 Buchst. b – Wöchentliche Höchstarbeitszeit – Tatsächlicher Arbeitsort, der sich vom im Arbeitsvertrag festgelegten festen Arbeitsort unterscheidet – Fahrzeit zum tatsächlichen Arbeitsort – Art. 31 Abs. 2 der Charta der Grundrechte der…",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Europäische Kommission gegen Slowakische Republik. – Vertragsverletzung eines Mitgliedstaats – Sozialpolitik…",
-    "summary": "62023CJ0799 URTEIL DES GERICHTSHOFS (Große Kammer) 15.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Leiharbeit & Befristung & Gleichbehandlung & AGG. Entscheidungen auf EuGH-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
-    "topics": [
-      "Leiharbeit & Befristung",
-      "Gleichbehandlung & AGG"
-    ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      },
-      {
-        "paragraph": "§ 92 BetrVG",
-        "title": "Personalplanung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__92.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 75 BetrVG",
-        "title": "Grundsätze für die Behandlung der Betriebsangehörigen (Gleichbehandlung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__75.html"
-      }
-    ],
-    "actionItems": [
-      "Einsatzdauer von Leiharbeitnehmern und Befristungsquoten über Auskunftsanspruch (§ 80 Abs. 2 BetrVG) prüfen.",
-      "Bewerbungs-, Beförderungs- und Entgeltprozesse gemeinsam mit SBV/Gleichstellungsbeauftragten auf AGG-Risiken prüfen.",
-      "Originalentscheidung (C-799/23) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
-    ],
-    "affectedBVs": [
-      "BV Fremdpersonaleinsatz / Leiharbeit",
-      "BV Personalplanung",
-      "BV Partnerschaftliches Verhalten / AGG-Beschwerdestelle"
-    ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Europäischer Gerichtshof (EuGH), Az. C-799/23 (2027-01-01) verwiesen werden – insbesondere im Kontext von § 99 BetrVG.",
-    "keyQuote": "62023CJ0799 URTEIL DES GERICHTSHOFS (Große Kammer) 15."
-  },
-  {
-    "id": "eugh-c-227-25",
-    "aktenzeichen": "C-227/25",
-    "court": "Europäischer Gerichtshof (EuGH)",
-    "courtLevel": "EuGH",
-    "date": "2027-01-01",
-    "publishedAt": "2027-01-01T09:39:20.520Z",
-    "sourceName": "EUR-Lex (EuGH)",
-    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62025CJ0227",
-    "documentStage": "volltext",
-    "originalTitle": "DR und DS gegen Europäische Aufsichtsbehörde für das Versicherungswesen und die betriebliche Altersversorgung. – Rechtsmittel – Öffentlicher Dienst…",
-    "rawExcerpt": "62025CJ0227 URTEIL DES GERICHTSHOFS (Fünfte Kammer) 10. Dezember 2026 ( *1 ) „Rechtsmittel – Öffentlicher Dienst – Schadensersatzklage – Art. 268 und Art. 340 Abs. 2 AEUV – Außervertragliche Haftung der Europäischen Union – Verstoß eines Organs oder einer Einrichtung der Union gegen die Pflicht, den Schutz personenbezogener Daten zu gewährleisten – Verordnung (EU) 2018/1725 – Rechtsstreit, der im Dienstverhältnis zwischen dem Beamten oder Bediensteten und einem Organ der Union wurzelt – Rechtsbehelfe – Art. 270 AEUV – Statut der Beamten der Europäischen Union – Art. 40, 42b, 55a, 90 und 91…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
-    "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "DR und DS gegen Europäische Aufsichtsbehörde für das Versicherungswesen und die betriebliche Altersversorgung.…",
-    "summary": "62025CJ0227 URTEIL DES GERICHTSHOFS (Fünfte Kammer) 10. Dezember 2026 ( *1 ) „Rechtsmittel – Öffentlicher Dienst – Schadensersatzklage – Art.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub & Vergütung & Tarif. Entscheidungen auf EuGH-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevanceScore": 5,
+    "headline": "EuGH prüft Bewertung von Fahrzeiten bei abweichendem Arbeitsort als Arbeitszeit",
+    "summary": "Der Europäische Gerichtshof befasst sich in dem Vorabentscheidungsverfahren mit der Frage, ob die Fahrzeit von Arbeitnehmern zu einem tatsächlichen Arbeitsort, der vom festen Arbeitsort im Vertrag abweicht, als Arbeitszeit im Sinne der Richtlinie 2003/88/EG gilt. Dabei geht es auch um die Einhaltung der wöchentlichen Höchstarbeitszeit und den Gesundheitsschutz. Eine Entscheidung hat direkte Auswirkungen auf die Erfassung und Vergütung von Wegezeiten im Außendienst und bei wechselnden Einsatzorten.",
+    "brImpact": "Für Betriebsräte ist diese Rechtssache von großer Bedeutung, da sie die Frage berührt, ob Reisezeiten zu wechselnden Baustellen oder Einsatzorten zur regulären Arbeitszeit zählen. Sollte der EuGH diese Fahrzeiten als Arbeitszeit einrufen, hat dies massive Auswirkungen auf die Einhaltung von Höchstarbeitszeiten, Ruhezeiten und eventuelle Vergütungsansprüche der Beschäftigten. Der Betriebsrat sollte bestehende Regelungen im Betrieb dazu kritisch überprüfen.",
     "topics": [
       "Arbeitszeit & Urlaub",
-      "Vergütung & Tarif",
-      "Gleichbehandlung & AGG"
+      "Arbeitsschutz & Gesundheit",
+      "Mitbestimmung"
     ],
     "betrvgRefs": [
       {
         "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
+        "title": "Beginn und Ende der Arbeitszeit einschließlich der Pausen",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       },
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      }
-    ],
-    "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (C-227/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
-    ],
-    "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
-    ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Europäischer Gerichtshof (EuGH), Az. C-227/25 (2027-01-01) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "62025CJ0227 URTEIL DES GERICHTSHOFS (Fünfte Kammer) 10. Dezember 2026 ( *1 ) „Rechtsmittel – Öffentlicher Dienst – Schadensersatzklage – Art."
-  },
-  {
-    "id": "eugh-c-680-25",
-    "aktenzeichen": "C-680/25",
-    "court": "Europäischer Gerichtshof (EuGH)",
-    "courtLevel": "EuGH",
-    "date": "2027-01-01",
-    "publishedAt": "2027-01-01T09:39:20.941Z",
-    "sourceName": "EUR-Lex (EuGH)",
-    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62025CJ0680",
-    "documentStage": "volltext",
-    "originalTitle": "A. J. gegen Tribunalul Suceava und Înalta Curte de Casaţie şi Justiţie. – Vorlage zur Vorabentscheidung – Sozialpolitik – Richtlinie 1999/70/EG…",
-    "rawExcerpt": "62025CJ0680 URTEIL DES GERICHTSHOFS (Zehnte Kammer) 26. November 2026 ( *1 ) „Vorlage zur Vorabentscheidung – Sozialpolitik – Richtlinie 1999/70/EG – EGB-UNICE‑CEEP-Rahmenvereinbarung über befristete Arbeitsverträge – Paragraf 4 – Grundsatz der Nichtdiskriminierung – Beschäftigungsbedingungen – Fachpersonal des öffentlichen Justizdiensts – Diesem Personal angehörende Justizassistenten, die für eine verlängerbare Amtszeit von fünf Jahren befristet beschäftigt sind – Vergütungsansprüche – Mit dem Dienstalter verbundene Zulage – Nur für die Justizassistenten auf fünf Jahre begrenzte…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
-    "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "A. J. gegen Tribunalul Suceava und Înalta Curte de Casaţie şi Justiţie. – Vorlage zur Vorabentscheidung…",
-    "summary": "62025CJ0680 URTEIL DES GERICHTSHOFS (Zehnte Kammer) 26.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Vergütung & Tarif & Leiharbeit & Befristung. Entscheidungen auf EuGH-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
-    "topics": [
-      "Vergütung & Tarif",
-      "Leiharbeit & Befristung",
-      "Gleichbehandlung & AGG"
-    ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
+        "paragraph": "§ 80 Abs. 1 Nr. 1 BetrVG",
+        "title": "Überwachung der Einhaltung von Arbeitsschutzvorschriften",
         "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 92 BetrVG",
-        "title": "Personalplanung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__92.html"
       }
     ],
     "actionItems": [
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Einsatzdauer von Leiharbeitnehmern und Befristungsquoten über Auskunftsanspruch (§ 80 Abs. 2 BetrVG) prüfen.",
-      "Originalentscheidung (C-680/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Erfassungspraxis von Fahrzeiten bei wechselnden Einsatzorten im Betrieb analysieren",
+      "Gespräch mit dem Arbeitgeber über die Umsetzung des künftigen EuGH-Urteils suchen",
+      "Prüfen, ob bestehende Betriebsvereinbarungen zur Arbeitszeit oder Reisezeit angepasst werden müssen"
     ],
     "affectedBVs": [
-      "BV Betriebliche Lohngestaltung / Prämien",
-      "BV Eingruppierung",
-      "BV Fremdpersonaleinsatz / Leiharbeit"
+      "Betriebsvereinbarung zur Arbeitszeit",
+      "Betriebsvereinbarung zum mobilen Arbeiten und Dienstreisen"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Europäischer Gerichtshof (EuGH), Az. C-680/25 (2027-01-01) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 10 BetrVG.",
-    "keyQuote": "62025CJ0680 URTEIL DES GERICHTSHOFS (Zehnte Kammer) 26."
+    "argumentationTip": "Im Hinblick auf das anhängige EuGH-Verfahren (C-420/24) müssen wir als Betriebsrat darauf achten, dass Fahrzeiten zu abweichenden Arbeitsorten konsequent im Sinne des Gesundheitsschutzes und der Arbeitszeitregeln berücksichtigt werden.",
+    "keyQuote": "Begriff ‚Arbeitszeit‘ – Art. 6 Buchst. b – Wöchentliche Höchstarbeitszeit – Tatsächlicher Arbeitsort, der sich vom im Arbeitsvertrag festgelegten festen Arbeitsort unterscheidet – Fahrzeit zum tatsächlichen Arbeitsort"
   },
   {
     "id": "eugh-c-359-25",
@@ -184,110 +54,92 @@
     "court": "Europäischer Gerichtshof (EuGH)",
     "courtLevel": "EuGH",
     "date": "2027-01-01",
-    "publishedAt": "2027-01-01T09:39:21.504Z",
+    "publishedAt": "2027-01-01T09:45:42.520Z",
     "sourceName": "EUR-Lex (EuGH)",
     "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62025CJ0359_SUM",
     "documentStage": "pressemitteilung",
-    "originalTitle": "IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung und Beruf – Richtlinie 2000/78/EG – Art.…",
-    "rawExcerpt": "Urteil des Gerichtshofs (Zehnte Kammer) vom 22. Oktober 2026. – IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung und Beruf – Richtlinie 2000/78/EG – Art. 1 – Verbot der Diskriminierung wegen des Alters – Von Rechts wegen erfolgender Eintritt in den Ruhestand von Beamten des diplomatischen Dienstes, die das 65. Lebensjahr vollendet und 35 ruhegehaltsfähige Dienstjahre abgeleistet haben – Art. 6 – Legitime Ziele, die eine Ungleichbehandlung wegen des Alters rechtfertigen. – Rechtssache C-359/25.",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "originalTitle": "IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung und Beruf – Richtlinie 2000/78/EG – Art. 1 – Verbot der Diskriminierung wegen des Alters – Von Rechts…",
+    "rawExcerpt": "IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung und Beruf – Richtlinie 2000/78/EG – Art. 1 – Verbot der Diskriminierung wegen des Alters – Von Rechts wegen erfolgender Eintritt in den Ruhestand von Beamten des diplomatischen Dienstes, die das 65. Lebensjahr vollendet und 35 ruhegehaltsfähige Dienstjahre abgeleistet haben – Art. 6 – Legitime Ziele, die eine Ungleichbehandlung wegen des Alters rechtfertigen. – Rechtssache C-359/25.",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung…",
-    "summary": "Urteil des Gerichtshofs (Zehnte Kammer) vom 22. – IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung und Beruf – Richtlinie 2000/78/EG – Art. 1 – Verbot der Diskriminierung wegen des Alters – Von Rechts wegen erfolgender Eintritt in den Ruhestand von Beamten des diplomatischen Dienstes, die das 65.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Vergütung & Tarif & Gleichbehandlung & AGG. Entscheidungen auf EuGH-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "EuGH prüft Altersdiskriminierung beim automatischen Ruhestandseintritt",
+    "summary": "Der Europäische Gerichtshof befasst sich in der Rechtssache C-359/25 mit der Frage, ob der von Rechts wegen erfolgende Eintritt in den Ruhestand von Beamten des diplomatischen Dienstes bei Erreichen des 65. Lebensjahres und nach 35 Dienstjahren eine unzulässige Altersdiskriminierung nach der Richtlinie 2000/78/EG darstellt. Im Fokus steht dabei, ob diese Altersgrenze durch legitime sozial- oder beschäftigungspolitische Ziele gerechtfertigt werden kann.",
+    "brImpact": "Die Entscheidung des EuGH wird grundsätzliche Maßstäbe dazu setzen, unter welchen Bedingungen automatische Altersgrenzen und Beendigungsregelungen im öffentlichen Dienst oder vergleichbaren Beschäftigungsverhältnissen europarechtskonform sind. Auch für den Betriebsrat ist dies wichtig, wenn es um tarifvertragliche oder betriebliche Regelungen zum automatischen Ausscheiden von Arbeitnehmern bei Erreichen des Rentenalters geht.",
+    "topics": [
+      "Gleichbehandlung & AGG",
+      "Kündigung",
+      "Vergütung & Tarif"
+    ],
+    "betrvgRefs": [
+      {
+        "paragraph": "§ 80 Abs. 1 Nr. 1 BetrVG",
+        "title": "Überwachung der Einhaltung von Gesetzen und Gleichbehandlung",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+      }
+    ],
+    "actionItems": [
+      "Bestehende Regelungen in Betriebsvereinbarungen oder Arbeitsverträgen zum automatischen Eintritt in den Ruhestand auf Altersdiskriminierung überprüfen.",
+      "Die künftige Rechtsprechung des EuGH (C-359/25) zur Rechtfertigung von Altersgrenzen im Blick behalten.",
+      "Bei personalpolitischen Planungen darauf achten, dass Beschäftigte nicht pauschal wegen ihres Alters benachteiligt werden."
+    ],
+    "affectedBVs": [
+      "Betriebsvereinbarung zu flexiblen Arbeitszeiten im Alter",
+      "Betriebsvereinbarung zum Beschäftigungsende / Übergang in den Ruhestand"
+    ],
+    "argumentationTip": "Der Betriebsrat sollte darauf hinweisen, dass Altersgrenzen und automatische Beendigungsregelungen stets streng an europarechtlichen Vorgaben zur Gleichbehandlung und dem Verbot der Altersdiskriminierung gemessen werden müssen, wie der EuGH in der Rechtssache C-359/25 betont.",
+    "keyQuote": "Von Rechts wegen erfolgender Eintritt in den Ruhestand von Beamten des diplomatischen Dienstes, die das 65. Lebensjahr vollendet und 35 ruhegehaltsfähige Dienstjahre abgeleistet haben"
+  },
+  {
+    "id": "eugh-c-680-25",
+    "aktenzeichen": "C-680/25",
+    "court": "Europäischer Gerichtshof (EuGH)",
+    "courtLevel": "EuGH",
+    "date": "2027-01-01",
+    "publishedAt": "2027-01-01T09:44:06.202Z",
+    "sourceName": "EUR-Lex (EuGH)",
+    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62025CJ0680",
+    "documentStage": "volltext",
+    "originalTitle": "A. J. gegen Tribunalul Suceava und Înalta Curte de Casaţie şi Justiţie. – Vorlage zur Vorabentscheidung – Sozialpolitik – Richtlinie 1999/70/EG – EGB-UNICE‑CEEP-Rahmenvereinbarung über befristete Arbeitsverträge…",
+    "rawExcerpt": "62025CJ0680 URTEIL DES GERICHTSHOFS (Zehnte Kammer) 26. November 2026 ( *1 ) „Vorlage zur Vorabentscheidung – Sozialpolitik – Richtlinie 1999/70/EG – EGB-UNICE‑CEEP-Rahmenvereinbarung über befristete Arbeitsverträge – Paragraf 4 – Grundsatz der Nichtdiskriminierung – Beschäftigungsbedingungen – Fachpersonal des öffentlichen Justizdiensts – Diesem Personal angehörende Justizassistenten, die für eine verlängerbare Amtszeit von fünf Jahren befristet beschäftigt sind – Vergütungsansprüche – Mit dem Dienstalter verbundene Zulage – Nur für die Justizassistenten auf fünf Jahre begrenzte…",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
+    "brRelevant": true,
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "EuGH: Diskriminierungsverbot bei Vergütung für befristet Beschäftigte",
+    "summary": "Der Europäische Gerichtshof hat sich mit der Frage befasst, ob befristet beschäftigte Justizassistenten bei dienstaltersbasierten Gehaltszulagen benachteiligt werden dürfen. Das Unionsrecht verbietet grundsätzlich eine schlechtere Behandlung von befristeten Beschäftigten im Vergleich zu unbefristeten Kollegen, es sei denn, sachliche Gründe rechtfertigen dies.",
+    "brImpact": "Das Urteil unterstreicht den europäischen Gleichbehandlungsgrundsatz für befristete Beschäftigte. Für Betriebsräte ist dies ein wichtiges Argument, um sicherzustellen, dass befristete Kolleginnen und Kollegen bei betrieblichen Vergütungsstrukturen oder freiwilligen Leistungen nicht ohne sachlichen Grund schlechter gestellt werden als unbefristet Beschäftigte.",
     "topics": [
       "Vergütung & Tarif",
+      "Leiharbeit & Befristung",
       "Gleichbehandlung & AGG"
     ],
     "betrvgRefs": [
       {
+        "paragraph": "§ 75 Abs. 1 BetrVG",
+        "title": "Gleichbehandlungsgrundsatz",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__75.html"
+      },
+      {
         "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
         "title": "Fragen der betrieblichen Lohngestaltung",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 75 BetrVG",
-        "title": "Grundsätze für die Behandlung der Betriebsangehörigen (Gleichbehandlung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__75.html"
       }
     ],
     "actionItems": [
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Bewerbungs-, Beförderungs- und Entgeltprozesse gemeinsam mit SBV/Gleichstellungsbeauftragten auf AGG-Risiken prüfen.",
-      "Originalentscheidung (C-359/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Überprüfen Sie bestehende befristete Arbeitsverhältnisse im Betrieb auf eventuelle Benachteiligungen bei Gehaltsstufen oder Dienstaltersregelungen.",
+      "Fordern Sie den Arbeitgeber auf, bei Vergütungsstrukturen strikt auf die Gleichbehandlung von befristeten und unbefristeten Beschäftigten zu achten.",
+      "Achten Sie beim Abschluss von Betriebsvereinbarungen zur Vergütung darauf, dass befristet Beschäftigte nicht pauschal von Leistungs- oder Erfahrungsstufen ausgeschlossen werden."
     ],
     "affectedBVs": [
-      "BV Betriebliche Lohngestaltung / Prämien",
-      "BV Eingruppierung",
-      "BV Partnerschaftliches Verhalten / AGG-Beschwerdestelle"
+      "Betriebsvereinbarung zur Vergütungsordnung",
+      "Betriebsvereinbarung über Leistungs- und Erfolgsprämien"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Europäischer Gerichtshof (EuGH), Az. C-359/25 (2027-01-01) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 10 BetrVG.",
-    "keyQuote": "Urteil des Gerichtshofs (Zehnte Kammer) vom 22. – IS gegen Ypourgos Exoterikon. – Vorlage zur Vorabentscheidung – Sozialpolitik – Gleichbehandlung in Beschäftigung und Beruf – Richtlinie 2000/78/EG – Art."
-  },
-  {
-    "id": "eugh-c-420-24",
-    "aktenzeichen": "C-420/24",
-    "court": "Europäischer Gerichtshof (EuGH)",
-    "courtLevel": "EuGH",
-    "date": "2027-01-01",
-    "publishedAt": "2027-01-01T09:39:22.664Z",
-    "sourceName": "EUR-Lex (EuGH)",
-    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62024CJ0420_SUM",
-    "documentStage": "pressemitteilung",
-    "originalTitle": "Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi.…",
-    "rawExcerpt": "Urteil des Gerichtshofs (Sechste Kammer) vom 22. Oktober 2026. – Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi. – Vorlage zur Vorabentscheidung – Sozialpolitik – Schutz der Sicherheit und der Gesundheit der Arbeitnehmer – Richtlinie 2003/88/EG – Arbeitszeitgestaltung – Art. 2 Nr. 1 – Begriff ‚Arbeitszeit‘ – Art. 6 Buchst. b – Wöchentliche Höchstarbeitszeit – Tatsächlicher Arbeitsort, der sich vom im Arbeitsvertrag festgelegten festen Arbeitsort unterscheidet – Fahrzeit zum tatsächlichen…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
-    "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA…",
-    "summary": "Urteil des Gerichtshofs (Sechste Kammer) vom 22. – Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi. – Vorlage zur Vorabentscheidung – Sozialpolitik – Schutz der Sicherheit und der Gesundheit der Arbeitnehmer – Richtlinie 2003/88/EG – Arbeitszeitgestaltung – Art.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub. Entscheidungen auf EuGH-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
-    "topics": [
-      "Arbeitszeit & Urlaub"
-    ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      }
-    ],
-    "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Originalentscheidung (C-420/24) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
-    ],
-    "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
-    ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Europäischer Gerichtshof (EuGH), Az. C-420/24 (2027-01-01) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Urteil des Gerichtshofs (Sechste Kammer) vom 22. – Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi."
+    "argumentationTip": "Nach der Rechtsprechung des Europäischen Gerichtshofs dürfen befristet beschäftigte Arbeitnehmer in ihren Beschäftigungsbedingungen nicht allein wegen ihrer Befristung gegenüber vergleichbaren Dauerbeschäftigten schlechter behandelt werden (EuGH, C-680/25).",
+    "keyQuote": "Befristet beschäftige Arbeitnehmer dürfen in ihren Beschäftigungsbedingungen nur deswegen, weil für sie ein befristeter Arbeitsvertrag oder ein befristetes Arbeitsverhältnis gilt, gegenüber vergleichbaren Dauerbeschäftigten nicht schlechter…"
   },
   {
     "id": "bag-5-azr-197-25",
@@ -301,53 +153,42 @@
     "documentStage": "volltext",
     "originalTitle": "Programmgestaltender Mitarbeiter - Tarifvertrag - Gebot der Normenklarheit",
     "rawExcerpt": "Tenor 1. Auf die Revision der Beklagten wird – unter Zurückweisung der Revision des Klägers – das Urteil des Landesarbeitsgerichts Hamburg vom 23. Juli 2025 – 2 Sa 18/23 – aufgehoben, soweit der Klage stattgegeben wurde. 2. Die Berufung des Klägers gegen das Urteil des Arbeitsgerichts Hamburg vom 26. April 2023 – 23 Ca 1/23 – wird zurückgewiesen und das Urteil des Arbeitsgerichts Hamburg vom 10. Juli 2024 – 23 Ca 214/23 – auf die Berufung der Beklagten unter Zurückweisung der Berufung des Klägers teilweise abgeändert und die Klage insgesamt abgewiesen. 3. Der Kläger hat die Kosten des…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Programmgestaltender Mitarbeiter - Tarifvertrag - Gebot der Normenklarheit",
-    "summary": "Auf die Revision der Beklagten wird – unter Zurückweisung der Revision des Klägers – das Urteil des Landesarbeitsgerichts Hamburg vom 23. Juli 2025 – 2 Sa 18/23 – aufgehoben, soweit der Klage stattgegeben wurde. Die Berufung des Klägers gegen das Urteil des Arbeitsgerichts Hamburg vom 26.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub & Vergütung & Tarif. Entscheidungen auf BAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "BAG: Tariflicher Bestandsschutz für freie Programmmitarbeiter begründet keinen Anspruch auf Beschäftigung",
+    "summary": "Das Bundesarbeitsgericht hat entschieden, dass der tarifliche Sonderbestandsschutz für langjährig befristet beschäftigte Programmmitarbeiter im öffentlich-rechtlichen Rundfunk (hier nach dem TV PM) keinen einklagbaren Anspruch auf regelmäßige Beschäftigung oder Annahmeverzugslohn begründet. Die bloße Regelung, dass eine Tätigkeit nur aus wichtigem Grund beendet werden darf, schafft kein Vollzeit- oder Dauerarbeitsverhältnis mit automatischer Auftragsvergabe.",
+    "brImpact": "Für Betriebsräte in Rundfunkanstalten oder mediennahen Betrieben bedeutet dies, dass solche tariflichen Schutzklauseln oft engen Grenzen unterliegen und nicht automatisch zu einklagbaren Beschäftigungsvolumina führen. Der Betriebsrat muss bei entsprechenden Rahmenvereinbarungen genau prüfen, welche echten Mitbestimmungsrechte bei der Arbeitszeit- und Einsatzplanung (§ 87 BetrVG) bestehen und ob tarifliche Lücken drohen.",
     "topics": [
-      "Arbeitszeit & Urlaub",
       "Vergütung & Tarif",
-      "Leiharbeit & Befristung"
+      "Leiharbeit & Befristung",
+      "Mitbestimmung"
     ],
     "betrvgRefs": [
       {
         "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
+        "title": "Beginn und Ende der Arbeitszeit",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       },
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
+        "paragraph": "§ 80 Abs. 1 BetrVG",
+        "title": "Allgemeine Aufgaben des Betriebsrats",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
       }
     ],
     "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (5 AZR 197/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Prüfung bestehender Rahmenvereinbarungen und Verträge von freien oder programmgestaltenden Mitarbeitern im Betrieb auf tarifliche Regelungslücken.",
+      "Gezielte Information der betroffenen Beschäftigtengruppen über die Grenzen von tariflichem Bestandsschutz ohne explizite Beschäftigungspflicht.",
+      "Forderung nach klaren und rechtssicheren Regelungen bei Verhandlungen zu hauseigenen Tarifverträgen oder Betriebsvereinbarungen bezüglich Einsatzgarantien."
     ],
     "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
+      "Betriebsvereinbarung über den Einsatz von freien Mitarbeitern",
+      "Regelungen zur Arbeitszeit- und Einsatzplanung"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 5 AZR 197/25 (2026-12-30) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Auf die Revision der Beklagten wird – unter Zurückweisung der Revision des Klägers – das Urteil des Landesarbeitsgerichts Hamburg vom 23. Juli 2025 – 2 Sa 18/23 – aufgehoben, soweit der Klage stattgegeben wurde."
+    "argumentationTip": "Der Arbeitgeber kann sich bei Streitigkeiten um freie Mitarbeit und den Umfang von Beschäftigungsgarantien auf die klare Rechtsprechung des BAG (Urteil vom 30.12.2026, 5 AZR 197/25) berufen, wonach tariflicher Bestandsschutz ohne ausdrückliche Vergabezusage keinen automatischen Beschäftigungsanspruch auslöst.",
+    "keyQuote": "Die Vorschrift ordnet lediglich an, dass die „Tätigkeit“ des von der Norm erfassten Programmmitarbeiters nur aus einem wichtigen Grund „beendet werden“ darf."
   },
   {
     "id": "bag-8-azr-153-25",
@@ -362,113 +203,36 @@
     "originalTitle": "Materieller Schadensersatz wegen Diskriminierung",
     "leitsatz": "1. Eine generelle Obergrenze für materielle Schadensersatzansprüche wegen Verdienstausfalls lässt sich aus § 15 Abs. 1 AGG nicht ableiten. Bei der Bestimmung der Höhe eines nach dieser Regelung zu ersetzenden Schadens sind die §§ 249 ff. BGB heranzuziehen, weshalb der im deutschen Schadensrecht verankerte Grundsatz der Totalreparation gilt.",
     "rawExcerpt": "Tenor Die Revision des Klägers gegen das Urteil des Hessischen Landesarbeitsgerichts vom 25. März 2025 – 15 Sa 420/23 – wird zurückgewiesen. Der Kläger hat die Kosten der Revision zu tragen. Leitsatz 1. Eine generelle Obergrenze für materielle Schadensersatzansprüche wegen Verdienstausfalls lässt sich aus § 15 Abs. 1 AGG nicht ableiten. Bei der Bestimmung der Höhe eines nach dieser Regelung zu ersetzenden Schadens sind die §§ 249 ff. BGB heranzuziehen, weshalb der im deutschen Schadensrecht verankerte Grundsatz der Totalreparation gilt. 2. Eine unverhältnismäßige Belastung des Arbeitgebers…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Materieller Schadensersatz wegen Diskriminierung",
-    "summary": "Eine generelle Obergrenze für materielle Schadensersatzansprüche wegen Verdienstausfalls lässt sich aus § 15 Abs. Bei der Bestimmung der Höhe eines nach dieser Regelung zu ersetzenden Schadens sind die §§ 249 ff. BGB heranzuziehen, weshalb der im deutschen Schadensrecht verankerte Grundsatz der Totalreparation gilt.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Vergütung & Tarif & Leiharbeit & Befristung. Entscheidungen auf BAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "Keine generelle Obergrenze für Schadensersatz bei AGG-Verstößen",
+    "summary": "Das Bundesarbeitsgericht hat klargestellt, dass es für materielle Schadensersatzansprüche wegen Verdienstausfalls nach § 15 Abs. 1 AGG keine generelle zeitliche oder summenmäßige Obergrenze gibt. Es gilt der schadensrechtliche Grundsatz der Totalreparation nach den §§ 249 ff. BGB. Die Haftung des Arbeitgebers entfällt jedoch nach den allgemeinen Zurechnungsregeln, wenn der diskriminierte Bewerber eine neue, verfestigte Beschäftigung gefunden hat.",
+    "brImpact": "Das Urteil zeigt die massive finanzielle und rechtliche Tragweite von Diskriminierungen bei Bewerbungen auf. Für den Betriebsrat unterstreicht dies die Wichtigkeit eines absolut diskriminierungsfreien Auswahlprozesses und transparenter Besetzungsverfahren, um das Unternehmen vor enormen Haftungsrisiken zu schützen.",
     "topics": [
-      "Vergütung & Tarif",
-      "Leiharbeit & Befristung",
-      "Gleichbehandlung & AGG"
+      "Gleichbehandlung & AGG",
+      "Kündigung"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 92 BetrVG",
-        "title": "Personalplanung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__92.html"
+        "paragraph": "§ 95 BetrVG",
+        "title": "Auswahlrichtlinien",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__95.html"
       }
     ],
     "actionItems": [
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Einsatzdauer von Leiharbeitnehmern und Befristungsquoten über Auskunftsanspruch (§ 80 Abs. 2 BetrVG) prüfen.",
-      "Originalentscheidung (8 AZR 153/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Überprüfung bestehender unternehmensinterner Auswahlrichtlinien und Bewerbungsprozesse auf AGG-Konformität",
+      "Sensibilisierung der Personalabteilung und beteiligter Führungskräfte für diskriminierungsfreie Stellenausschreibungen und Auswahlgespräche",
+      "Frühzeitige Beteiligung des Betriebsrats bei personellen Einzelmaßnahmen (§ 99 BetrVG) zur Vermeidung von Benachteiligungen"
     ],
     "affectedBVs": [
-      "BV Betriebliche Lohngestaltung / Prämien",
-      "BV Eingruppierung",
-      "BV Fremdpersonaleinsatz / Leiharbeit"
+      "Betriebsvereinbarung über die Durchführung von Bewerbungsverfahren und Auswahlrichtlinien",
+      "Betriebsvereinbarung über Chancengleichheit und Vielfalt (Diversity)"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 8 AZR 153/25 (2026-12-18) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 10 BetrVG.",
-    "keyQuote": "Eine generelle Obergrenze für materielle Schadensersatzansprüche wegen Verdienstausfalls lässt sich aus § 15 Abs. Bei der Bestimmung der Höhe eines nach dieser Regelung zu ersetzenden Schadens sind die §§ 249 ff."
-  },
-  {
-    "id": "bag-9-azr-26-26",
-    "aktenzeichen": "9 AZR 26/26",
-    "court": "Bundesarbeitsgericht (BAG)",
-    "courtLevel": "BAG",
-    "date": "2026-12-15",
-    "publishedAt": "2026-12-15T13:03:21.000Z",
-    "sourceName": "BAG Pressemitteilung",
-    "sourceUrl": "https://www.bundesarbeitsgericht.de/presse/hoechstdauer-und-uebernahmeangebote-bei-arbeitnehmerueberlassung/",
-    "documentStage": "pressemitteilung",
-    "originalTitle": "Höchstdauer und Übernahmeangebote bei Arbeitnehmerüberlassung",
-    "rawExcerpt": "Eine kollektivrechtliche Bestimmung, die eine Überlassung von Leiharbeitnehmern bis zu 48 Monaten gestattet, ist unionsrechtlich nicht zu beanstanden. Das Unionsrecht verlangt keine Regelung, nach der die Entleiherin dem überlassenen Arbeitnehmer vor Überschreiten der Überlassungshöchstdauer Übernahmeangebote unterbreiten muss. Die Klägerin wurde bei der Beklagten vom 1. September 2017 bis zum 30. September 2020, vom 25. Januar 2021 bis zum 31. Dezember 2023 sowie vom 1. Februar 2024 bis zum 14. Juni 2024 in verschiedenen Projekten und unterschiedlichen Abteilungen als Leiharbeitnehmerin…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
-    "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 5,
-    "headline": "Höchstdauer und Übernahmeangebote bei Arbeitnehmerüberlassung",
-    "summary": "Eine kollektivrechtliche Bestimmung, die eine Überlassung von Leiharbeitnehmern bis zu 48 Monaten gestattet, ist unionsrechtlich nicht zu beanstanden. Das Unionsrecht verlangt keine Regelung, nach der die Entleiherin dem überlassenen Arbeitnehmer vor Überschreiten der Überlassungshöchstdauer Übernahmeangebote unterbreiten muss. Die Klägerin wurde bei der Beklagten vom 1.",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (BAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Vergütung & Tarif & Leiharbeit & Befristung. Relevante Normen: § 87 Abs. 1 Nr. 10 BetrVG, § 99 BetrVG, § 80 BetrVG, § 92 BetrVG.",
-    "topics": [
-      "Vergütung & Tarif",
-      "Leiharbeit & Befristung",
-      "Betriebsrat & Freistellung"
-    ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 92 BetrVG",
-        "title": "Personalplanung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__92.html"
-      }
-    ],
-    "actionItems": [
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Einsatzdauer von Leiharbeitnehmern und Befristungsquoten über Auskunftsanspruch (§ 80 Abs. 2 BetrVG) prüfen.",
-      "Originalentscheidung (9 AZR 26/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
-    ],
-    "affectedBVs": [
-      "BV Betriebliche Lohngestaltung / Prämien",
-      "BV Eingruppierung",
-      "BV Fremdpersonaleinsatz / Leiharbeit"
-    ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 9 AZR 26/26 (2026-12-15) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 10 BetrVG.",
-    "keyQuote": "Eine kollektivrechtliche Bestimmung, die eine Überlassung von Leiharbeitnehmern bis zu 48 Monaten gestattet, ist unionsrechtlich nicht zu beanstanden."
+    "argumentationTip": "Verweist im Gespräch mit dem Arbeitgeber auf das BAG-Urteil (8 AZR 153/25), um zu verdeutlichen, dass fehlerhafte und diskriminierende Auswahlentscheidungen erhebliche finanzielle Folgeschäden für das Unternehmen nach sich ziehen können, weshalb saubere und transparente Auswahlprozesse zwingend geboten sind.",
+    "keyQuote": "Eine generelle Obergrenze für materielle Schadensersatzansprüche wegen Verdienstausfalls lässt sich aus § 15 Abs. 1 AGG nicht ableiten."
   },
   {
     "id": "bag-7-abr-44-25",
@@ -482,113 +246,89 @@
     "documentStage": "volltext",
     "originalTitle": "Qualifizierter Betriebsteil - ausländischer Hauptbetrieb",
     "rawExcerpt": "Tenor Auf die Rechtsbeschwerde des Wahlvorstands wird der Beschluss des Landesarbeitsgerichts Köln vom 5. September 2025 – 9 TaBV 27/24 – aufgehoben. Die Sache wird zur neuen Anhörung und Entscheidung an das Landesarbeitsgericht zurückverwiesen. Entscheidungsgründe 1 A. Die Beteiligten streiten darüber, ob es sich bei dem Stationierungsort (Basis) der Arbeitgeberin am Flughafen A um eine betriebsratsfähige Organisationseinheit handelt. 2 Die zu 1. beteiligte Arbeitgeberin ist eine Fluggesellschaft mit Sitz in B. Sie führt Flüge von und zu Flughäfen in europäischen Staaten durch und unterhält…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
     "relevanceScore": 5,
-    "headline": "Qualifizierter Betriebsteil - ausländischer Hauptbetrieb",
-    "summary": "Auf die Rechtsbeschwerde des Wahlvorstands wird der Beschluss des Landesarbeitsgerichts Köln vom 5. September 2025 – 9 TaBV 27/24 – aufgehoben. Die Sache wird zur neuen Anhörung und Entscheidung an das Landesarbeitsgericht zurückverwiesen.",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (BAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Kündigung & Arbeitszeit & Urlaub. Relevante Normen: § 102 BetrVG, § 80 BetrVG, § 87 Abs. 1 Nr. 2 BetrVG, § 87 Abs. 1 Nr. 3 BetrVG.",
+    "headline": "BAG: Auch ausländische Luftfahrtunternehmen können deutsche Betriebsteile mit BR-Fähigkeit haben",
+    "summary": "Das Bundesarbeitsgericht hat entschieden, dass die Annahme eines selbstständigen Betriebsteils nach § 4 BetrVG nicht allein deshalb ausgeschlossen ist, weil der Hauptbetrieb eines ausländischen Unternehmens im Ausland liegt. Das Landesarbeitsgericht muss nun prüfen, ob die Flughafen-Basis einer ausländischen Fluggesellschaft in Deutschland als betriebsratsfähiger Betriebsteil gilt.",
+    "brImpact": "Die Entscheidung stärkt die Mitbestimmungsrechte von Arbeitnehmern internationaler Unternehmen (insbesondere in der Luftfahrt) in Deutschland. Selbst wenn Management und Hauptverwaltung im Ausland sitzen, kann eine lokale Basis einen eigenen Betriebsrat wählen, sofern die organisatorischen Voraussetzungen für einen Betriebsteil vorliegen.",
     "topics": [
-      "Kündigung",
-      "Arbeitszeit & Urlaub",
-      "Vergütung & Tarif"
+      "Mitbestimmung",
+      "Betriebsrat & Freistellung"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 102 BetrVG",
-        "title": "Mitbestimmung bei Kündigungen (Anhörungspflicht)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__102.html"
+        "paragraph": "§ 1 Abs. 1 BetrVG",
+        "title": "Betriebsverfassung",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__1.html"
       },
       {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+        "paragraph": "§ 4 Abs. 1 BetrVG",
+        "title": "Selbstständige Betriebsteile",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__4.html"
       },
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
+        "paragraph": "§ 117 BetrVG",
+        "title": "Luftfahrtunternehmen",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__117.html"
       }
     ],
     "actionItems": [
-      "Kündigungsanhörungen nach § 102 BetrVG gegen die neue Rechtsprechung prüfen und Widerspruchsgründe schärfen.",
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Originalentscheidung (7 ABR 44/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Prüfung der organisatorischen Eigenständigkeit lokaler Standorte bei ausländischen Arbeitgebern",
+      "Unterstützung von Wahlvorständen bei grenzüberschreitenden Konzernstrukturen",
+      "Beachtung der Besonderheiten des § 117 BetrVG für fliegendes Personal"
     ],
     "affectedBVs": [
-      "BV Personalmaßnahmen / Kündigungsprozesse",
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze"
+      "Betriebsvereinbarungen zur Standortergänzung",
+      "Regelungen zur lokalen Arbeitszeit und Nutzung von Flughafenbüros"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 7 ABR 44/25 (2026-12-15) verwiesen werden – insbesondere im Kontext von § 102 BetrVG.",
-    "keyQuote": "Auf die Rechtsbeschwerde des Wahlvorstands wird der Beschluss des Landesarbeitsgerichts Köln vom 5. September 2025 – 9 TaBV 27/24 – aufgehoben."
+    "argumentationTip": "Das BAG (7 ABR 44/25) hat klargestellt, dass ein ausländischer Hauptbetrieb die Betriebsratsfähigkeit eines qualifizierten deutschen Betriebsteils nach § 4 BetrVG nicht ausschließt.",
+    "keyQuote": "Allerdings vermag das Vorliegen eines als Betrieb geltenden selbstständigen Betriebsteils iSv. § 4 Abs. 1 Satz 1 Nr. 1 BetrVG – entgegen der Auffassung des Landesarbeitsgerichts – nicht (allein) deshalb ausgeschlossen zu werden, weil der…"
   },
   {
-    "id": "bag-6-azr-198-25",
-    "aktenzeichen": "6 AZR 198/25",
+    "id": "bag-9-azr-26-26",
+    "aktenzeichen": "9 AZR 26/26",
     "court": "Bundesarbeitsgericht (BAG)",
     "courtLevel": "BAG",
-    "date": "2026-12-14",
-    "publishedAt": "2026-12-14T00:00:00.000Z",
-    "sourceName": "BAG Entscheidung",
-    "sourceUrl": "https://www.bundesarbeitsgericht.de/entscheidung/6-azr-198-25/",
-    "documentStage": "volltext",
-    "originalTitle": "Schichtlohnzuschlag - Auslegung von § 23 Abs. 2 TVÜ-VKA",
-    "rawExcerpt": "Tenor 1. Auf die Revision der Beklagten wird das Urteil des Landesarbeitsgerichts Köln vom 9. Juli 2025 – 4 SLa 501/24 – aufgehoben. 2. Die Sache wird zur neuen Verhandlung und Entscheidung – auch über die Kosten der Revision – an das Landesarbeitsgericht zurückverwiesen. Tatbestand 1 Die Parteien streiten über die Zahlung eines Schichtlohnzuschlags für die Zeit von März 2023 bis einschließlich März 2024. 2 Der Kläger ist seit dem 19. April 1996 bei der Beklagten als Flugzeugabfertiger tätig. Die Beschäftigung erfolgte zunächst befristet bis zum 15. Oktober 1996. Am 1. Oktober 1996…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "date": "2026-12-15",
+    "publishedAt": "2026-12-15T13:03:21.000Z",
+    "sourceName": "BAG Pressemitteilung",
+    "sourceUrl": "https://www.bundesarbeitsgericht.de/presse/hoechstdauer-und-uebernahmeangebote-bei-arbeitnehmerueberlassung/",
+    "documentStage": "pressemitteilung",
+    "originalTitle": "Höchstdauer und Übernahmeangebote bei Arbeitnehmerüberlassung",
+    "rawExcerpt": "Eine kollektivrechtliche Bestimmung, die eine Überlassung von Leiharbeitnehmern bis zu 48 Monaten gestattet, ist unionsrechtlich nicht zu beanstanden. Das Unionsrecht verlangt keine Regelung, nach der die Entleiherin dem überlassenen Arbeitnehmer vor Überschreiten der Überlassungshöchstdauer Übernahmeangebote unterbreiten muss. Die Klägerin wurde bei der Beklagten vom 1. September 2017 bis zum 30. September 2020, vom 25. Januar 2021 bis zum 31. Dezember 2023 sowie vom 1. Februar 2024 bis zum 14. Juni 2024 in verschiedenen Projekten und unterschiedlichen Abteilungen als Leiharbeitnehmerin…",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
     "relevanceScore": 4,
-    "headline": "Schichtlohnzuschlag - Auslegung von § 23 Abs. 2 TVÜ-VKA",
-    "summary": "Auf die Revision der Beklagten wird das Urteil des Landesarbeitsgerichts Köln vom 9. Juli 2025 – 4 SLa 501/24 – aufgehoben. Die Sache wird zur neuen Verhandlung und Entscheidung – auch über die Kosten der Revision – an das Landesarbeitsgericht zurückverwiesen.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub & Vergütung & Tarif. Entscheidungen auf BAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "headline": "BAG bestätigt: Verlängerung der Überlassungshöchstdauer auf 48 Monate per Betriebsvereinbarung zulässig",
+    "summary": "Das Bundesarbeitsgericht hat entschieden, dass eine tariflich eröffnete Betriebsvereinbarung die Überlassungshöchstdauer für Leiharbeitnehmer wirksam auf bis zu 48 Monate ausdehnen kann, ohne dass zwingend ein Übernahmeangebot vorgeschrieben werden muss. Weder das Unionsrecht noch der einschlägige Tarifvertrag (hier TV LeiZ) verlangen eine solche Pflicht in der Betriebsvereinbarung zwingend. Im konkreten Fall hatte der Gesamtbetriebsrat eine entsprechende BV Zeitarbeit abgeschlossen.",
+    "brImpact": "Der Betriebsrat bzw. Gesamtbetriebsrat hat erhebliche Gestaltungsmacht bei der Festlegung von Überlassungshöchstdauern für Leiharbeitnehmer, wenn der Branchentarifvertrag dies öffnet. Er kann von der gesetzlichen Regel (18 Monate) abweichen und längere Einsatzzeiten vereinbaren, muss aber beachten, dass hierfür keine automatische gesetzliche oder tarifliche Pflicht zur Abgabe von Übernahmeangeboten besteht, sofern die Betriebsparteien dies nicht ausdrücklich so regeln.",
     "topics": [
-      "Arbeitszeit & Urlaub",
-      "Vergütung & Tarif",
-      "Leiharbeit & Befristung"
+      "Leiharbeit & Befristung",
+      "Mitbestimmung",
+      "Betriebsvereinbarung"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
+        "paragraph": "§ 87 Abs. 1 Nr. 1 BetrVG",
+        "title": "Ordnung des Betriebs und Verhalten",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       }
     ],
     "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (6 AZR 198/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Prüfung bestehender Betriebsvereinbarungen zur Zeitarbeit im Hinblick auf geregelte Höchstdauern und eventuelle Übernahmeangebote.",
+      "Abgleich der eigenen BV Zeitarbeit mit den Vorgaben des jeweiligen Flächentarifvertrags (Öffnungsklauseln).",
+      "Gezielte Verhandlung mit dem Arbeitgeber über die Ausgestaltung von Übernahmeoptionen oder Integrationspfaden für langfristig eingesetzte Leiharbeitnehmer."
     ],
     "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
+      "Betriebsvereinbarung zum Einsatz von Leiharbeitnehmern (BV Zeitarbeit)"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 6 AZR 198/25 (2026-12-14) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Auf die Revision der Beklagten wird das Urteil des Landesarbeitsgerichts Köln vom 9. Juli 2025 – 4 SLa 501/24 – aufgehoben."
+    "argumentationTip": "Der Arbeitgeber kann sich darauf berufen, dass laut BAG (Urteil vom 15. Dezember 2026 – 9 AZR 26/26) eine tariflich geöffnete Betriebsvereinbarung eine Überlassungshöchstdauer von bis zu 48 Monaten wirksam ohne zusätzliche Pflicht zu Übernahmeangeboten regeln kann. Der Betriebsrat sollte dies jedoch zum Anlass nehmen, freiwillige Übernahmeperspektiven für langjährig eingesetzte Leihkräfte im Betrieb zu verhandeln.",
+    "keyQuote": "Eine kollektivrechtliche Bestimmung, die eine Überlassung von Leiharbeitnehmern bis zu 48 Monaten gestattet, ist unionsrechtlich nicht zu beanstanden."
   },
   {
     "id": "bag-6-azr-71-26",
@@ -603,53 +343,84 @@
     "originalTitle": "Wohnzulage in kirchlicher Einrichtung - Entgeltordnung VKA",
     "leitsatz": "Der Anspruch auf die volle Wohnzulage nach Satz 1 Halbs. 1 der Protokollerklärung Nr. 1 zu Teil B Abschnitt XXIV der Anlage 1 zum TVöD – Entgeltordnung (VKA) setzt voraus, dass ein überwiegender Teil der in der besonderen Wohnform untergebrachten bzw. betreuten Menschen einen durchgängigen Unterstützungs- oder Betreuungsbedarf aufweist. Es muss sich um einen Bedarf handeln, der rund um die Uhr an sieben Tagen der Woche besteht.",
     "rawExcerpt": "Tenor 1. Die Revision der Klägerin gegen das Urteil des Landesarbeitsgerichts Baden-Württemberg – Kammern Freiburg – vom 29. Oktober 2025 – 10 Sa 40/25 – wird zurückgewiesen. 2. Die Klägerin hat die Kosten der Revision zu tragen. Leitsatz Der Anspruch auf die volle Wohnzulage nach Satz 1 Halbs. 1 der Protokollerklärung Nr. 1 zu Teil B Abschnitt XXIV der Anlage 1 zum TVöD – Entgeltordnung (VKA) setzt voraus, dass ein überwiegender Teil der in der besonderen Wohnform untergebrachten bzw. betreuten Menschen einen durchgängigen Unterstützungs- oder Betreuungsbedarf aufweist. Es muss sich um…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Wohnzulage in kirchlicher Einrichtung - Entgeltordnung VKA",
-    "summary": "Der Anspruch auf die volle Wohnzulage nach Satz 1 Halbs. 1 der Protokollerklärung Nr. 1 zu Teil B Abschnitt XXIV der Anlage 1 zum TVöD – Entgeltordnung (VKA) setzt voraus, dass ein überwiegender Teil der in der besonderen Wohnform untergebrachten bzw. betreuten Menschen einen durchgängigen Unterstützungs- oder Betreuungsbedarf aufweist.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub & Vergütung & Tarif. Entscheidungen auf BAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "BAG: Anspruch auf volle Wohnzulage setzt 24-Stunden-Betreuungsbedarf voraus",
+    "summary": "Das Bundesarbeitsgericht hat entschieden, dass die volle Wohnzulage nach der Entgeltordnung zum TVöD (VKA) voraussetzt, dass die Bewohner einer Einrichtung einen durchgängigen, rund um die Uhr an sieben Tagen bestehenden Unterstützungsbedarf haben. Da in der streitgegenständlichen offenen Wohngruppe nachts nur eine Rufbereitschaft stattfand und tagsüber keine durchgehende Betreuung vorlag, bestand kein Anspruch auf die höhere Zulage.",
+    "brImpact": "Für Betriebsräte in stationären Einrichtungen, Wohngruppen oder ambulanten Diensten bedeutet dies, dass die genaue Analyse und Dokumentation des tatsächlichen Betreuungsbedarfs der Bewohner über die Höhe von Erschwerniszulagen entscheidet. Bei unklaren Dienst- oder Betreuungsstrukturen (z. B. bloße Rufbereitschaft statt Präsenz) drohen Rückzahlungsforderungen oder Kürzungen durch den Arbeitgeber.",
     "topics": [
-      "Arbeitszeit & Urlaub",
       "Vergütung & Tarif",
-      "Leiharbeit & Befristung"
+      "Arbeitsschutz & Gesundheit"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
         "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
+        "title": "Fragen der betrieblichen Entgeltgestaltung",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       }
     ],
     "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (6 AZR 71/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Überprüfung bestehender Wohngruppen und Einrichtungen im Betrieb hinsichtlich des tatsächlichen Betreuungsbedarfs (24/7-Bedarf).",
+      "Prüfung, ob tarifliche Zulagen (Wohnzulage) vom Arbeitgeber fehlerhaft gekürzt wurden.",
+      "Gespräch mit dem Arbeitgeber suchen, falls Zulagen einseitig abgesenkt wurden, um Einzelfälle rechtlich prüfen zu lassen."
     ],
     "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
+      "Betriebsvereinbarung zur Vergütung und Zulagen",
+      "Betriebsvereinbarung zu Schichtdienst und Rufbereitschaft"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 6 AZR 71/26 (2026-12-14) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Der Anspruch auf die volle Wohnzulage nach Satz 1 Halbs. 1 der Protokollerklärung Nr."
+    "argumentationTip": "Weist der Arbeitgeber darauf hin, dass Zulagen aufgrund fehlenden 24-Stunden-Bedarfs gekürzt werden müssen, sollte der Betriebsrat laut BAG (6 AZR 71/26) eine präzise, dokumentierte Gefährdungs- und Bedarfsanalyse der Wohngruppe einfordern, bevor finanzielle Einschnitte hingenommen werden.",
+    "keyQuote": "Der Anspruch auf die volle Wohnzulage nach Satz 1 Halbs. 1 der Protokollerklärung Nr. 1 zu Teil B Abschnitt XXIV der Anlage 1 zum TVöD – Entgeltordnung (VKA) setzt voraus, dass ein überwiegender Teil der in der besonderen Wohnform untergebrachten…"
+  },
+  {
+    "id": "bag-6-azr-198-25",
+    "aktenzeichen": "6 AZR 198/25",
+    "court": "Bundesarbeitsgericht (BAG)",
+    "courtLevel": "BAG",
+    "date": "2026-12-14",
+    "publishedAt": "2026-12-14T00:00:00.000Z",
+    "sourceName": "BAG Entscheidung",
+    "sourceUrl": "https://www.bundesarbeitsgericht.de/entscheidung/6-azr-198-25/",
+    "documentStage": "volltext",
+    "originalTitle": "Schichtlohnzuschlag - Auslegung von § 23 Abs. 2 TVÜ-VKA",
+    "rawExcerpt": "Tenor 1. Auf die Revision der Beklagten wird das Urteil des Landesarbeitsgerichts Köln vom 9. Juli 2025 – 4 SLa 501/24 – aufgehoben. 2. Die Sache wird zur neuen Verhandlung und Entscheidung – auch über die Kosten der Revision – an das Landesarbeitsgericht zurückverwiesen. Tatbestand 1 Die Parteien streiten über die Zahlung eines Schichtlohnzuschlags für die Zeit von März 2023 bis einschließlich März 2024. 2 Der Kläger ist seit dem 19. April 1996 bei der Beklagten als Flugzeugabfertiger tätig. Die Beschäftigung erfolgte zunächst befristet bis zum 15. Oktober 1996. Am 1. Oktober 1996…",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
+    "brRelevant": true,
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "BAG: Anspruch auf alten Schichtlohnzuschlag setzt tatsächliche Schichtarbeit zum Stichtag voraus",
+    "summary": "Das Bundesarbeitsgericht hat klargestellt, dass die Besitzstandsklausel für Schichtlohnzuschläge im TVÜ-VKA (kommunaler Dienst) voraussetzt, dass Beschäftigte zum Überleitungsstichtag (30. September 2005) tatsächlich im entsprechenden Schichtmodell gearbeitet haben. Da der Kläger zu diesem Zeitpunkt keinen Schichtdienst leistete, greifen die alten, höheren Zuschläge für ihn nicht. Das Verfahren wurde an das LAG zurückverwiesen, um noch offene Fragen (u. a. zum Gleichbehandlungsgrundsatz) zu prüfen.",
+    "brImpact": "Für Betriebsräte in tarifgebundenen Betrieben (bzw. bei entsprechender tariflicher Bezugnahme) ist diese Auslegung wichtig bei der Prüfung von Besitzständen und Entgeltansprüchen im Wechselschicht- und Schichtdienst. Betroffene Beschäftigte haben keinen dauerhaften Anspruch auf übergeleitete Altregelungen, wenn sie zum Stichtag nicht tatsächlich in der entsprechenden Schichtform eingesetzt waren.",
+    "topics": [
+      "Vergütung & Tarif",
+      "Arbeitszeit & Urlaub"
+    ],
+    "betrvgRefs": [
+      {
+        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
+        "title": "Beginn und Ende der Arbeitszeit einschließlich der Pausen sowie Verteilung der Arbeitszeit auf die einzelnen Wochentage",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
+      },
+      {
+        "paragraph": "§ 80 Abs. 1 Nr. 1 BetrVG",
+        "title": "Überwachung der Einhaltung von Gesetzen und Tarifverträgen",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+      }
+    ],
+    "actionItems": [
+      "Prüfen Sie im Betrieb, ob tarifliche Besitzstandsklauseln für Schicht- oder Wechselschichtzulagen korrekt angewendet werden.",
+      "Achten Sie bei Umstrukturierungen im Schichtdienst auf die tariflichen Stichtagsregelungen und informieren Sie betroffene Kolleginnen und Kollegen.",
+      "Unterstützen Sie Beschäftigte bei individuellen Auskunftsansprüchen gegenüber dem Arbeitgeber bezüglich der korrekten Entgeltgruppierung und Zulagenberechnung."
+    ],
+    "affectedBVs": [
+      "Betriebsvereinbarung über die Arbeitszeit und Schichtplangestaltung",
+      "Betriebsvereinbarung zur Anwendung von Entgelt- und Zulagenregelungen"
+    ],
+    "argumentationTip": "Weisen Sie im Gespräch mit dem Arbeitgeber darauf hin, dass Besitzstandswahrungen bei Schichtzuschlägen nach der Rechtsprechung des BAG (6 AZR 198/25) eng auszulegen sind und eine tatsächliche Schichtarbeit zum maßgeblichen Stichtag voraussetzen.",
+    "keyQuote": "Der Kläger hat keinen aus § 23 Abs. 2 Satz 1 TVÜ-VKA ableitbaren Anspruch auf den begehrten Schichtlohnzuschlag."
   },
   {
     "id": "bag-9-azr-44-26",
@@ -663,52 +434,25 @@
     "documentStage": "pressemitteilung",
     "originalTitle": "Mitteilung zum Verfahren - 9 AZR 44/26 - (Befristete Arbeitszeiterhöhung)",
     "rawExcerpt": "Der Termin zur mündlichen Verhandlung am 15. Dezember 2026, 10:00 Uhr, wurde aufgehoben, da sich die Parteien geeinigt haben. Vorinstanz: Landesarbeitsgericht Hamburg, Urteil vom 18. September 2025 – 1 SLa 4/25 –",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
-    "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Mitteilung zum Verfahren - 9 AZR 44/26 - (Befristete Arbeitszeiterhöhung)",
-    "summary": "Der Termin zur mündlichen Verhandlung am 15. Dezember 2026, 10:00 Uhr, wurde aufgehoben, da sich die Parteien geeinigt haben. Vorinstanz: Landesarbeitsgericht Hamburg, Urteil vom 18. September 2025 – 1 SLa 4/25 –",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub & Leiharbeit & Befristung. Entscheidungen auf BAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
+    "brRelevant": false,
+    "relevance": "gering",
+    "relevanceScore": 1,
+    "headline": "Verfahren zur befristeten Arbeitszeiterhöhung aufgehoben",
+    "summary": "Das Bundesarbeitsgericht hat den Termin zur mündlichen Verhandlung über eine befristete Arbeitszeiterhöhung aufgehoben, da sich die Parteien im Verfahren geeinigt haben. Eine grundsätzliche Entscheidung des BAG liegt somit nicht vor.",
+    "brImpact": "Da das Verfahren durch einen Vergleich bzw. eine Einigung der Parteien beendet wurde, gibt es keine neue höchstrichterliche Rechtsprechung zu diesem Thema. Für die Gremienarbeit ergibt sich hieraus keine unmittelbare Änderung.",
     "topics": [
-      "Arbeitszeit & Urlaub",
-      "Leiharbeit & Befristung"
+      "Leiharbeit & Befristung",
+      "Arbeitszeit & Urlaub"
     ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      }
-    ],
+    "betrvgRefs": [],
     "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Einsatzdauer von Leiharbeitnehmern und Befristungsquoten über Auskunftsanspruch (§ 80 Abs. 2 BetrVG) prüfen.",
-      "Originalentscheidung (9 AZR 44/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Keine direkten Handlungsempfehlungen erforderlich, da das Verfahren beendet wurde."
     ],
-    "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
-    ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 9 AZR 44/26 (2026-12-11) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Der Termin zur mündlichen Verhandlung am 15. Dezember 2026, 10:00 Uhr, wurde aufgehoben, da sich die Parteien geeinigt haben. Vorinstanz: Landesarbeitsgericht Hamburg, Urteil vom 18. September 2025 – 1 SLa 4/25 –"
+    "affectedBVs": [],
+    "argumentationTip": "Da das Verfahren (9 AZR 44/26) durch Einigung aufgehoben wurde, gibt es kein zitierfähiges Urteil des Bundesarbeitsgerichts zu diesem Sachverhalt.",
+    "keyQuote": "Der Termin zur mündlichen Verhandlung am 15. Dezember 2026, 10:00 Uhr, wurde aufgehoben, da sich die Parteien geeinigt haben."
   },
   {
     "id": "bag-7-abr-30-25",
@@ -722,52 +466,30 @@
     "documentStage": "volltext",
     "originalTitle": "Schwerbehindertenvertretung - gesetzliche Aufgaben nach § 178 Abs. 1 Satz 1 SGB IX",
     "rawExcerpt": "Tenor Die Rechtsbeschwerde der Schwerbehindertenvertretung gegen den Beschluss des Landesarbeitsgerichts München vom 5. Dezember 2024 – 3 TaBV 56/24 – wird zurückgewiesen. Entscheidungsgründe 1 A. Die Beteiligten streiten darüber, ob die Schwerbehindertenvertretung zur Weiterleitung von Arbeitsunfähigkeitsbescheinigungen schwerbehinderter (sowie mit ihnen gleichgestellter) Arbeitnehmer an die Arbeitgeberin berechtigt ist. 2 Die zu 2. beteiligte Arbeitgeberin ist ein Unternehmen des A Konzerns, einem der weltweit größten Distributoren für Komponenten der Elektroindustrie. Die zu 1. beteiligte…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 5,
-    "headline": "Schwerbehindertenvertretung - gesetzliche Aufgaben nach § 178 Abs. 1 Satz 1 SGB IX",
-    "summary": "Die Rechtsbeschwerde der Schwerbehindertenvertretung gegen den Beschluss des Landesarbeitsgerichts München vom 5. Dezember 2024 – 3 TaBV 56/24 – wird zurückgewiesen.",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (BAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Kündigung & Gleichbehandlung & AGG. Relevante Normen: § 102 BetrVG, § 80 BetrVG, § 75 BetrVG, § 99 BetrVG.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "BAG: SBV hat kein generelles Recht zur Weiterleitung von AU-Bescheinigungen",
+    "summary": "Das Bundesarbeitsgericht hat entschieden, dass die Weiterleitung von Arbeitsunfähigkeitsbescheinigungen durch die Schwerbehindertenvertretung (SBV) keine automatische gesetzliche Aufgabe nach § 178 Abs. 1 SGB IX ist. Eine solche Botentätigkeit gehört nur dann zu den Aufgaben der SBV, wenn ein konkreter, behinderungsspezifischer Unterstützungsbedarf vorliegt, der die betroffene Person von nichtbehinderten Beschäftigten unterscheidet. Ohne diesen spezifischen Bezug ist die Entgegennahme und Weiterleitung durch die SBV nicht von ihrem Amt umfasst.",
+    "brImpact": "Auch wenn dieses Verfahren die Schwerbehindertenvertretung betrifft, ist die Entscheidung für den Betriebsrat bei Schnittstellen- und Datenschutzthemen (z. B. Umgang mit Krankmeldungen im Betrieb) wichtig zu kennen. Für die SBV bedeutet es, dass sie nicht pauschal als Poststelle für AU-Meldungen agieren kann, es sei denn, eine konkrete behinderungsbedingte Notlage erfordert dies.",
     "topics": [
-      "Kündigung",
-      "Gleichbehandlung & AGG"
+      "Arbeitsschutz & Gesundheit",
+      "Betriebsrat & Freistellung"
     ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 102 BetrVG",
-        "title": "Mitbestimmung bei Kündigungen (Anhörungspflicht)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__102.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 75 BetrVG",
-        "title": "Grundsätze für die Behandlung der Betriebsangehörigen (Gleichbehandlung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__75.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      }
-    ],
+    "betrvgRefs": [],
     "actionItems": [
-      "Kündigungsanhörungen nach § 102 BetrVG gegen die neue Rechtsprechung prüfen und Widerspruchsgründe schärfen.",
-      "Bewerbungs-, Beförderungs- und Entgeltprozesse gemeinsam mit SBV/Gleichstellungsbeauftragten auf AGG-Risiken prüfen.",
-      "Originalentscheidung (7 ABR 30/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Information der SBV und des Arbeitgebers über die Grenzen der Botentätigkeit bei AU-Bescheinigungen",
+      "Prüfung bestehender betrieblicher Meldewege für AU-Bescheinigungen (z. B. HR-Portal, E-Mail-Richtlinien)",
+      "Sensibilisierung der Beteiligten, dass allgemeine HR-Aufgaben keinen Automatismus für die SBV darstellen"
     ],
     "affectedBVs": [
-      "BV Personalmaßnahmen / Kündigungsprozesse",
-      "BV Partnerschaftliches Verhalten / AGG-Beschwerdestelle",
-      "BV Auswahlrichtlinien"
+      "Betriebsvereinbarung über das betriebliche Eingliederungsmanagement (BEM)",
+      "Betriebsvereinbarung zur Nutzung von IT und E-Mail am Arbeitsplatz"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 7 ABR 30/25 (2026-12-10) verwiesen werden – insbesondere im Kontext von § 102 BetrVG.",
-    "keyQuote": "Die Rechtsbeschwerde der Schwerbehindertenvertretung gegen den Beschluss des Landesarbeitsgerichts München vom 5. Dezember 2024 – 3 TaBV 56/24 – wird zurückgewiesen."
+    "argumentationTip": "Weist der Arbeitgeber darauf hin, dass die SBV keine allgemeinen Verwaltungsaufgaben (wie das Weiterleiten von Krankmeldungen ohne Sonderbedarf) wahrnehmen darf, stützt er sich auf die Rechtsprechung des BAG (BAG, Beschluss vom 10.12.2026 – 7 ABR 30/25).",
+    "keyQuote": "Es zählt nicht ohne Weiteres zu den der Schwerbehindertenvertretung nach § 178 Abs. 1 Satz 1 SGB IX übertragenen Aufgaben, Arbeitsunfähigkeitsbescheinigungen schwerbehinderter oder ihnen gleichgestellter Arbeitnehmer an die Arbeitgeberin…"
   },
   {
     "id": "lag-hessisches-l-12-ta-318-26",
@@ -783,53 +505,47 @@
     "originalTitle": "Hessisches Landesarbeitsgericht (Beschluss) – 12 Ta 318/26",
     "leitsatz": "Der Gegenstandswert der anwaltlichen Tätigkeit in einem Beschlussverfahren, welches auf die Untersagung von Kündigungen bis zum Abschluss der Verhandlungen über einen Interessenausgleich gerichtet ist, bestimmt sich nicht nach II.14.7 des Streitwertkatalogs, weil eine entsprechende Festsetzung bei einer Vielzahl von…",
     "rawExcerpt": "Anmerkung Der Gegenstandswert der anwaltlichen Tätigkeit in einem Beschlussverfahren, welches auf die Untersagung von Kündigungen bis zum Abschluss der Verhandlungen über einen Interessenausgleich gerichtet ist, bestimmt sich nicht nach II.14.7 des Streitwertkatalogs, weil eine entsprechende Festsetzung bei einer Vielzahl von Betroffenen zu ungerechtfertigt hohen Gegenstandswerten führen würde. In Ansatz zu bringen ist vielmehr in einem ersten Schritt der Ausgangswert nach § 23 Abs. 3 S. 2 RVG, der nach Lage des Falles ggf. angemessen zu erhöhen (oder zu verringern) ist. Sodann ist abhängig…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Hessisches Landesarbeitsgericht (Beschluss) – 12 Ta 318/26",
-    "summary": "Der Gegenstandswert der anwaltlichen Tätigkeit in einem Beschlussverfahren, welches auf die Untersagung von Kündigungen bis zum Abschluss der Verhandlungen über einen Interessenausgleich gerichtet ist, bestimmt sich nicht nach II.14.7 des Streitwertkatalogs, weil eine entsprechende Festsetzung bei einer Vielzahl von…",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (LAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Kündigung & Betriebsrat & Freistellung. Relevante Normen: § 102 BetrVG, § 80 BetrVG, § 37 BetrVG, § 40 BetrVG.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "Gegenstandswert bei Kündigungs-Unterlassung nach § 111 BetrVG begrenzt",
+    "summary": "Das Hessische LAG hat entschieden, dass der Gegenstandswert für anwaltliche Tätigkeiten bei Unterlassungsklagen gegen Kündigungen während laufender Interessenausgleichsverhandlungen nicht nach den Regeln für personelle Massenmaßnahmen (Streitwertkatalog II.14.7) berechnet werden darf. Dies würde zu ungerechtfertigt hohen Werten führen. Stattdessen ist der Ausgangswert nach dem RVG maßgeblich, der unter Rückgriff auf die gesetzlichen Entlassungsstufen (ähnlich § 17 KSchG) moderat angepasst wird.",
+    "brImpact": "Für den Betriebsrat hat die Entscheidung finanzielle Bedeutung, wenn er im Wege einer einstweiligen Verfügung Kündigungen bis zum Abschluss von Interessenausgleichsverhandlungen stoppt. Die Klarstellung verhindert überzogene Streitwerte bei anwaltlicher Vertretung, dämpft aber gleichzeitig das Kostenrisiko im Beschlussverfahren.",
     "topics": [
+      "Mitbestimmung",
       "Kündigung",
-      "Betriebsrat & Freistellung",
-      "Betriebsvereinbarung"
+      "Betriebsrat & Freistellung"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 102 BetrVG",
-        "title": "Mitbestimmung bei Kündigungen (Anhörungspflicht)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__102.html"
+        "paragraph": "§ 111 BetrVG",
+        "title": "Interessenausgleich bei Betriebsänderungen",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__111.html"
       },
       {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+        "paragraph": "§ 112 BetrVG",
+        "title": "Sozialplan",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__112.html"
       },
       {
-        "paragraph": "§ 37 BetrVG",
-        "title": "Ehrenamt, Arbeitsbefreiung & Schulungen",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__37.html"
-      },
-      {
-        "paragraph": "§ 40 BetrVG",
-        "title": "Kosten und Sachaufwand des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__40.html"
+        "paragraph": "§ 112a BetrVG",
+        "title": "Ausgleich von Härten in Betrieben",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__112a.html"
       }
     ],
     "actionItems": [
-      "Kündigungsanhörungen nach § 102 BetrVG gegen die neue Rechtsprechung prüfen und Widerspruchsgründe schärfen.",
-      "Entscheidung im Gremium besprechen und ggf. Beschlussfassung bzw. Schulungsplanung anpassen.",
-      "Originalentscheidung (12 Ta 318/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Bei juristischen Schritten zur Unterlassung von Kündigungen (z.B. einstweilige Verfügung) die Streitwertberechnung nach der moderateren Stufung des LAG anstelle des Streitwertkatalogs für Massenverfahren prüfen.",
+      "Das Kosten- und Kostenrisiko-Verhältnis für anwaltliche Vertretung bei Unterlassungsanträgen nach § 111 BetrVG im Gremium realistisch einschätzen.",
+      "Im Falle von Vergleichen oder Einigungsstellenverfahren darauf achten, dass die Wertfestsetzung für anwaltliche Gebühren sachgerecht erfolgt."
     ],
     "affectedBVs": [
-      "BV Personalmaßnahmen / Kündigungsprozesse",
-      "Geschäftsordnung des Betriebsrats",
-      "Regelungsabrede BR-Arbeit"
+      "Interessenausgleich",
+      "Sozialplan"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Hessisches Landesarbeitsgericht, Az. 12 Ta 318/26 (2026-11-18) verwiesen werden – insbesondere im Kontext von § 102 BetrVG.",
-    "keyQuote": "Der Gegenstandswert der anwaltlichen Tätigkeit in einem Beschlussverfahren, welches auf die Untersagung von Kündigungen bis zum Abschluss der Verhandlungen über einen Interessenausgleich gerichtet ist, bestimmt sich nicht nach…"
+    "argumentationTip": "Die Empfehlung unter II.14.7 des Streitwertkatalogs für personelle Massenmaßnahmen ist auf Unterlassungsanträge im Rahmen von Betriebsänderungen nach § 111 BetrVG nicht unbesehen anwendbar, da dies zu unverhältnismäßig hohen Gegenstandswerten führt (LAG Hessen, Beschluss vom 18.11.2026 – 12 Ta 318/26).",
+    "keyQuote": "Der Gegenstandswert der anwaltlichen Tätigkeit in einem Beschlussverfahren, welches auf die Untersagung von Kündigungen bis zum Abschluss der Verhandlungen über einen Interessenausgleich gerichtet ist, bestimmt sich nicht nach II.14.7 des…"
   },
   {
     "id": "bag-1-abr-4-26",
@@ -843,52 +559,40 @@
     "documentStage": "pressemitteilung",
     "originalTitle": "Sozialplan - Zeitpunkt der Betriebsratswahl",
     "rawExcerpt": "Ein erstmals gewählter Betriebsrat hat ein Mitbestimmungsrecht auf Abschluss eines Sozialplans, wenn er gewählt worden ist, bevor der Arbeitgeber mit der Durchführung der Betriebsänderung begonnen hat. Die Arbeitgeberin ist die deutsche Zweigniederlassung einer international tätigen Bank mit Sitz im Ausland. Der Antragsteller ist der an einem deutschen Standort gebildete Betriebsrat. Die Konzernobergesellschaft entschloss sich im August 2023, ihr europäisches Bankengeschäft zu konzentrieren und ua. einen in Deutschland gelegenen Betrieb stillzulegen. Die deutsche Arbeitgeberin entschied, die…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
     "relevanceScore": 5,
-    "headline": "Sozialplan - Zeitpunkt der Betriebsratswahl",
-    "summary": "Ein erstmals gewählter Betriebsrat hat ein Mitbestimmungsrecht auf Abschluss eines Sozialplans, wenn er gewählt worden ist, bevor der Arbeitgeber mit der Durchführung der Betriebsänderung begonnen hat. Die Arbeitgeberin ist die deutsche Zweigniederlassung einer international tätigen Bank mit Sitz im Ausland.",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (BAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Leiharbeit & Befristung & Betriebsrat & Freistellung. Relevante Normen: § 99 BetrVG, § 92 BetrVG, § 80 BetrVG, § 37 BetrVG.",
+    "headline": "Neuer Betriebsrat hat Sozialplan-Mitbestimmung bei späterer Betriebsänderung",
+    "summary": "Das Bundesarbeitsgericht hat entschieden, dass ein erst kürzlich gewählter Betriebsrat ein volles Mitbestimmungsrecht beim Sozialplan hat, sofern zum Zeitpunkt seiner Wahl noch nicht mit der tatsächlichen Durchführung der Betriebsänderung begonnen wurde. Die bloße Bekanntgabe der Planungen gegenüber Behörden, Belegschaft oder Öffentlichkeit reicht für den Beginn der Durchführung nicht aus. Damit hatte die Rechtsbeschwerde des Betriebsrats Erfolg.",
+    "brImpact": "Auch wenn die unternehmerische Entscheidung zur Stilllegung bereits gefallen und öffentlich gemacht wurde, kann ein neu gewählter Betriebsrat einen Sozialplan erzwingen, solange die Umsetzung (die Durchführung) noch aussteht. Dies stärkt die Beteiligungsrechte frisch gewählter Gremien bei anstehenden Restrukturierungen massiv.",
     "topics": [
-      "Leiharbeit & Befristung",
-      "Betriebsrat & Freistellung",
-      "Betriebsvereinbarung"
+      "Mitbestimmung",
+      "Betriebsrat & Freistellung"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
+        "paragraph": "§ 112 Abs. 1 Satz 2 BetrVG",
+        "title": "Sozialplan",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__112.html"
       },
       {
-        "paragraph": "§ 92 BetrVG",
-        "title": "Personalplanung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__92.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 37 BetrVG",
-        "title": "Ehrenamt, Arbeitsbefreiung & Schulungen",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__37.html"
+        "paragraph": "§ 112 Abs. 4 BetrVG",
+        "title": "Einigungsstelle bei Sozialplan",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__112.html"
       }
     ],
     "actionItems": [
-      "Einsatzdauer von Leiharbeitnehmern und Befristungsquoten über Auskunftsanspruch (§ 80 Abs. 2 BetrVG) prüfen.",
-      "Entscheidung im Gremium besprechen und ggf. Beschlussfassung bzw. Schulungsplanung anpassen.",
-      "Originalentscheidung (1 ABR 4/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Prüfen Sie bei anstehenden Restrukturierungen genau, wann der Arbeitgeber tatsächlich mit der Umsetzung begonnen hat.",
+      "Machen Sie bei einer Betriebsänderung unverzüglich Ihren Anspruch auf Verhandlungen über einen Interessenausgleich und Sozialplan geltend.",
+      "Leiten Sie bei Blockadehaltung des Arbeitgebers umgehend das Verfahren zur Anrufung der Einigungsstelle nach § 112 Abs. 4 BetrVG ein."
     ],
     "affectedBVs": [
-      "BV Fremdpersonaleinsatz / Leiharbeit",
-      "BV Personalplanung",
-      "Geschäftsordnung des Betriebsrats"
+      "Sozialplan",
+      "Interessenausgleich"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 1 ABR 4/26 (2026-11-17) verwiesen werden – insbesondere im Kontext von § 99 BetrVG.",
+    "argumentationTip": "Das Bundesarbeitsgericht hat im Beschluss vom 17. November 2026 (1 ABR 4/26) klargestellt, dass ein Mitbestimmungsrecht beim Sozialplan nicht entfällt, bloß weil die unternehmerische Entscheidung bei der Wahl bereits feststand. Entscheidend ist allein der Beginn der tatsächlichen Durchführung.",
     "keyQuote": "Ein erstmals gewählter Betriebsrat hat ein Mitbestimmungsrecht auf Abschluss eines Sozialplans, wenn er gewählt worden ist, bevor der Arbeitgeber mit der Durchführung der Betriebsänderung begonnen hat."
   },
   {
@@ -905,53 +609,36 @@
     "originalTitle": "1. Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine konkrete Konfliktlage am bisherigen Arbeitsort zur Sicherung oder Wiederherstellung des Betriebsfriedens…",
     "leitsatz": "1. Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine konkrete Konfliktlage am bisherigen Arbeitsort zur Sicherung oder Wiederherstellung des Betriebsfriedens und/oder Ablaufs erfolgen; hierin liegt ein berechtigtes Interesse zur Begründung der Billigkeit der Ausübung des Direktionsrechts.",
     "rawExcerpt": "Leitsatz 1. Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine konkrete Konfliktlage am bisherigen Arbeitsort zur Sicherung oder Wiederherstellung des Betriebsfriedens und/oder Ablaufs erfolgen; hierin liegt ein berechtigtes Interesse zur Begründung der Billigkeit der Ausübung des Direktionsrechts. 2. In solchen Fällen ist es grundsätzlich Sache des Arbeitgebers zu entscheiden, wie er auf Konfliktlagen reagieren will. Insbesondere ist er nicht gehalten, zunächst die Ursachen und Verantwortlichkeiten für die Konfliktlage aufzuklären.…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "mittel",
-    "relevanceScore": 3,
-    "headline": "1. Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine…",
-    "summary": "Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine konkrete Konfliktlage am bisherigen Arbeitsort zur Sicherung oder Wiederherstellung des Betriebsfriedens und/oder Ablaufs erfolgen; hierin liegt ein berechtigtes Interesse zur Begründung der Billigkeit der Ausübung des Direktionsrechts.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Arbeitszeit & Urlaub & Vergütung & Tarif. Entscheidungen auf LAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevance": "hoch",
+    "relevanceScore": 4,
+    "headline": "LAG Baden-Württemberg: Versetzung zur Beilegung von Teamkonflikten rechtmäßig",
+    "summary": "Das LAG Baden-Württemberg hat entschieden, dass der Arbeitgeber eine Beschäftigte im Wege des Direktionsrechts an einen anderen Standort versetzen darf, um eine konkrete Konfliktlage und Störungen des Betriebsfriedens zu beseitigen. Der Arbeitgeber muss dabei nicht zwingend die genauen Ursachen und Verantwortlichkeiten im Detail aufklären. Das Gericht prüft lediglich objektiv, ob die Entscheidung billigem Ermessen entspricht, wobei eine verbleibende Präsenzpflicht von zwei Tagen pro Woche und die Möglichkeit zum mobilen Arbeiten längere Anfahrtswege zumutbar machen.",
+    "brImpact": "Für den Betriebsrat bedeutet dies, dass Arbeitgeber bei schwerwiegenden Teamkonflikten ein starkes Instrument in der Hand haben, um durch Versetzungen zu intervenieren. Im Rahmen der Anhörung nach § 99 BetrVG muss der BR prüfen, ob die Versetzung formell korrekt ist und ob das Auswahlermessen des Arbeitgebers sachlich nachvollziehbar ist, wobei die Hürden für die gerichtliche und betriebliche Überprüfung der arbeitgeberseitigen Konfliktbewältigungsstrategie hoch hängen.",
     "topics": [
-      "Arbeitszeit & Urlaub",
-      "Vergütung & Tarif",
-      "KI, IT & Datenschutz"
+      "Mitbestimmung",
+      "Arbeitszeit & Urlaub"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
+        "paragraph": "§ 99 BetrVG",
+        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Versetzung)",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
       }
     ],
     "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (14 Sa 28/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Bei Versetzungen wegen angeblicher Konflikte im Team genau prüfen, ob der Arbeitgeber eine tatsächliche Störung des Betriebsfriedens nachweisen kann oder ob es sich um vage Behauptungen handelt.",
+      "Im Rahmen der Anhörung nach § 99 BetrVG darauf achten, ob gesundheitliche Einschränkungen (wie GdB oder Atteste) des betroffenen Mitarbeiters im Rahmen des billigen Ermessens berücksichtigt wurden.",
+      "Sicherstellen, dass bestehende Dienstvereinbarungen zum mobilen Arbeiten oder zur Arbeitsplatzgestaltung bei Versetzungen konsequent angewendet werden."
     ],
     "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
+      "Dienstvereinbarung zum mobilen Arbeiten",
+      "Betriebsvereinbarung zum Betriebsfrieden / Konfliktmanagement"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Landesarbeitsgericht Baden-Württemberg, Az. 14 Sa 28/25 (2026-11-12) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine konkrete Konfliktlage am bisherigen Arbeitsort zur Sicherung oder Wiederherstellung des Betriebsfriedens und/oder…"
+    "argumentationTip": "Der Arbeitgeber kann sich darauf berufen, dass nach der Rechtsprechung des LAG Baden-Württemberg (Az.: 14 Sa 28/25) die Versetzung zur Beilegung einer konkreten Konfliktlage ein berechtigtes Interesse darstellt und der Arbeitgeber nicht verpflichtet ist, vorab jede Verursachung im Detail aufzuklären.",
+    "keyQuote": "Die Versetzung eines Arbeitnehmers an einen anderen Arbeitsort kann unter anderem auch als Reaktion auf eine konkrete Konfliktlage am bisherigen Arbeitsort zur Sicherung oder Wiederherstellung des Betriebsfriedens und/oder Ablaufs erfolgen"
   },
   {
     "id": "lag-landesarbeit-2-tabv-1-26",
@@ -967,30 +654,32 @@
     "originalTitle": "1. Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (§§ 7 Abs. 2 Satz 2, 13 Abs. 2 Satz 1 WODrittelbG) stellt über die Identifizierbarkeit der Bewerber hinaus eine wichtige…",
     "leitsatz": "1. Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (§§ 7 Abs. 2 Satz 2, 13 Abs. 2 Satz 1 WODrittelbG) stellt über die Identifizierbarkeit der Bewerber hinaus eine wichtige Entscheidungsheuristik für die Wähler dar, die Rückschlüsse auf die Eignung der Bewerber zulässt. Noch im Moment der Stimmabgabe gewinnen die Wähler durch die Angabe zur Art der Beschäftigung auf dem Stimmzettel Informationen, die entscheidungserheblich sein können. Das Fehlen dieser Ang",
     "rawExcerpt": "Leitsatz 1. Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (§§ 7 Abs. 2 Satz 2, 13 Abs. 2 Satz 1 WODrittelbG) stellt über die Identifizierbarkeit der Bewerber hinaus eine wichtige Entscheidungsheuristik für die Wähler dar, die Rückschlüsse auf die Eignung der Bewerber zulässt. Noch im Moment der Stimmabgabe gewinnen die Wähler durch die Angabe zur Art der Beschäftigung auf dem Stimmzettel Informationen, die entscheidungserheblich sein können. Das Fehlen dieser Angabe stellt die Verletzung einer wesentlichen Verfahrensvorschrift iSv. § 11 Abs. 1…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "1. Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (§§ 7 Abs. 2 Satz 2…",
-    "summary": "Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (§§ 7 Abs. 2 Satz 1 WODrittelbG) stellt über die Identifizierbarkeit der Bewerber hinaus eine wichtige Entscheidungsheuristik für die Wähler dar, die Rückschlüsse auf die Eignung der Bewerber zulässt.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Mitbestimmung. Entscheidungen auf LAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevanceScore": 5,
+    "headline": "Aufsichtsratswahl: Fehlen von Angaben zur Beschäftigungsart auf Stimmzetteln führt zur Anfechtbarkeit",
+    "summary": "Das LAG Baden-Württemberg hat bestätigt, dass die Angabe der Art der Beschäftigung von Wahlbewerbern auf Wahlvorschlägen und Stimmzetteln zwingend ist. Fehlen diese Angaben sowie das Geburtsdatum, liegt ein schwerwiegender Verfahrensverstoß vor, der bei Betrieben mit über 1.000 Wahlberechtigten zur Anfechtbarkeit der Wahl führt. Im konkreten Fall wurde die Beschwerde gegen die Ungültigkeitserklärung einer Aufsichtsratswahl verworfen.",
+    "brImpact": "Für Betriebsräte und insbesondere Wahlvorstände verdeutlicht die Entscheidung, wie wichtig die akribische Einhaltung formaler Vorgaben bei Wahlen (hier nach dem DrittelbG) ist. Formfehler wie fehlende Angaben zur Beschäftigungsart oder die Verwendung von reinen Spitznamen statt korrekter Vornamen auf den Stimmzetteln gefährden den gesamten Wahlprozess und können die Wahl kippen.",
     "topics": [
       "Mitbestimmung"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+        "paragraph": "§ 19 BetrVG",
+        "title": "Anfechtung der Wahl",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__19.html"
       }
     ],
     "actionItems": [
-      "Originalentscheidung (2 TaBV 1/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Wahlvorstände für anstehende Wahlen explizit auf die vollständige Erfassung und Angabe aller Pflichtangaben (Geburtsdatum, Art der Beschäftigung, korrekte Vornamen) auf Wahlvorschlägen und Stimmzetteln hinweisen.",
+      "Sicherstellen, dass keine Spitznamen oder unvollständigen Personaldaten auf offiziellen Wahlunterlagen verwendet werden.",
+      "Bei Betriebsgrößen von über 1.000 Beschäftigten besonders streng auf formale Fehlerfreiheit achten, da hier eine unternehmensweite persönliche Kenntnis der Kandidaten gerichtlich nicht unterstellt wird."
     ],
     "affectedBVs": [],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Landesarbeitsgericht Baden-Württemberg, Az. 2 TaBV 1/26 (2026-11-10) verwiesen werden – insbesondere im Kontext von § 80 BetrVG.",
-    "keyQuote": "Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (§§ 7 Abs."
+    "argumentationTip": "Verweist der Arbeitgeber bei formellen Fehlern im Wahlverfahren auf eine vermeintliche Bekanntheit der Kandidaten im Betrieb, entgegnet der Betriebsrat mit dem LAG Baden-Württemberg (2 TaBV 1/26), dass bei großen Betrieben über 1.000 Beschäftigten eine persönliche Kenntnis der Beschäftigungsart nicht unterstellt werden kann und das Fehlen dieser Pflichtangabe den Bestand der Wahl gefährdet.",
+    "keyQuote": "Die Angabe der Art der Beschäftigung der Wahlbewerber auf Wahlvorschlag und Stimmzettel (...) stellt über die Identifizierbarkeit der Bewerber hinaus eine wichtige Entscheidungsheuristik für die Wähler dar"
   },
   {
     "id": "bag-2-azr-196-22",
@@ -1004,53 +693,30 @@
     "documentStage": "pressemitteilung",
     "originalTitle": "Kündigung wegen Kirchenaustritts",
     "rawExcerpt": "Die Kündigung eines Arbeitsverhältnisses wegen des von einer Arbeitnehmerin gegenüber der zuständigen staatlichen Stelle erklärten, im Übrigen nicht publik gemachten Kirchenaustritts benachteiligt diese in unzulässiger Weise wegen ihrer Religion, wenn ihr kirchlicher Arbeitgeber mit den gleichen Aufgaben auch Personen beschäftigt, die nicht Mitglied dieser Kirche sind. Die Klägerin war seit Februar 2006 bei dem beklagten Verein, einem Frauen- und Fachverband in der katholischen Kirche, der sich der Hilfe für Kinder, Jugendliche, Frauen und ihre Familien in besonderen Lebenslagen widmet, ua.…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Kündigung wegen Kirchenaustritts",
-    "summary": "Die Kündigung eines Arbeitsverhältnisses wegen des von einer Arbeitnehmerin gegenüber der zuständigen staatlichen Stelle erklärten, im Übrigen nicht publik gemachten Kirchenaustritts benachteiligt diese in unzulässiger Weise wegen ihrer Religion, wenn ihr kirchlicher Arbeitgeber mit den gleichen Aufgaben auch Personen beschäftigt, die nicht Mitglied dieser Kirche sind.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Kündigung & Vergütung & Tarif. Entscheidungen auf BAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "Kündigung wegen Kirchenaustritts bei kirchlichen Arbeitgebern unwirksam",
+    "summary": "Das BAG hat entschieden, dass die Kündigung einer Arbeitnehmerin wegen ihres Kirchenaustritts unzulässig ist, wenn der kirchliche Arbeitgeber dieselben Aufgaben auch mit Nicht-Kirchenmitgliedern besetzt. Eine unterschiedliche Behandlung wegen der Religion ist in diesem Fall nach dem AGG nicht gerechtfertigt. Die Kündigungen des katholischen Verbandes waren daher unwirksam.",
+    "brImpact": "Für Betriebsräte in kirchlichen Betrieben (nach Mitarbeitervertretungsgesetz oder BetrVG bei Tendenzbetrieben) verdeutlicht das Urteil, dass Loyalitätsanforderungen an die Kirchenzugehörigkeit nicht grenzenlos gelten. Werden vergleichbare Tätigkeiten auch von Konfessionslosen ausgeübt, greift der Kündigungsschutz voll, und der Betriebsrat kann sich bei entsprechenden Kündigungen erfolgreich auf den Verstoß gegen das AGG berufen.",
     "topics": [
       "Kündigung",
-      "Vergütung & Tarif",
       "Gleichbehandlung & AGG"
     ],
-    "betrvgRefs": [
-      {
-        "paragraph": "§ 102 BetrVG",
-        "title": "Mitbestimmung bei Kündigungen (Anhörungspflicht)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__102.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
-      }
-    ],
+    "betrvgRefs": [],
     "actionItems": [
-      "Kündigungsanhörungen nach § 102 BetrVG gegen die neue Rechtsprechung prüfen und Widerspruchsgründe schärfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (2 AZR 196/22) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Prüfung bestehender Loyalitätsrichtlinien und Arbeitsvertragsrichtlinien (AVR) im Betrieb auf Gleichbehandlung",
+      "Kritische Begleitung von Kündigungen wegen Kirchenaustritts im Rahmen der Betriebsratsanhörung",
+      "Sensibilisierung der Personalverantwortlichen für die engen Grenzen von Benachteiligungen wegen der Religion"
     ],
     "affectedBVs": [
-      "BV Personalmaßnahmen / Kündigungsprozesse",
-      "BV Betriebliche Lohngestaltung / Prämien",
-      "BV Eingruppierung"
+      "Dienstvereinbarung über den Umgang mit Loyalitätsverstößen",
+      "Personalrichtlinien"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Bundesarbeitsgericht (BAG), Az. 2 AZR 196/22 (2026-11-05) verwiesen werden – insbesondere im Kontext von § 102 BetrVG.",
-    "keyQuote": "Die Kündigung eines Arbeitsverhältnisses wegen des von einer Arbeitnehmerin gegenüber der zuständigen staatlichen Stelle erklärten, im Übrigen nicht publik gemachten Kirchenaustritts benachteiligt diese in unzulässiger Weise…"
+    "argumentationTip": "Nach BAG-Rechtfertigung (2 AZR 196/22) ist eine Kündigung wegen Kirchenaustritts unwirksam, wenn der Arbeitgeber vergleichbare Aufgaben zeitgleich auch mit konfessionslosen Personen besetzt. Eine unterschiedliche Behandlung ist dann nach dem AGG nicht gerechtfertigt.",
+    "keyQuote": "Die Kündigung eines Arbeitsverhältnisses wegen des von einer Arbeitnehmerin gegenüber der zuständigen staatlichen Stelle erklärten [...] Kirchenaustritts benachteiligt diese in unzulässiger Weise wegen ihrer Religion..."
   },
   {
     "id": "lag-hessisches-l-5-tabv-31-26",
@@ -1066,53 +732,43 @@
     "originalTitle": "Die eigenmächtige Abweichung eines Arbeitnehmers von einem mitbestimmten PEP stellt für sich genommen noch keinen betriebsverfassungsrechtlichen Verstoß der Arbeitgeberin dar. Ein solcher liegt jedoch auch dann vor…",
     "leitsatz": "Die eigenmächtige Abweichung eines Arbeitnehmers von einem mitbestimmten PEP stellt für sich genommen noch keinen betriebsverfassungsrechtlichen Verstoß der Arbeitgeberin dar. Ein solcher liegt jedoch auch dann vor, wenn die Arbeitgeberin entsprechende Abweichungen duldet.",
     "rawExcerpt": "Leitsatz Die eigenmächtige Abweichung eines Arbeitnehmers von einem mitbestimmten PEP stellt für sich genommen noch keinen betriebsverfassungsrechtlichen Verstoß der Arbeitgeberin dar. Ein solcher liegt jedoch auch dann vor, wenn die Arbeitgeberin entsprechende Abweichungen duldet. Eine Duldung des Arbeitgebers ist jedoch anzunehmen, wenn im Rahmen der vorzunehmenden Würdigung der gesamten Umstände des Streitfalls hinreichende Anhaltspunkte dafür bestehen, dass gebotene Gegenmaßnahmen fehlen und die Untätigkeit deshalb als Hinnahme des Verhaltens zu bewerten ist Für eine Duldung spricht im…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
-    "relevanceScore": 4,
-    "headline": "Die eigenmächtige Abweichung eines Arbeitnehmers von einem mitbestimmten PEP stellt für sich genommen noch keinen…",
-    "summary": "Die eigenmächtige Abweichung eines Arbeitnehmers von einem mitbestimmten PEP stellt für sich genommen noch keinen betriebsverfassungsrechtlichen Verstoß der Arbeitgeberin dar. Ein solcher liegt jedoch auch dann vor, wenn die Arbeitgeberin entsprechende Abweichungen duldet.",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (LAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Arbeitszeit & Urlaub & Vergütung & Tarif. Relevante Normen: § 87 Abs. 1 Nr. 2 BetrVG, § 87 Abs. 1 Nr. 3 BetrVG, § 87 Abs. 1 Nr. 5 BetrVG, § 87 Abs. 1 Nr. 10 BetrVG.",
+    "relevanceScore": 5,
+    "headline": "Mitbestimmung beim Personaleinsatz: Arbeitgeber duldet keine Abweichungen vom PEP",
+    "summary": "Das Hessische Landesarbeitsgericht hat entschieden, dass der Arbeitgeber verpflichtet ist, die Einhaltung mitbestimmter Personaleinsatzpläne (PEP) sicherzustellen. Zwar sind eigenmächtige Abweichungen einzelner Beschäftigter noch kein Betriebsratsverstoß, doch wenn der Arbeitgeber diese systematisch hinnimmt oder nicht unterbindet, liegt eine unzulässige Duldung vor. Dem Arbeitgeber wurde daher bei Meidung von Ordnungsgeld untersagt, abweichende Arbeitszeiten oder Pausen zuzulassen.",
+    "brImpact": "Für Betriebsräte ist dieses Urteil ein starkes Instrument, um die tatsächliche Einhaltung von mitbestimmten Schicht- und Einsatzplänen einzufordern. Der Arbeitgeber kann sich nicht mehr damit herausreden, Abweichungen würden rein eigenmächtig durch die Belegschaft erfolgen, sofern er organisatorisch in der Lage ist, dies zu kontrollieren und nicht einschreitet.",
     "topics": [
+      "Mitbestimmung",
       "Arbeitszeit & Urlaub",
-      "Vergütung & Tarif",
-      "Betriebsrat & Freistellung"
+      "Betriebsvereinbarung"
     ],
     "betrvgRefs": [
       {
         "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
-        "title": "Beginn, Ende und Verteilung der Arbeitszeit",
+        "title": "Beginn und Ende der Arbeitszeit",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       },
       {
         "paragraph": "§ 87 Abs. 1 Nr. 3 BetrVG",
-        "title": "Vorübergehende Verkürzung/Verlängerung der Arbeitszeit (Überstunden)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 5 BetrVG",
-        "title": "Allgemeine Urlaubsgrundsätze & Urlaubsplan",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
+        "title": "Überstunden und Kurzarbeit",
         "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       }
     ],
     "actionItems": [
-      "Bestehende Betriebsvereinbarungen zu Arbeitszeit, Überstunden und Urlaub auf Anpassungsbedarf prüfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (5 TaBV 31/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Gleichen Sie regelmäßig die vereinbarten Personaleinsatzpläne mit den tatsächlichen Zeiterfassungsdaten ab.",
+      "Dokumentieren Sie systematische Abweichungen und fordern Sie den Arbeitgeber schriftlich zur Einhaltung auf.",
+      "Prüfen Sie im Wiederholungsfall gerichtliche Unterlassungsansprüche und die Androhung von Ordnungsgeldern."
     ],
     "affectedBVs": [
-      "BV Arbeitszeit & Gleitzeit",
-      "BV Urlaubsgrundsätze",
-      "BV Zeiterfassung"
+      "Betriebsvereinbarung über die Arbeitszeit",
+      "Betriebsvereinbarung zur elektronischen Zeiterfassung",
+      "Regelungen zum Verfahren der Erstellung von Personaleinsatzplänen"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Hessisches Landesarbeitsgericht, Az. 5 TaBV 31/26 (2026-10-29) verwiesen werden – insbesondere im Kontext von § 87 Abs. 1 Nr. 2 BetrVG.",
-    "keyQuote": "Die eigenmächtige Abweichung eines Arbeitnehmers von einem mitbestimmten PEP stellt für sich genommen noch keinen betriebsverfassungsrechtlichen Verstoß der Arbeitgeberin dar."
+    "argumentationTip": "Weisen Sie den Arbeitgeber darauf hin, dass er sich seiner betriebsverfassungsrechtlichen Verantwortung nicht durch mangelnde Kontrolle entziehen kann (Hessisches LAG, Beschluss vom 29.10.2026 - 5 TaBV 31/26).",
+    "keyQuote": "Der Arbeitgeber kann sich seiner betriebsverfassungsrechtlichen Verantwortung nicht dadurch entziehen, dass er eine in seinem Betrieb wiederholt auftretende mitbestimmungswidrige Praxis trotz bestehender Erkenntnismöglichkeiten nicht zur Kenntnis…"
   },
   {
     "id": "lag-landesarbeit-4-sa-75-25",
@@ -1128,52 +784,36 @@
     "originalTitle": "1. Ist es dem Arbeitgeber im Kündigungsschutzprozess gelungen, den Beweiswert der Arbeitsunfähigkeitsbescheinigung zu erschüttern, rückt der Arbeitnehmer in eine sekundäre Darlegungslast. Er hat dann zu seiner…",
     "leitsatz": "1. Ist es dem Arbeitgeber im Kündigungsschutzprozess gelungen, den Beweiswert der Arbeitsunfähigkeitsbescheinigung zu erschüttern, rückt der Arbeitnehmer in eine sekundäre Darlegungslast. Er hat dann zu seiner Erkrankung vorzutragen sowie zu den Verhaltensmaßregeln, die ihm der Arzt aufgegeben hat, und zu seiner Medikation. Er hat die ihn behandelnden Ärzte von der Schweigepflicht zu entbinden.",
     "rawExcerpt": "Leitsatz 1. Ist es dem Arbeitgeber im Kündigungsschutzprozess gelungen, den Beweiswert der Arbeitsunfähigkeitsbescheinigung zu erschüttern, rückt der Arbeitnehmer in eine sekundäre Darlegungslast. Er hat dann zu seiner Erkrankung vorzutragen sowie zu den Verhaltensmaßregeln, die ihm der Arzt aufgegeben hat, und zu seiner Medikation. Er hat die ihn behandelnden Ärzte von der Schweigepflicht zu entbinden. 2. Sind die Umstände, die den Beweiswert der Arbeitsunfähigkeitsbescheinigung erschüttern, so gravierend, dass sie zugleich ein starkes Indiz für die Behauptung des Arbeitgebers darstellen…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
     "relevance": "hoch",
     "relevanceScore": 4,
-    "headline": "1. Ist es dem Arbeitgeber im Kündigungsschutzprozess gelungen, den Beweiswert der…",
-    "summary": "Ist es dem Arbeitgeber im Kündigungsschutzprozess gelungen, den Beweiswert der Arbeitsunfähigkeitsbescheinigung zu erschüttern, rückt der Arbeitnehmer in eine sekundäre Darlegungslast. Er hat dann zu seiner Erkrankung vorzutragen sowie zu den Verhaltensmaßregeln, die ihm der Arzt aufgegeben hat, und zu seiner Medikation.",
-    "brImpact": "Direkter Betriebsverfassungs-Bezug (LAG): Betrifft Mitbestimmungs- oder Beteiligungsrechte im Bereich Kündigung & Vergütung & Tarif. Relevante Normen: § 102 BetrVG, § 80 BetrVG, § 87 Abs. 1 Nr. 10 BetrVG, § 99 BetrVG.",
+    "headline": "LAG BW: Erschütterter Beweiswert einer AU erfordert umfassenden Arbeitnehmervortrag",
+    "summary": "Das Landesarbeitsgericht hat klargestellt, dass bei einer erheblichen Erschütterung des Beweiswerts einer Arbeitsunfähigkeitsbescheinigung (hier: Teilnahme an einem intensiven Tanzworkshop trotz Krankschreibung) den Arbeitnehmer eine strenge sekundäre Darlegungslast trifft. Gelingt es dem Arbeitnehmer nicht, die Zweifel substanziiert und widerspruchsfrei auszuräumen – etwa durch konkreten Vortrag zu ärztlichen Verhaltensmaßregeln und Medikation –, gilt der Vorwurf des Arbeitgebers (hier: Verdachtskündigung wegen Entgeltfortzahlungsbetrugs) als zugestanden.",
+    "brImpact": "Für den Betriebsrat bedeutet dieses Urteil, dass bei Kündigungen wegen des Verdachts von Krankheitsmissbrauch hohe Anforderungen an die Beweisführung und die Prüfung im Rahmen der Betriebsratsanhörung nach § 102 BetrVG gestellt werden. Widerspricht der Betriebsrat pauschal ohne sachverhaltsspezifische Begründung, verliert der betroffene Arbeitnehmer wichtige prozessuale Argumente (wie den gesetzlichen Weiterbeschäftigungsanspruch nach § 102 Abs. 5 BetrVG). Der Betriebsrat muss daher bei Anhörungen sehr genau hinsehen, ob die Vorwürfe des Arbeitgebers substantiiert sind.",
     "topics": [
       "Kündigung",
-      "Vergütung & Tarif",
+      "Arbeitsschutz & Gesundheit",
       "Betriebsrat & Freistellung"
     ],
     "betrvgRefs": [
       {
         "paragraph": "§ 102 BetrVG",
-        "title": "Mitbestimmung bei Kündigungen (Anhörungspflicht)",
+        "title": "Mitbestimmung bei Kündigungen",
         "url": "https://www.gesetze-im-internet.de/betrvg/__102.html"
-      },
-      {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
-      },
-      {
-        "paragraph": "§ 87 Abs. 1 Nr. 10 BetrVG",
-        "title": "Fragen der betrieblichen Lohngestaltung",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
-      },
-      {
-        "paragraph": "§ 99 BetrVG",
-        "title": "Mitbestimmung bei personellen Einzelmaßnahmen (Einstellung, Eingruppierung, Versetzung)",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__99.html"
       }
     ],
     "actionItems": [
-      "Kündigungsanhörungen nach § 102 BetrVG gegen die neue Rechtsprechung prüfen und Widerspruchsgründe schärfen.",
-      "Überwachungspflicht nach § 80 Abs. 1 Nr. 1 BetrVG nutzen und tarifliche bzw. betriebliche Vergütungsregeln kontrollieren.",
-      "Originalentscheidung (4 Sa 75/25) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Bei arbeitgeberseitigen Kündigungen wegen angeblich vorgetäuschter Krankheit die Plausibilität der Betriebsratsanhörung nach § 102 BetrVG genau prüfen.",
+      "Darauf achten, dass ein möglicher Widerspruch des Betriebsrats stets hinreichend konkret begründet wird, um dem Arbeitnehmer den Weiterbeschäftigungsanspruch nach § 102 Abs. 5 BetrVG zu sichern.",
+      "Beschäftigte im Gremium oder in Sprechstunden für die arbeitsrechtlichen Risiken von genesungswidrigem Verhalten während einer Krankschreibung sensibilisieren."
     ],
     "affectedBVs": [
-      "BV Personalmaßnahmen / Kündigungsprozesse",
-      "BV Betriebliche Lohngestaltung / Prämien",
-      "BV Eingruppierung"
+      "Betriebsvereinbarung zum Betrieblichen Eingliederungsmanagement (BEM)",
+      "Betriebsvereinbarung über die Ordnung im Betrieb und Meldepflichten bei Arbeitsunfähigkeit"
     ],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Landesarbeitsgericht Baden-Württemberg, Az. 4 Sa 75/25 (2026-10-28) verwiesen werden – insbesondere im Kontext von § 102 BetrVG.",
+    "argumentationTip": "Im Rahmen der Betriebsratsanhörung nach § 102 BetrVG muss der Arbeitgeber den Kündigungssachverhalt lückenlos und nachvollziehbar darlegen; pauschale Verdächtigungen reichen ohne konkrete Indizien für eine erschütterte Arbeitsunfähigkeit nicht aus.",
     "keyQuote": "Ist es dem Arbeitgeber im Kündigungsschutzprozess gelungen, den Beweiswert der Arbeitsunfähigkeitsbescheinigung zu erschüttern, rückt der Arbeitnehmer in eine sekundäre Darlegungslast."
   },
   {
@@ -1190,29 +830,32 @@
     "originalTitle": "Arbeitnehmer können aufgrund der Haftungsbeschränkung des § 104 Abs. 1 SGB VII in der Regel keinen Schadensersatz von ihrem Arbeitgeber verlangen, wenn eine Tätowierung infolge eines Arbeitsunfalls beschädigt wird.",
     "leitsatz": "Arbeitnehmer können aufgrund der Haftungsbeschränkung des § 104 Abs. 1 SGB VII in der Regel keinen Schadensersatz von ihrem Arbeitgeber verlangen, wenn eine Tätowierung infolge eines Arbeitsunfalls beschädigt wird.",
     "rawExcerpt": "Leitsatz Arbeitnehmer können aufgrund der Haftungsbeschränkung des § 104 Abs. 1 SGB VII in der Regel keinen Schadensersatz von ihrem Arbeitgeber verlangen, wenn eine Tätowierung infolge eines Arbeitsunfalls beschädigt wird. Verfahrensgang vorgehend ArbG Freiburg (Breisgau), 3. Dezember 2025, 12 Ca 109/25, Urteil nachgehend BAG, kein Datum verfügbar, 8 AZR 236/26 Tenor I. Die Berufung des Klägers gegen das Urteil des Arbeitsgerichts Freiburg - Kammern Lörrach - vom 3. Dezember 2025 - 12 Ca 109/25 - wird zurückgewiesen. II. Der Kläger trägt die Kosten des Berufungsverfahrens. III. Die Revision…",
-    "analysisMode": "heuristic",
-    "analysisModel": "BetrVG-Regelwerk (Basis-Modus)",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
     "brRelevant": true,
-    "relevance": "gering",
+    "relevance": "mittel",
     "relevanceScore": 2,
-    "headline": "Arbeitnehmer können aufgrund der Haftungsbeschränkung des § 104 Abs. 1 SGB VII in der Regel keinen Schadensersatz…",
-    "summary": "Arbeitnehmer können aufgrund der Haftungsbeschränkung des § 104 Abs. 1 SGB VII in der Regel keinen Schadensersatz von ihrem Arbeitgeber verlangen, wenn eine Tätowierung infolge eines Arbeitsunfalls beschädigt wird.",
-    "brImpact": "Praxisrelevant für die Überwachungs- und Gestaltungsaufgaben des Betriebsrats im Themenfeld Mitbestimmung. Entscheidungen auf LAG-Ebene prägen die betriebliche Umsetzung und Auslegung bestehender Regelungen.",
+    "headline": "Arbeitsunfall: Keine Extrakosten für beschädigte Tattoos wegen Haftungsausschluss",
+    "summary": "Bei einem Arbeitsunfall erlitt ein Beschäftigter Verbrennungen an den Unterarmen, wodurch auch seine Tattoos beschädigt wurden. Das LAG Baden-Württemberg hat entschieden, dass hierfür kein privater Schadensersatzanspruch gegen den Arbeitgeber besteht, da eine Tätowierung keinen eigenständigen Sachschaden, sondern Teil eines geschützten Personenschadens nach § 104 SGB VII darstellt.",
+    "brImpact": "Für den Betriebsrat verdeutlicht das Urteil die weitreichende Schutz- und Ausschlusswirkung der gesetzlichen Unfallversicherung bei Arbeitsunfällen. Auch wenn Körperschmuck wie Tattoos optisch beschädigt wird, greift der gesetzliche Haftungsausschluss, was zivilrechtliche Schadensersatzansprüche gegen den Arbeitgeber im Regelfall ausschließt.",
     "topics": [
-      "Mitbestimmung"
+      "Arbeitsschutz & Gesundheit"
     ],
     "betrvgRefs": [
       {
-        "paragraph": "§ 80 BetrVG",
-        "title": "Allgemeine Aufgaben & Überwachungspflicht des Betriebsrats",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+        "paragraph": "§ 87 Abs. 1 Nr. 7 BetrVG",
+        "title": "Gesundheitsschutz und Unfallverhütung",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
       }
     ],
     "actionItems": [
-      "Originalentscheidung (9 Sa 4/26) bei Bedarf als Tagesordnungspunkt für die nächste BR-Sitzung vormerken."
+      "Präventionsmaßnahmen im Arbeitsschutz (z. B. Gefährdungsbeurteilungen bei Explosionsgefahr) weiter verstärken, um Unfälle von vornherein zu verhindern",
+      "Betroffenen Beschäftigten nach Arbeitsunfällen Unterstützung beim Kontakt mit der Berufsgenossenschaft (BG) anbieten"
     ],
-    "affectedBVs": [],
-    "argumentationTip": "Im Gespräch mit dem Arbeitgeber kann auf Landesarbeitsgericht Baden-Württemberg, Az. 9 Sa 4/26 (2026-10-19) verwiesen werden – insbesondere im Kontext von § 80 BetrVG.",
+    "affectedBVs": [
+      "Betriebsvereinbarung zum Arbeits- und Gesundheitsschutz"
+    ],
+    "argumentationTip": "Weist der Arbeitgeber darauf hin, dass Körperschmuck bei Unfällen kein zivilrechtlicher Sachschaden ist, sollte der Betriebsrat den Fokus konsequent auf die präventive Unfallverhütung legen, um körperliche Schäden der Belegschaft gänzlich zu vermeiden (LAG Baden-Württemberg, Az. 9 Sa 4/26).",
     "keyQuote": "Arbeitnehmer können aufgrund der Haftungsbeschränkung des § 104 Abs. 1 SGB VII in der Regel keinen Schadensersatz von ihrem Arbeitgeber verlangen, wenn eine Tätowierung infolge eines Arbeitsunfalls beschädigt wird."
   }
 ]

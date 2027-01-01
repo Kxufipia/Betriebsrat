@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { Ruling } from '../types';
+import { formatDateDe } from '../utils/format';
 
 interface RulingCardProps {
   ruling: Ruling;
@@ -48,12 +49,6 @@ const COURT_STYLES: Record<Ruling['courtLevel'], string> = {
   LAG: 'bg-slate-800 text-white dark:bg-slate-700 dark:text-slate-100',
   ArbG: 'bg-teal-700 text-white dark:bg-teal-600 dark:text-white',
 };
-
-export function formatDateDe(isoDate: string) {
-  const parts = isoDate.split('-');
-  if (parts.length !== 3) return isoDate;
-  return `${parts[2]}.${parts[1]}.${parts[0]}`;
-}
 
 export function RulingCard({
   ruling,

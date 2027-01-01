@@ -1,4 +1,12 @@
-import { buildBetrVGUrl, truncateAtWord } from './utils.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildLawUrl, truncateAtWord } from './utils.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+export const STANDARD_INDUSTRIES = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, '..', 'shared', 'industries.json'), 'utf8')
+);
 
 const STANDARD_TOPICS = [
   'Mitbestimmung',
@@ -11,22 +19,6 @@ const STANDARD_TOPICS = [
   'Betriebsrat & Freistellung',
   'Betriebsvereinbarung',
   'Arbeitsschutz & Gesundheit',
-];
-
-export const STANDARD_INDUSTRIES = [
-  'Branchenübergreifend',
-  'Callcenter & Kundenservice',
-  'Handel & Retail',
-  'Industrie & Produktion',
-  'IT & Tech',
-  'Gesundheit & Pflege',
-  'Logistik & Transport',
-  'Luftfahrt & Mobilität',
-  'Öffentlicher Dienst & Kirche',
-  'Finanzen & Versicherung',
-  'Gastronomie & Hotel',
-  'Medien & Rundfunk',
-  'Zeitarbeit & Personaldienstleistung',
 ];
 
 const INDUSTRY_RULES = [
@@ -184,8 +176,8 @@ STRIKTE REGELN:
   "summary": "2-4 verständliche Sätze: Worum ging es und wie hat das Gericht entschieden?",
   "brImpact": "2-3 Sätze: Was bedeutet das konkret für die Arbeit und Mitbestimmung des Betriebsrats?",
   "topics": ["1 bis 3 passende Themen aus: ${STANDARD_TOPICS.join(', ')}"],
-  "industries": ["1 bis 3 passende Branchen aus: ${STANDARD_INDUSTRIES.join(', ')}. Nenne die konkrete(n) Branche(n) des Falls (z. B. Handel & Retail, Callcenter & Kundenservice, Luftfahrt & Mobilität, Öffentlicher Dienst & Kirche). Füge 'Branchenübergreifend' hinzu, wenn der Grundsatz auf nahezu alle Betriebe übertragbar ist."],
-  "betrvgRefs": [{ "paragraph": "z. B. § 87 Abs. 1 Nr. 6 BetrVG", "title": "Kurze Bezeichnung" }],
+  "industries": ["1 bis 3 passende Branchen aus: ${STANDARD_INDUSTRIES.join(', ')}. Nenne die konkrete(n) Branche(n) des Falls (z. B. Handel & Retail, Callcenter & Kundenservice, Luftfahrt & Mobilität, Öffentlicher Dienst & Kirche). Vergib 'Branchenübergreifend' NUR, wenn der Rechtsgrundsatz wirklich für Betriebe jeder Branche gilt – NICHT bei rein branchen- oder tarifgebundenen Spezialfragen (z. B. Rundfunk-TV, VKA/TVöD-Zulagen, Kirchenrecht)."],
+  "betrvgRefs": [{ "paragraph": "z. B. § 87 Abs. 1 Nr. 6 BetrVG (vorrangig BetrVG-Normen; falls ein anderes Gesetz zitiert wird, immer das Kürzel nennen, z. B. § 100 ArbGG)", "title": "Kurze Bezeichnung" }],
   "actionItems": ["2 bis 4 konkrete, umsetzbare Handlungsempfehlungen für den Betriebsrat"],
   "affectedBVs": ["1 bis 3 potenziell betroffene Betriebsvereinbarungen"],
   "argumentationTip": "1-2 zitierfähige Sätze fürs Gespräch mit dem Arbeitgeber inkl. Gericht und Aktenzeichen",
@@ -221,8 +213,8 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
         .slice(0, 5)
         .map((b) => ({
           paragraph: String(b.paragraph).trim(),
-          title: String(b.title || 'Betriebsverfassungsgesetz').trim(),
-          url: buildBetrVGUrl(b.paragraph),
+          title: String(b.title || 'Arbeitsrechtliche Norm').trim(),
+          url: buildLawUrl(b.paragraph),
         }))
     : [];
 

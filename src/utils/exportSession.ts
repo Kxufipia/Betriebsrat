@@ -1,5 +1,5 @@
 import type { Ruling } from '../types';
-import { formatDateDe } from '../components/RulingCard';
+import { formatDateDe } from './format';
 
 function escapeHtml(str = '') {
   return String(str)

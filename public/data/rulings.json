@@ -455,42 +455,6 @@
     "keyQuote": "Der Kläger hätte – entgegen der Annahme des Landesarbeitsgerichts – im zeitlichen Zusammenhang mit dem Stichtag 30. September 2005 tatsächlich Schichtarbeit leisten bzw. einen Entgeltfortzahlungstatbestand iSv. § 21 Satz 1 TVöD-AT erfüllen [...]…"
   },
   {
-    "id": "bag-9-azr-44-26",
-    "aktenzeichen": "9 AZR 44/26",
-    "court": "Bundesarbeitsgericht (BAG)",
-    "courtLevel": "BAG",
-    "date": "2026-12-11",
-    "publishedAt": "2026-12-11T10:39:18.000Z",
-    "firstSeenAt": "2026-12-11T10:39:18.000Z",
-    "sourceName": "BAG Pressemitteilung",
-    "sourceUrl": "https://www.bundesarbeitsgericht.de/presse/mitteilung-zum-verfahren-9-azr-44-26-befristete-arbeitszeiterhoehung/",
-    "documentStage": "pressemitteilung",
-    "originalTitle": "Mitteilung zum Verfahren - 9 AZR 44/26 - (Befristete Arbeitszeiterhöhung)",
-    "rawExcerpt": "Der Termin zur mündlichen Verhandlung am 15. Dezember 2026, 10:00 Uhr, wurde aufgehoben, da sich die Parteien geeinigt haben. Vorinstanz: Landesarbeitsgericht Hamburg, Urteil vom 18. September 2025 – 1 SLa 4/25 –",
-    "analysisMode": "llm",
-    "analysisModel": "gemini-3.5-flash-lite",
-    "brRelevant": false,
-    "relevance": "gering",
-    "relevanceScore": 1,
-    "headline": "Verfahren zur befristeten Arbeitszeiterhöhung nach Einigung aufgehoben",
-    "summary": "Das Bundesarbeitsgericht hat die mündliche Verhandlung in einem Verfahren zur befristeten Arbeitszeiterhöhung aufgehoben, da sich die Parteien geeinigt haben. Eine höchstrichterliche Entscheidung zu diesem Thema findet durch dieses Verfahren somit nicht statt.",
-    "brImpact": "Da das Verfahren durch einen Vergleich bzw. eine Einigung der Parteien beendet wurde, gibt es keine neue BAG-Rechtsprechung. Für die Betriebsratsarbeit ergeben sich hieraus keine unmittelbaren neuen Handlungspflichten oder geänderte Rechtsgrundlagen.",
-    "topics": [
-      "Arbeitszeit & Urlaub",
-      "Leiharbeit & Befristung"
-    ],
-    "industries": [
-      "Branchenübergreifend"
-    ],
-    "betrvgRefs": [],
-    "actionItems": [
-      "Keine konkreten Handlungsempfehlungen erforderlich, da das Verfahren ohne Urteil endete."
-    ],
-    "affectedBVs": [],
-    "argumentationTip": "Da das Verfahren durch Einigung aufgehoben wurde, liegt kein zitierfähiges BAG-Urteil vor.",
-    "keyQuote": "Der Termin zur mündlichen Verhandlung am 15. Dezember 2026, 10:00 Uhr, wurde aufgehoben, da sich die Parteien geeinigt haben."
-  },
-  {
     "id": "bag-7-abr-30-25",
     "aktenzeichen": "7 ABR 30/25",
     "court": "Bundesarbeitsgericht (BAG)",
@@ -1387,7 +1351,7 @@
       {
         "paragraph": "§ 100 ArbGG",
         "title": "Antrag auf gerichtliche Bestellung einer Einigungsstelle",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__100.html"
+        "url": "https://www.gesetze-im-internet.de/arbgg/__100.html"
       }
     ],
     "actionItems": [
@@ -1441,7 +1405,7 @@
       {
         "paragraph": "§ 2a ArbGG",
         "title": "Zuständigkeit im Beschlussverfahren",
-        "url": "https://www.gesetze-im-internet.de/betrvg/__2a.html"
+        "url": "https://www.gesetze-im-internet.de/arbgg/__2a.html"
       }
     ],
     "actionItems": [

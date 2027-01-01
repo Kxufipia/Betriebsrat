@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Ruling } from '../types';
-import { formatDateDe } from './RulingCard';
+import { formatDateDe } from '../utils/format';
 
 interface RulingDrawerProps {
   ruling: Ruling | null;
@@ -35,11 +35,16 @@ export function RulingDrawer({
 }: RulingDrawerProps) {
   useEffect(() => {
     if (!ruling) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [ruling, onClose]);
 
   if (!ruling) return null;

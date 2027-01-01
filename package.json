@@ -9,8 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "pipeline": "node pipeline/run.mjs",
-    "pipeline:fetch": "node pipeline/run.mjs --fetch-only",
-    "pipeline:analyze": "node pipeline/run.mjs --analyze-only"
+    "pipeline:heuristic": "node pipeline/run.mjs --heuristic"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

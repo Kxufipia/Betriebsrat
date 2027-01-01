@@ -110,11 +110,37 @@ export function toIsoDate(input) {
   return d.toISOString().slice(0, 10);
 }
 
-export function buildBetrVGUrl(paragraphStr) {
-  const m = String(paragraphStr).match(/§\s*(\d+[a-z]?)/i);
-  if (!m) return 'https://www.gesetze-im-internet.de/betrvg/';
-  return `https://www.gesetze-im-internet.de/betrvg/__${m[1].toLowerCase()}.html`;
+const LAW_SLUGS = [
+  { regex: /\bBetrVG\b/i, slug: 'betrvg' },
+  { regex: /\bArbGG\b/i, slug: 'arbgg' },
+  { regex: /\bKSchG\b/i, slug: 'kschg' },
+  { regex: /\bAGG\b/i, slug: 'agg' },
+  { regex: /\bAÜG\b/i, slug: 'a_g' },
+  { regex: /\bTzBfG\b/i, slug: 'tzbfg' },
+  { regex: /\bArbZG\b/i, slug: 'arbzg' },
+  { regex: /\bBUrlG\b/i, slug: 'burlg' },
+  { regex: /\bEFZG\b/i, slug: 'entgfg' },
+  { regex: /\bSGB\s*(?:IX|9)\b/i, slug: 'sgb_9_2018' },
+  { regex: /\bSGB\s*(?:VII|7)\b/i, slug: 'sgb_7' },
+  { regex: /\bDrittelbG\b/i, slug: 'drittelbg' },
+  { regex: /\bMitbestG\b/i, slug: 'mitbestg' },
+  { regex: /\bTVG\b/i, slug: 'tvg' },
+  { regex: /\bBGB\b/i, slug: 'bgb' },
+  { regex: /\bBDSG\b/i, slug: 'bdsg_2018' },
+];
+
+export function buildLawUrl(paragraphStr) {
+  const str = String(paragraphStr || '');
+  const m = str.match(/§\s*(\d+[a-z]?)/i);
+  const matchedLaw = LAW_SLUGS.find((entry) => entry.regex.test(str));
+  const slug = matchedLaw ? matchedLaw.slug : 'betrvg';
+
+  if (!m) return `https://www.gesetze-im-internet.de/${slug}/`;
+  return `https://www.gesetze-im-internet.de/${slug}/__${m[1].toLowerCase()}.html`;
 }
+
+// Backwards-compatible alias
+export const buildBetrVGUrl = buildLawUrl;
 
 export function escapeXml(str = '') {
   return String(str)

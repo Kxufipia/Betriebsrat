@@ -20,40 +20,21 @@ import {
   X,
 } from 'lucide-react';
 import type { CourtLevel, PipelineMeta, RelevanceLevel, Ruling } from './types';
-import { RulingCard, formatDateDe } from './components/RulingCard';
+import { RulingCard } from './components/RulingCard';
 import { RulingDrawer } from './components/RulingDrawer';
 import {
   exportSessionAsMarkdown,
   exportSessionAsPdf,
   exportSessionAsWord,
 } from './utils/exportSession';
+import { formatDateDe, normalizeBetrVGSection } from './utils/format';
+import ALL_INDUSTRIES from '../shared/industries.json';
 
 const SAVED_STORAGE_KEY = 'br-radar-saved-ids-v1';
 const THEME_STORAGE_KEY = 'br-radar-theme-v1';
 const LAST_VISIT_STORAGE_KEY = 'br-radar-last-visit-v1';
 
-const ALL_INDUSTRIES = [
-  'Branchenübergreifend',
-  'Callcenter & Kundenservice',
-  'Handel & Retail',
-  'Industrie & Produktion',
-  'IT & Tech',
-  'Gesundheit & Pflege',
-  'Logistik & Transport',
-  'Luftfahrt & Mobilität',
-  'Öffentlicher Dienst & Kirche',
-  'Finanzen & Versicherung',
-  'Gastronomie & Hotel',
-  'Medien & Rundfunk',
-  'Zeitarbeit & Personaldienstleistung',
-];
-
 type CourtFilterValue = CourtLevel | 'LAG_ARBG' | 'ALL';
-
-function normalizeBetrVGSection(paragraph: string): string | null {
-  const m = paragraph.match(/§\s*(\d+[a-z]?)/i);
-  return m ? `§ ${m[1]} BetrVG` : null;
-}
 
 function buildProtocolSnippet(r: Ruling) {
   const refs = r.betrvgRefs.map((b) => b.paragraph).join(', ') || '§ 80 BetrVG';
@@ -89,13 +70,14 @@ export default function App() {
     }
   });
 
-  // "Neu seit letztem Besuch" baseline timestamp
+  // "Neu seit letztem Besuch" baseline timestamp (persisted once on first visit so it stays stable)
   const [seenCutoff, setSeenCutoff] = useState<string>(() => {
     try {
       const prev = localStorage.getItem(LAST_VISIT_STORAGE_KEY);
       if (prev) return prev;
-      // First-time visitor: highlight rulings from the last 7 days as "NEU"
-      return new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const initialCutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      localStorage.setItem(LAST_VISIT_STORAGE_KEY, initialCutoff);
+      return initialCutoff;
     } catch {
       return new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     }
@@ -389,7 +371,7 @@ export default function App() {
                 <Bookmark className="h-3.5 w-3.5" />
                 Sitzungs-Merkliste
                 <span className="ml-0.5 rounded-full bg-white/15 px-1.5 py-0.5 text-[11px]">
-                  {savedIds.length}
+                  {savedRulings.length}
                 </span>
               </button>
 

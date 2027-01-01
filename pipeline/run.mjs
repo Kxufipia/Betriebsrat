@@ -50,13 +50,16 @@ async function main() {
   loadEnv();
   fs.mkdirSync(DATA_DIR, { recursive: true });
 
+  const cliArgs = new Set(process.argv.slice(2));
+  const forceHeuristic = cliArgs.has('--heuristic');
+
   const maxPerSource = Number(process.env.MAX_NEW_PER_SOURCE || 10);
   const maxAnalyze = Number(process.env.MAX_ANALYZE_PER_RUN || 30);
-  const llmActive = hasLlmKey();
+  const llmActive = !forceHeuristic && hasLlmKey();
 
   console.log('=== BR-Rechtsprechungs-Radar Pipeline ===');
   console.log(
-    `Analyse-Modus: ${llmActive ? `LLM (${process.env.LLM_PROVIDER || 'gemini'})` : 'Basis-Heuristik (kein API-Key in .env gesetzt)'}`
+    `Analyse-Modus: ${llmActive ? `LLM (${process.env.LLM_PROVIDER || 'gemini'})` : forceHeuristic ? 'Basis-Heuristik (--heuristic)' : 'Basis-Heuristik (kein API-Key in .env gesetzt)'}`
   );
 
   // 1. Fetch live from all sources in parallel
@@ -144,7 +147,7 @@ async function main() {
 
   for (const raw of toAnalyze.slice(0, maxAnalyze)) {
     try {
-      const analyzed = await analyzeRuling(raw);
+      const analyzed = await analyzeRuling(raw, forceHeuristic ? { provider: 'heuristic' } : {});
       byId.set(analyzed.id, analyzed);
       analyzedCount++;
       console.log(
@@ -159,9 +162,9 @@ async function main() {
     }
   }
 
-  // 3. Sort newest first, filter out clearly non-labor EuGH noise identified by LLM, & save outputs
+  // 3. Sort newest first, drop non-relevant procedural noise identified by LLM (brRelevant=false & score<=1), & save outputs
   const allRulings = [...byId.values()]
-    .filter((r) => !(r.courtLevel === 'EuGH' && r.analysisMode === 'llm' && !r.brRelevant && r.relevanceScore <= 1))
+    .filter((r) => !(r.analysisMode === 'llm' && r.brRelevant === false && r.relevanceScore <= 1))
     .sort((a, b) => {
       const dateDiff = (b.date || '').localeCompare(a.date || '');
       if (dateDiff !== 0) return dateDiff;

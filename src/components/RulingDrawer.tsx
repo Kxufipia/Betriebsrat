@@ -113,6 +113,8 @@ export function RulingDrawer({
       onClick={onClose}
     >
       <aside
+        role="dialog"
+        aria-modal="true"
         className="relative flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl dark:border-l dark:border-slate-800 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
         aria-label="Urteilsdetails"

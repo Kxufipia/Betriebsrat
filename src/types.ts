@@ -18,6 +18,7 @@ export interface Ruling {
   courtLevel: CourtLevel;
   date: string;               // ISO YYYY-MM-DD (Entscheidungs- oder Veröffentlichungsdatum)
   publishedAt: string;        // ISO timestamp
+  firstSeenAt?: string;       // ISO timestamp when first added to BR-Radar
   sourceName: string;         // e.g. "BAG Pressemitteilung", "BAG Entscheidungen", "Open Legal Data", "EUR-Lex"
   sourceUrl: string;
   documentStage: DocumentStage;
@@ -37,6 +38,7 @@ export interface Ruling {
   summary: string;            // 2-4 Sätze Klartext ohne Juristendeutsch
   brImpact: string;           // Was bedeutet das konkret für den Betriebsrat?
   topics: string[];           // z. B. ["Kündigung", "Arbeitszeit", "Mitbestimmung", "KI & IT"]
+  industries: string[];       // z. B. ["Handel & Retail", "Callcenter & Kundenservice", "Branchenübergreifend"]
   betrvgRefs: BetrVGReference[];
   actionItems: string[];      // Konkrete Handlungsempfehlungen / Checkliste
   affectedBVs: string[];      // Potenziell betroffene Betriebsvereinbarungen

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import {
   Bookmark,
   BookmarkCheck,
+  Building2,
   Check,
   CheckCircle2,
   Copy,
@@ -73,6 +74,19 @@ export function RulingDrawer({
             <h2 className="mt-2 text-xl font-bold leading-snug text-slate-900 dark:text-slate-100">
               {ruling.headline}
             </h2>
+            {ruling.industries && ruling.industries.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {ruling.industries.map((ind) => (
+                  <span
+                    key={ind}
+                    className="inline-flex items-center gap-1 rounded-md border border-teal-200/90 bg-teal-50/70 px-2 py-0.5 text-[11px] font-medium text-teal-800 dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-300"
+                  >
+                    <Building2 className="h-3 w-3 opacity-75" />
+                    {ind}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <button

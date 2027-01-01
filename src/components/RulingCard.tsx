@@ -1,6 +1,7 @@
 import {
   Bookmark,
   BookmarkCheck,
+  Building2,
   Check,
   ChevronRight,
   Copy,
@@ -8,16 +9,19 @@ import {
   FileText,
   Newspaper,
   Scale,
+  Sparkles,
 } from 'lucide-react';
 import type { Ruling } from '../types';
 
 interface RulingCardProps {
   ruling: Ruling;
   isSaved: boolean;
+  isNew: boolean;
   copiedId: string | null;
   onToggleSave: (id: string) => void;
   onCopyProtocol: (ruling: Ruling) => void;
   onSelect: (ruling: Ruling) => void;
+  onSelectIndustry?: (industry: string) => void;
 }
 
 const RELEVANCE_STYLES: Record<Ruling['relevance'], { badge: string; label: string; dot: string }> = {
@@ -42,7 +46,7 @@ const COURT_STYLES: Record<Ruling['courtLevel'], string> = {
   BAG: 'bg-indigo-950 text-white dark:bg-indigo-600 dark:text-white',
   EuGH: 'bg-blue-700 text-white dark:bg-blue-600 dark:text-white',
   LAG: 'bg-slate-800 text-white dark:bg-slate-700 dark:text-slate-100',
-  ArbG: 'bg-slate-600 text-white dark:bg-slate-700 dark:text-slate-200',
+  ArbG: 'bg-teal-700 text-white dark:bg-teal-600 dark:text-white',
 };
 
 export function formatDateDe(isoDate: string) {
@@ -54,18 +58,34 @@ export function formatDateDe(isoDate: string) {
 export function RulingCard({
   ruling,
   isSaved,
+  isNew,
   copiedId,
   onToggleSave,
   onCopyProtocol,
   onSelect,
+  onSelectIndustry,
 }: RulingCardProps) {
   const rel = RELEVANCE_STYLES[ruling.relevance];
   const isCopied = copiedId === ruling.id;
+  const industries = ruling.industries && ruling.industries.length > 0 ? ruling.industries : ['Branchenübergreifend'];
 
   return (
-    <article className="group rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/60 dark:hover:shadow-indigo-950/30">
+    <article
+      className={`group rounded-2xl border bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:bg-slate-900 dark:hover:border-indigo-500/60 dark:hover:shadow-indigo-950/30 ${
+        isNew
+          ? 'border-emerald-300/90 ring-1 ring-emerald-200/70 dark:border-emerald-700/80 dark:ring-emerald-900/50'
+          : 'border-slate-200/90 dark:border-slate-800'
+      }`}
+    >
       {/* Top Meta Row */}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+        {isNew && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white shadow-xs dark:bg-emerald-500 dark:text-slate-950">
+            <Sparkles className="h-3 w-3" />
+            NEU
+          </span>
+        )}
+
         <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold tracking-wide ${COURT_STYLES[ruling.courtLevel]}`}>
           <Scale className="h-3 w-3" />
           {ruling.courtLevel}
@@ -132,7 +152,7 @@ export function RulingCard({
         </p>
       </div>
 
-      {/* Tags: BetrVG + Topics */}
+      {/* Tags: BetrVG + Industries + Topics */}
       <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
         {ruling.betrvgRefs.map((ref) => (
           <a
@@ -146,6 +166,19 @@ export function RulingCard({
             {ref.paragraph}
             <ExternalLink className="h-2.5 w-2.5 opacity-60" />
           </a>
+        ))}
+
+        {industries.map((ind) => (
+          <button
+            key={ind}
+            type="button"
+            onClick={() => onSelectIndustry?.(ind)}
+            title={`Nach Branche "${ind}" filtern`}
+            className="inline-flex items-center gap-1 rounded-md border border-teal-200/90 bg-teal-50/70 px-2 py-0.5 text-xs font-medium text-teal-800 transition-colors hover:bg-teal-100 dark:border-teal-800/70 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-950/80"
+          >
+            <Building2 className="h-3 w-3 opacity-75" />
+            {ind}
+          </button>
         ))}
 
         {ruling.topics.map((topic) => (

@@ -13,6 +13,73 @@ const STANDARD_TOPICS = [
   'Arbeitsschutz & Gesundheit',
 ];
 
+export const STANDARD_INDUSTRIES = [
+  'Branchenübergreifend',
+  'Callcenter & Kundenservice',
+  'Handel & Retail',
+  'Industrie & Produktion',
+  'IT & Tech',
+  'Gesundheit & Pflege',
+  'Logistik & Transport',
+  'Luftfahrt & Mobilität',
+  'Öffentlicher Dienst & Kirche',
+  'Finanzen & Versicherung',
+  'Gastronomie & Hotel',
+  'Medien & Rundfunk',
+  'Zeitarbeit & Personaldienstleistung',
+];
+
+const INDUSTRY_RULES = [
+  {
+    industry: 'Callcenter & Kundenservice',
+    regex: /callcenter|call-center|kundenservice|kundenbetreuung|servicecenter|hotline|telefonischer\s+kunden|outbound|inbound|contact\s*center/i,
+  },
+  {
+    industry: 'Handel & Retail',
+    regex: /einzelhandel|gro[ßs]handel|retail|filiale|supermarkt|discounter|kasse|verk[äa]ufer|warenhaus|e-commerce|versandhandel|laden[öo]ffnung/i,
+  },
+  {
+    industry: 'Industrie & Produktion',
+    regex: /metall[-\s]und\s+elektro|automobil|produktion|fabrik|werk\b|schichtbetrieb|chemie|maschinenbau|industrie|montage|fertigung/i,
+  },
+  {
+    industry: 'IT & Tech',
+    regex: /software|informatik|it-dienstleist|entwickler|rechenzentrum|cloud|telekommunikation|k[üu]nstliche\s+intelligenz|digital/i,
+  },
+  {
+    industry: 'Gesundheit & Pflege',
+    regex: /krankenhaus|klinik|pflege|altenheim|arzt|medizin|rettungsdienst|apotheke|gesundheitswesen|diakonie|caritas|betreuungsbedarf/i,
+  },
+  {
+    industry: 'Logistik & Transport',
+    regex: /logistik|spedition|lager|paketdienst|zustell|lkw|berufskraftfahrer|fracht|g[üu]terverkehr|lieferdienst/i,
+  },
+  {
+    industry: 'Luftfahrt & Mobilität',
+    regex: /luftfahrt|fluggesellschaft|airline|kabinenpersonal|pilot|flughafen|bahn|eisenbahn|[öo]pnv|nahverkehr|busfahrer/i,
+  },
+  {
+    industry: 'Öffentlicher Dienst & Kirche',
+    regex: /[öo]ffentliche[rn]?\s+dienst|tv[öo]d|tv-l|tv[üu]-vka|vka\b|kommune|stadtverwaltung|beh[öo]rde|kirche|kirchlich|diakonie|caritas|personalrat|beamte|minister/i,
+  },
+  {
+    industry: 'Finanzen & Versicherung',
+    regex: /bank\b|sparkasse|versicherung|finanzdienstleist|kreditinstitut|bausparkasse/i,
+  },
+  {
+    industry: 'Gastronomie & Hotel',
+    regex: /gastronomie|hotel|restaurant|k[üu]che|kellner|catering|systemgastronomie|dehoga/i,
+  },
+  {
+    industry: 'Medien & Rundfunk',
+    regex: /rundfunk|fernseh|programmgestaltend|verlag|redaktion|journalist|presse|medien/i,
+  },
+  {
+    industry: 'Zeitarbeit & Personaldienstleistung',
+    regex: /leiharbeit|zeitarbeit|arbeitnehmer[üu]berlassung|entleiher|verleiher|a[üu]g\b|tv\s+leiz|personaldienstleist/i,
+  },
+];
+
 const BETRVG_CATALOG = {
   '37': { paragraph: '§ 37 BetrVG', title: 'Ehrenamt, Arbeitsbefreiung & Schulungen' },
   '40': { paragraph: '§ 40 BetrVG', title: 'Kosten und Sachaufwand des Betriebsrats' },
@@ -117,6 +184,7 @@ STRIKTE REGELN:
   "summary": "2-4 verständliche Sätze: Worum ging es und wie hat das Gericht entschieden?",
   "brImpact": "2-3 Sätze: Was bedeutet das konkret für die Arbeit und Mitbestimmung des Betriebsrats?",
   "topics": ["1 bis 3 passende Themen aus: ${STANDARD_TOPICS.join(', ')}"],
+  "industries": ["1 bis 3 passende Branchen aus: ${STANDARD_INDUSTRIES.join(', ')}. Nenne die konkrete(n) Branche(n) des Falls (z. B. Handel & Retail, Callcenter & Kundenservice, Luftfahrt & Mobilität, Öffentlicher Dienst & Kirche). Füge 'Branchenübergreifend' hinzu, wenn der Grundsatz auf nahezu alle Betriebe übertragbar ist."],
   "betrvgRefs": [{ "paragraph": "z. B. § 87 Abs. 1 Nr. 6 BetrVG", "title": "Kurze Bezeichnung" }],
   "actionItems": ["2 bis 4 konkrete, umsetzbare Handlungsempfehlungen für den Betriebsrat"],
   "affectedBVs": ["1 bis 3 potenziell betroffene Betriebsvereinbarungen"],
@@ -158,6 +226,10 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
         }))
     : [];
 
+  const validIndustries = Array.isArray(parsed.industries)
+    ? [...new Set(parsed.industries.map(String).filter((ind) => STANDARD_INDUSTRIES.includes(ind)))].slice(0, 3)
+    : [];
+
   return {
     id: raw.id,
     aktenzeichen: raw.aktenzeichen,
@@ -166,6 +238,7 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
     courtLevel: raw.courtLevel,
     date: raw.date,
     publishedAt: raw.publishedAt,
+    firstSeenAt: raw.firstSeenAt || new Date().toISOString(),
     sourceName: raw.sourceName,
     sourceUrl: raw.sourceUrl,
     documentStage: raw.documentStage,
@@ -188,6 +261,7 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
       Array.isArray(parsed.topics) && parsed.topics.length > 0
         ? parsed.topics.slice(0, 3).map(String)
         : ['Mitbestimmung'],
+    industries: validIndustries.length > 0 ? validIndustries : ['Branchenübergreifend'],
     betrvgRefs,
     actionItems:
       Array.isArray(parsed.actionItems) && parsed.actionItems.length > 0
@@ -354,6 +428,18 @@ export function analyzeHeuristic(raw) {
       ? truncateAtWord(raw.originalTitle, 115)
       : `${matchedTopics[0]}: ${raw.court} entscheidet (${raw.aktenzeichen})`;
 
+  const matchedIndustries = [];
+  for (const rule of INDUSTRY_RULES) {
+    if (rule.regex.test(hay)) {
+      matchedIndustries.push(rule.industry);
+    }
+  }
+  if (matchedIndustries.length === 0 || matchedTopics.some((t) => ['Mitbestimmung', 'Kündigung', 'Arbeitszeit & Urlaub', 'Betriebsrat & Freistellung'].includes(t))) {
+    if (!matchedIndustries.includes('Branchenübergreifend')) {
+      matchedIndustries.push('Branchenübergreifend');
+    }
+  }
+
   return sanitizeAnalysis(
     {
       brRelevant: score >= 2,
@@ -363,6 +449,7 @@ export function analyzeHeuristic(raw) {
       summary,
       brImpact,
       topics: matchedTopics.slice(0, 3),
+      industries: matchedIndustries.slice(0, 3),
       betrvgRefs,
       actionItems: defaultActions.slice(0, 3),
       affectedBVs: [...bvs].slice(0, 3),

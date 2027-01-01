@@ -50,8 +50,8 @@ async function main() {
   loadEnv();
   fs.mkdirSync(DATA_DIR, { recursive: true });
 
-  const maxPerSource = Number(process.env.MAX_NEW_PER_SOURCE || 8);
-  const maxAnalyze = Number(process.env.MAX_ANALYZE_PER_RUN || 25);
+  const maxPerSource = Number(process.env.MAX_NEW_PER_SOURCE || 10);
+  const maxAnalyze = Number(process.env.MAX_ANALYZE_PER_RUN || 30);
   const llmActive = hasLlmKey();
 
   console.log('=== BR-Rechtsprechungs-Radar Pipeline ===');
@@ -60,10 +60,14 @@ async function main() {
   );
 
   // 1. Fetch live from all sources in parallel
-  console.log('\n[1/3] Rufe aktuelle Entscheidungen von BAG, LAG/ArbG (Open Legal Data) und EuGH (EUR-Lex) ab...');
+  console.log('\n[1/3] Rufe aktuelle Entscheidungen von BAG, allen 18 LAGs + ArbGs (Open Legal Data) und EuGH (EUR-Lex) ab...');
   const [bagRes, oldpRes, eurlexRes] = await Promise.all([
     fetchBagRulings({ maxPerFeed: Math.min(maxPerSource, 6) }),
-    fetchOldpLaborRulings({ maxTotal: Math.min(maxPerSource, 6), apiToken: process.env.OLDP_API_TOKEN || '' }),
+    fetchOldpLaborRulings({
+      maxLag: Math.min(maxPerSource, 10),
+      maxArbg: 4,
+      apiToken: process.env.OLDP_API_TOKEN || '',
+    }),
     fetchEurlexRulings({ maxItems: Math.min(maxPerSource, 6) }),
   ]);
 
@@ -75,7 +79,7 @@ async function main() {
       note: bagRes.errors[0],
     },
     {
-      name: 'LAG / ArbG (Open Legal Data API)',
+      name: '18 LAGs & ArbG (Open Legal Data)',
       status: oldpRes.items.length > 0 ? (oldpRes.errors.length ? 'partial' : 'ok') : 'error',
       fetchedCount: oldpRes.items.length,
       note: oldpRes.errors[0],
@@ -100,19 +104,38 @@ async function main() {
   const byAz = new Map(existing.map((r) => [`${r.courtLevel}:${r.aktenzeichen.toLowerCase()}`, r]));
 
   const toAnalyze = [];
+  const seenQueued = new Set();
   for (const raw of fetched) {
     const azKey = `${raw.courtLevel}:${raw.aktenzeichen.toLowerCase()}`;
     const prev = byId.get(raw.id) || byAz.get(azKey);
 
     if (!prev) {
-      toAnalyze.push(raw);
+      if (!seenQueued.has(raw.id)) {
+        toAnalyze.push({ ...raw, firstSeenAt: new Date().toISOString() });
+        seenQueued.add(raw.id);
+      }
     } else if (prev.documentStage === 'pressemitteilung' && raw.documentStage === 'volltext') {
       // Upgrade Press Release -> Full Text!
       console.log(`  ↑ Upgrade Pressemitteilung -> Volltext: ${raw.aktenzeichen}`);
-      toAnalyze.push({ ...raw, id: prev.id });
-    } else if (llmActive && prev.analysisMode === 'heuristic') {
-      // Upgrade previous heuristic analysis to full LLM analysis once API key is configured!
-      toAnalyze.push({ ...raw, id: prev.id });
+      toAnalyze.push({ ...raw, id: prev.id, firstSeenAt: prev.firstSeenAt || prev.publishedAt });
+      seenQueued.add(prev.id);
+    } else if (llmActive && (prev.analysisMode === 'heuristic' || !Array.isArray(prev.industries) || prev.industries.length === 0)) {
+      // Upgrade previous heuristic analysis or backfill missing industries via LLM
+      toAnalyze.push({ ...raw, id: prev.id, firstSeenAt: prev.firstSeenAt || prev.publishedAt });
+      seenQueued.add(prev.id);
+    }
+  }
+
+  // Also backfill existing stored rulings not in the latest fetch window that lack industries
+  for (const prev of existing) {
+    if (seenQueued.has(prev.id)) continue;
+    if (!Array.isArray(prev.industries) || prev.industries.length === 0) {
+      toAnalyze.push({
+        ...prev,
+        fullText: `${prev.originalTitle}\n${prev.leitsatz || ''}\n${prev.summary}\n${prev.brImpact}\n${prev.rawExcerpt}`,
+        firstSeenAt: prev.firstSeenAt || prev.publishedAt,
+      });
+      seenQueued.add(prev.id);
     }
   }
 

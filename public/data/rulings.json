@@ -104,6 +104,61 @@
     "keyQuote": "Befristet beschäftige Arbeitnehmer dürfen in ihren Beschäftigungsbedingungen nur deswegen, weil für sie ein befristeter Arbeitsvertrag oder ein befristetes Arbeitsverhältnis gilt, gegenüber vergleichbaren Dauerbeschäftigten nicht schlechter…"
   },
   {
+    "id": "eugh-c-420-24",
+    "aktenzeichen": "C-420/24",
+    "court": "Europäischer Gerichtshof (EuGH)",
+    "courtLevel": "EuGH",
+    "date": "2027-01-01",
+    "publishedAt": "2027-01-01T10:06:04.117Z",
+    "firstSeenAt": "2027-01-01T10:06:06.011Z",
+    "sourceName": "EUR-Lex (EuGH)",
+    "sourceUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62024CJ0420_SUM",
+    "documentStage": "pressemitteilung",
+    "originalTitle": "Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi. – Vorlage zur Vorabentscheidung – Sozialpolitik – Schutz der…",
+    "rawExcerpt": "Sindicatul Drumarilor „Elie Radu” gegen Compania Naţională de Administrare a Infrastructurii Rutiere SA - Direcţia Regională de Drumuri şi Poduri Iaşi. – Vorlage zur Vorabentscheidung – Sozialpolitik – Schutz der Sicherheit und der Gesundheit der Arbeitnehmer – Richtlinie 2003/88/EG – Arbeitszeitgestaltung – Art. 2 Nr. 1 – Begriff ‚Arbeitszeit‘ – Art. 6 Buchst. b – Wöchentliche Höchstarbeitszeit – Tatsächlicher Arbeitsort, der sich vom im Arbeitsvertrag festgelegten festen Arbeitsort unterscheidet – Fahrzeit zum tatsächlichen Arbeitsort – Art. 31 Abs. 2 der Charta der Grundrechte der…",
+    "analysisMode": "llm",
+    "analysisModel": "gemini-3.5-flash-lite",
+    "brRelevant": true,
+    "relevance": "mittel",
+    "relevanceScore": 3,
+    "headline": "EuGH prüft: Ist Fahrzeit zu wechselnden Arbeitsorten Arbeitszeit?",
+    "summary": "Der Europäische Gerichtshof befasst sich in dem Vorabentscheidungsverfahren (C-420/24) mit der Frage, ob die Fahrzeit von Arbeitnehmern zu einem tatsächlichen Arbeitsort, der vom vertraglichen Arbeitsort abweicht, als Arbeitszeit im Sinne der Arbeitszeitrichtlinie gilt. Dabei geht es auch um die Einhaltung der wöchentlichen Höchstarbeitszeiten zum Schutz von Gesundheit und Sicherheit.",
+    "brImpact": "Das kommende Urteil wird direkte Auswirkungen darauf haben, wie Fahrzeiten zu wechselnden Einsatzorten rechtlich bewertet werden müssen. Für Betriebsräte ist dies wichtig, um bei der Überwachung von Arbeits- und Ruhezeiten sowie bei Regelungen zu Dienstreisen und Mobilität mitzusprechen.",
+    "topics": [
+      "Arbeitszeit & Urlaub",
+      "Arbeitsschutz & Gesundheit",
+      "Mitbestimmung"
+    ],
+    "industries": [
+      "Branchenübergreifend",
+      "Logistik & Transport",
+      "Industrie & Produktion"
+    ],
+    "betrvgRefs": [
+      {
+        "paragraph": "§ 87 Abs. 1 Nr. 2 BetrVG",
+        "title": "Beginn und Ende der Arbeitszeit",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__87.html"
+      },
+      {
+        "paragraph": "§ 80 Abs. 1 Nr. 1 BetrVG",
+        "title": "Überwachung von Gesetzen und Unfallverhütungsvorschriften",
+        "url": "https://www.gesetze-im-internet.de/betrvg/__80.html"
+      }
+    ],
+    "actionItems": [
+      "Die aktuelle Praxis im Betrieb bezüglich der Erfassung von Fahrzeiten zu externen Einsatzorten prüfen",
+      "Das anstehende EuGH-Urteil (C-420/24) beobachten, um bei neuen Vorgaben zur Arbeitszeitgestaltung handlungsbereit zu sein",
+      "Das Gespräch mit dem Arbeitgeber suchen, falls Fahrzeiten zu wechselnden Arbeitsorten bisher nicht als Arbeitszeit gewertet werden"
+    ],
+    "affectedBVs": [
+      "Betriebsvereinbarung zur Arbeitszeit",
+      "Betriebsvereinbarung zu Dienstreisen und Reisezeiten"
+    ],
+    "argumentationTip": "Mit Blick auf das anhängige Verfahren des EuGH (C-420/24) zum Begriff der Arbeitszeit und dem Gesundheitsschutz fordern wir eine transparente Erfassung und faire Bewertung von Fahrzeiten zu wechselnden Einsatzorten.",
+    "keyQuote": "Begriff ‚Arbeitszeit‘ – Art. 6 Buchst. b – Wöchentliche Höchstarbeitszeit – Tatsächlicher Arbeitsort, der sich vom im Arbeitsvertrag festgelegten festen Arbeitsort unterscheidet – Fahrzeit zum tatsächlichen Arbeitsort"
+  },
+  {
     "id": "bag-5-azr-197-25",
     "aktenzeichen": "5 AZR 197/25",
     "court": "Bundesarbeitsgericht (BAG)",

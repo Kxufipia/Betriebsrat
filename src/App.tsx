@@ -34,6 +34,7 @@ import {
 import type { CourtLevel, PipelineMeta, RelevanceLevel, Ruling, WeeklyBriefing } from './types';
 import { CompactRulingRow } from './components/CompactRulingRow';
 import { FilterSelect } from './components/FilterSelect';
+import { LegalModal, type LegalTab } from './components/LegalModal';
 import { RulingCard } from './components/RulingCard';
 import { RulingDrawer } from './components/RulingDrawer';
 import { WeeklyBriefingCard } from './components/WeeklyBriefingCard';
@@ -244,6 +245,7 @@ export default function App() {
 
   // Interactive UI state
   const [selectedRuling, setSelectedRuling] = useState<Ruling | null>(null);
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedLinkId, setCopiedLinkId] = useState<string | null>(null);
 
@@ -318,7 +320,7 @@ export default function App() {
           target.tagName === 'SELECT' ||
           target.isContentEditable);
 
-      if (e.key === '/' && !isInput && !selectedRuling) {
+      if (e.key === '/' && !isInput && !selectedRuling && !legalTab) {
         e.preventDefault();
         e.stopPropagation();
         requestAnimationFrame(() => searchInputRef.current?.focus());
@@ -328,7 +330,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedRuling]);
+  }, [selectedRuling, legalTab]);
 
   // Load data (rulings, meta, weekly briefing)
   useEffect(() => {
@@ -352,7 +354,9 @@ export default function App() {
         setWeekly(weeklyData);
 
         const hashId = window.location.hash.replace(/^#/, '');
-        if (hashId) {
+        if (hashId === 'hinweise' || hashId === 'datenschutz' || hashId === 'barrierefreiheit') {
+          setLegalTab(hashId);
+        } else if (hashId) {
           const found = list.find((r) => r.id === hashId);
           if (found) setSelectedRuling(found);
         }
@@ -368,7 +372,12 @@ export default function App() {
       const hashId = window.location.hash.replace(/^#/, '');
       if (!hashId) {
         setSelectedRuling(null);
+        setLegalTab(null);
+      } else if (hashId === 'hinweise' || hashId === 'datenschutz' || hashId === 'barrierefreiheit') {
+        setSelectedRuling(null);
+        setLegalTab(hashId);
       } else {
+        setLegalTab(null);
         const found = rulings.find((r) => r.id === hashId);
         if (found) setSelectedRuling(found);
       }
@@ -395,6 +404,7 @@ export default function App() {
   ]);
 
   const openRuling = (ruling: Ruling) => {
+    setLegalTab(null);
     setSelectedRuling(ruling);
     try {
       window.history.replaceState(null, '', `#${ruling.id}`);
@@ -412,6 +422,50 @@ export default function App() {
     } catch {
       // ignore
     }
+  };
+
+  const openLegal = (tab: LegalTab) => {
+    setSelectedRuling(null);
+    setLegalTab(tab);
+    try {
+      window.history.replaceState(null, '', `#${tab}`);
+    } catch {
+      // ignore
+    }
+  };
+
+  const closeLegal = () => {
+    setLegalTab(null);
+    try {
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const clearAllLocalData = () => {
+    try {
+      [
+        SAVED_STORAGE_KEY,
+        NOTES_STORAGE_KEY,
+        THEME_STORAGE_KEY,
+        LAST_VISIT_STORAGE_KEY,
+        VIEW_MODE_STORAGE_KEY,
+        PROFILE_STORAGE_KEY,
+        FILTERS_OPEN_STORAGE_KEY,
+      ].forEach((k) => localStorage.removeItem(k));
+    } catch {
+      // ignore
+    }
+    setSavedIds([]);
+    setNotes({});
+    setSavedProfile(null);
+    setOnlySaved(false);
+    setOnlyNew(false);
+    setViewMode('cards');
+    setFiltersOpen(false);
   };
 
   const isRulingNew = (r: Ruling) => {
@@ -806,6 +860,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+      {/* Barrierefreiheit: Sprunglink zum Hauptinhalt (WCAG 2.1 AA) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Zum Hauptinhalt springen
+      </a>
+
       {/* Header */}
       <header className="border-b border-slate-200 bg-slate-950 text-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
@@ -919,7 +981,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
         {/* 1-zeiliger kompakter KI-Disclaimer (aufklappbar für Langtext) */}
         <div
           role="note"
@@ -1547,7 +1609,7 @@ export default function App() {
 
         {/* Results Count + Quick Export Row */}
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span>
+          <span aria-live="polite">
             Zeige{' '}
             <strong className="text-slate-800 dark:text-slate-200">{visibleRulings.length}</strong>
             {visibleRulings.length < filtered.length ? (
@@ -1684,14 +1746,45 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-        <div className="mx-auto max-w-6xl px-4">
-          <p>
-            <strong className="text-slate-700 dark:text-slate-200">BR-Rechtsprechungs-Radar</strong> · Amtliche
-            Quellen: Bundesarbeitsgericht (BAG), Open Legal Data (alle 18 LAGs & ArbG), EUR-Lex (EuGH) ·
-            Gemeinfreie Entscheidungen (§ 5 UrhG).
+      {/* Footer mit Hinweisen für private/interne Nutzung */}
+      <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
+          <p className="text-center sm:text-left">
+            <strong className="text-slate-700 dark:text-slate-200">BR-Rechtsprechungs-Radar</strong> · Privates /
+            internes Informationsprojekt · Quellen: BAG, Open Legal Data (18 LAGs & ArbG), EUR-Lex (© Europäische Union)
           </p>
+          <nav aria-label="Hinweise" className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#hinweise"
+              onClick={(e) => {
+                e.preventDefault();
+                openLegal('hinweise');
+              }}
+              className="font-semibold text-slate-700 underline-offset-4 hover:text-indigo-700 hover:underline dark:text-slate-200 dark:hover:text-indigo-400"
+            >
+              Hinweise
+            </a>
+            <a
+              href="#datenschutz"
+              onClick={(e) => {
+                e.preventDefault();
+                openLegal('datenschutz');
+              }}
+              className="font-semibold text-slate-700 underline-offset-4 hover:text-indigo-700 hover:underline dark:text-slate-200 dark:hover:text-indigo-400"
+            >
+              Datenschutz
+            </a>
+            <a
+              href="#barrierefreiheit"
+              onClick={(e) => {
+                e.preventDefault();
+                openLegal('barrierefreiheit');
+              }}
+              className="font-semibold text-slate-700 underline-offset-4 hover:text-indigo-700 hover:underline dark:text-slate-200 dark:hover:text-indigo-400"
+            >
+              KI-Transparenz & Quellen
+            </a>
+          </nav>
         </div>
       </footer>
 
@@ -1707,6 +1800,14 @@ export default function App() {
         onChangeNote={handleNoteChange}
         onCopyProtocol={handleCopyProtocol}
         onCopyLink={handleCopyLink}
+      />
+
+      {/* Impressum, Datenschutz & Barrierefreiheit Modal */}
+      <LegalModal
+        activeTab={legalTab}
+        onChangeTab={openLegal}
+        onClose={closeLegal}
+        onClearAllLocalData={clearAllLocalData}
       />
     </div>
   );

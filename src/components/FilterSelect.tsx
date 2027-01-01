@@ -43,6 +43,14 @@ export function FilterSelect({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const idx = options.findIndex((o) => o.value === value);
+        const delta = e.key === 'ArrowDown' ? 1 : -1;
+        const nextIdx = (idx + delta + options.length) % options.length;
+        onChange(options[nextIdx].value);
       }
     };
     document.addEventListener('mousedown', handlePointerDown);
@@ -51,7 +59,7 @@ export function FilterSelect({
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open]);
+  }, [open, options, value, onChange]);
 
   const handleSelect = (optValue: string) => {
     onChange(optValue);

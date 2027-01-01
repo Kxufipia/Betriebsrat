@@ -1,0 +1,22 @@
+{
+  "lastUpdated": "2027-01-01T09:31:36.499Z",
+  "totalRulings": 21,
+  "sources": [
+    {
+      "name": "Bundesarbeitsgericht (BAG RSS)",
+      "status": "ok",
+      "fetchedCount": 10
+    },
+    {
+      "name": "LAG / ArbG (Open Legal Data API)",
+      "status": "ok",
+      "fetchedCount": 6
+    },
+    {
+      "name": "EuGH (EUR-Lex RSS)",
+      "status": "ok",
+      "fetchedCount": 6
+    }
+  ],
+  "analysisMode": "heuristic"
+}

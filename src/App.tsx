@@ -22,6 +22,7 @@ import {
   Save,
   Scale,
   Search,
+  ShieldAlert,
   SlidersHorizontal,
   Sparkles,
   Sun,
@@ -790,6 +791,23 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        {/* KI- & Rechtsberatungs-Disclaimer prominent oben */}
+        <div
+          role="note"
+          className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/75 px-4 py-3 text-xs leading-relaxed text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/35 dark:text-amber-100"
+        >
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <div>
+            <strong className="font-semibold">Hinweis – Mit KI erstellt:</strong> Die
+            Zusammenfassungen, Betriebsrats-Bewertungen, Branchen-Einordnungen und Mustervorlagen
+            auf dieser Seite werden automatisiert mit künstlicher Intelligenz (KI) auf Basis
+            amtlicher, gemeinfreier Gerichtsentscheidungen (§ 5 UrhG) erstellt. Dies ersetzt{' '}
+            <strong>keine Rechtsberatung</strong> nach RDG – bitte im Einzelfall stets die
+            verlinkte Originalentscheidung prüfen sowie Fachanwalt, Gewerkschaft oder
+            Sachverständigen (§ 80 Abs. 3 BetrVG) hinzuziehen.
+          </div>
+        </div>
+
         {/* Heuristic info banner when running without LLM API key */}
         {meta?.analysisMode === 'heuristic' && (
           <div className="mb-5 flex items-start gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-xs text-indigo-950 dark:border-indigo-900/80 dark:bg-indigo-950/40 dark:text-indigo-200">
@@ -1454,11 +1472,6 @@ export default function App() {
             <strong className="text-slate-700 dark:text-slate-200">BR-Rechtsprechungs-Radar</strong> · Amtliche
             Quellen: Bundesarbeitsgericht (BAG), Open Legal Data (alle 18 LAGs & ArbG), EUR-Lex (EuGH) ·
             Gemeinfreie Entscheidungen (§ 5 UrhG).
-          </p>
-          <p className="mt-1 text-slate-400 dark:text-slate-500">
-            Automatisierte Aufbereitung zur Unterstützung der Betriebsratsarbeit – keine
-            Rechtsberatung nach RDG. Im Einzelfall Fachanwalt, Gewerkschaft oder Sachverständigen
-            (§ 80 Abs. 3 BetrVG) hinzuziehen.
           </p>
         </div>
       </footer>

@@ -7,9 +7,11 @@ import {
   Copy,
   ExternalLink,
   FileText,
+  Link2,
   Newspaper,
   Scale,
   Sparkles,
+  StickyNote,
 } from 'lucide-react';
 import type { Ruling } from '../types';
 import { formatDateDe } from '../utils/format';
@@ -18,9 +20,12 @@ interface RulingCardProps {
   ruling: Ruling;
   isSaved: boolean;
   isNew: boolean;
+  note?: string;
   copiedId: string | null;
+  copiedLinkId: string | null;
   onToggleSave: (id: string) => void;
   onCopyProtocol: (ruling: Ruling) => void;
+  onCopyLink: (ruling: Ruling) => void;
   onSelect: (ruling: Ruling) => void;
   onSelectIndustry?: (industry: string) => void;
 }
@@ -54,15 +59,20 @@ export function RulingCard({
   ruling,
   isSaved,
   isNew,
+  note,
   copiedId,
+  copiedLinkId,
   onToggleSave,
   onCopyProtocol,
+  onCopyLink,
   onSelect,
   onSelectIndustry,
 }: RulingCardProps) {
   const rel = RELEVANCE_STYLES[ruling.relevance];
   const isCopied = copiedId === ruling.id;
+  const isLinkCopied = copiedLinkId === ruling.id;
   const industries = ruling.industries && ruling.industries.length > 0 ? ruling.industries : ['Branchenübergreifend'];
+  const trimmedNote = note?.trim();
 
   return (
     <article
@@ -147,6 +157,16 @@ export function RulingCard({
         </p>
       </div>
 
+      {/* Personal BR Note Preview */}
+      {trimmedNote && (
+        <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3.5 py-2 text-xs text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
+          <StickyNote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <p className="line-clamp-2">
+            <strong>Eigene Notiz:</strong> {trimmedNote}
+          </p>
+        </div>
+      )}
+
       {/* Tags: BetrVG + Industries + Topics */}
       <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
         {ruling.betrvgRefs.map((ref) => (
@@ -188,7 +208,7 @@ export function RulingCard({
 
       {/* Footer Actions */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => onToggleSave(ruling.id)}
@@ -224,6 +244,23 @@ export function RulingCard({
               </>
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={() => onCopyLink(ruling)}
+            title="Direktlink zu diesem Urteil kopieren"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {isLinkCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Link kopiert
+              </>
+            ) : (
+              <>
+                <Link2 className="h-3.5 w-3.5" /> Teilen
+              </>
+            )}
+          </button>
         </div>
 
         <button
@@ -231,7 +268,7 @@ export function RulingCard({
           onClick={() => onSelect(ruling)}
           className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500"
         >
-          BR-Analyse & Checkliste
+          BR-Analyse & Vorlagen
           <ChevronRight className="h-3.5 w-3.5" />
         </button>
       </div>

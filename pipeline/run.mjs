@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchBagRulings } from './sources/bag.mjs';
 import { fetchOldpLaborRulings } from './sources/oldp.mjs';
 import { fetchEurlexRulings } from './sources/eurlex.mjs';
-import { analyzeRuling } from './analyzer.mjs';
+import { analyzeRuling, generateWeeklyBriefing } from './analyzer.mjs';
 import { generateRssXml, sleep } from './utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'public', 'data');
 const RULINGS_FILE = path.join(DATA_DIR, 'rulings.json');
 const META_FILE = path.join(DATA_DIR, 'meta.json');
+const WEEKLY_FILE = path.join(DATA_DIR, 'weekly.json');
 const RSS_FILE = path.join(ROOT, 'public', 'rss.xml');
 
 // Simple .env loader (zero dependencies)
@@ -36,6 +37,15 @@ function readExistingRulings() {
     return JSON.parse(fs.readFileSync(RULINGS_FILE, 'utf8'));
   } catch {
     return [];
+  }
+}
+
+function readExistingMeta() {
+  if (!fs.existsSync(META_FILE)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
+  } catch {
+    return null;
   }
 }
 
@@ -103,12 +113,15 @@ async function main() {
 
   // 2. Merge & deduplicate (upgrade pressemitteilung -> volltext when same Aktenzeichen appears!)
   const existing = readExistingRulings();
+  const prevMeta = readExistingMeta();
+  const ignoredIds = new Set(Array.isArray(prevMeta?.ignoredIds) ? prevMeta.ignoredIds : []);
   const byId = new Map(existing.map((r) => [r.id, r]));
   const byAz = new Map(existing.map((r) => [`${r.courtLevel}:${r.aktenzeichen.toLowerCase()}`, r]));
 
   const toAnalyze = [];
   const seenQueued = new Set();
   for (const raw of fetched) {
+    if (ignoredIds.has(raw.id)) continue;
     const azKey = `${raw.courtLevel}:${raw.aktenzeichen.toLowerCase()}`;
     const prev = byId.get(raw.id) || byAz.get(azKey);
 
@@ -162,9 +175,15 @@ async function main() {
     }
   }
 
-  // 3. Sort newest first, drop non-relevant procedural noise identified by LLM (brRelevant=false & score<=1), & save outputs
+  // 3. Sort newest first, remember & drop non-relevant noise (brRelevant=false & score<=1), & save outputs
   const allRulings = [...byId.values()]
-    .filter((r) => !(r.analysisMode === 'llm' && r.brRelevant === false && r.relevanceScore <= 1))
+    .filter((r) => {
+      if (r.analysisMode === 'llm' && r.brRelevant === false && r.relevanceScore <= 1) {
+        ignoredIds.add(r.id);
+        return false;
+      }
+      return true;
+    })
     .sort((a, b) => {
       const dateDiff = (b.date || '').localeCompare(a.date || '');
       if (dateDiff !== 0) return dateDiff;
@@ -193,15 +212,35 @@ async function main() {
     totalRulings: allRulings.length,
     sources: normalizedSources,
     analysisMode,
+    ignoredIds: [...ignoredIds].slice(-200),
   };
 
   fs.writeFileSync(RULINGS_FILE, JSON.stringify(allRulings, null, 2), 'utf8');
   fs.writeFileSync(META_FILE, JSON.stringify(meta, null, 2), 'utf8');
   fs.writeFileSync(RSS_FILE, generateRssXml(allRulings), 'utf8');
 
-  console.log(`\n[3/3] Fertig! ${analyzedCount} neu analysiert, insgesamt ${allRulings.length} Urteile gespeichert.`);
+  // Generate or refresh BR-Wochenrückblick (if missing, stale > 24h, or new rulings arrived)
+  let shouldRefreshWeekly = !fs.existsSync(WEEKLY_FILE) || analyzedCount > 0;
+  if (!shouldRefreshWeekly) {
+    try {
+      const existingWeekly = JSON.parse(fs.readFileSync(WEEKLY_FILE, 'utf8'));
+      const ageMs = Date.now() - new Date(existingWeekly.generatedAt || 0).getTime();
+      if (ageMs > 24 * 60 * 60 * 1000) shouldRefreshWeekly = true;
+    } catch {
+      shouldRefreshWeekly = true;
+    }
+  }
+  if (shouldRefreshWeekly && allRulings.length > 0) {
+    console.log('\n[3/3] Aktualisiere BR-Wochenrückblick (Top 5)...');
+    const weekly = await generateWeeklyBriefing(allRulings, forceHeuristic ? { provider: 'heuristic' } : {});
+    fs.writeFileSync(WEEKLY_FILE, JSON.stringify(weekly, null, 2), 'utf8');
+    console.log(`  ✓ Wochenrückblick erstellt (${weekly.mode}): ${weekly.title}`);
+  }
+
+  console.log(`\nFertig! ${analyzedCount} neu analysiert, insgesamt ${allRulings.length} Urteile gespeichert.`);
   console.log(`  → ${path.relative(ROOT, RULINGS_FILE)}`);
   console.log(`  → ${path.relative(ROOT, META_FILE)}`);
+  console.log(`  → ${path.relative(ROOT, WEEKLY_FILE)}`);
   console.log(`  → ${path.relative(ROOT, RSS_FILE)}`);
 }
 

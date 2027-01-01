@@ -479,3 +479,136 @@ export async function analyzeRuling(raw, config = {}) {
   // Automatic fallback if no key is provided yet
   return analyzeHeuristic(raw);
 }
+
+export async function generateWeeklyBriefing(rulings, config = {}) {
+  const topCandidates = [...rulings]
+    .sort((a, b) => {
+      const relDiff = (b.relevanceScore || 0) - (a.relevanceScore || 0);
+      if (relDiff !== 0) return relDiff;
+      return (b.date || '').localeCompare(a.date || '');
+    })
+    .slice(0, 8);
+
+  const top5 = topCandidates.slice(0, 5);
+  const now = new Date();
+  const weekLabel = `Stand ${now.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
+
+  const fallbackBriefing = () => {
+    const topicCounts = new Map();
+    for (const r of topCandidates) {
+      for (const t of r.topics || []) {
+        topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
+      }
+    }
+    const topTopics = [...topicCounts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([t, c]) => `${t} (${c} Top-Entscheidungen)`);
+
+    return {
+      generatedAt: now.toISOString(),
+      periodLabel: weekLabel,
+      title: 'BR-Wochenrückblick: Die 5 wichtigsten Entscheidungen im Fokus',
+      intro: `Aus aktuell ${rulings.length} erfassten Entscheidungen stechen diese 5 Urteile mit höchster Betriebsrats-Relevanz hervor – ideal als 5-Minuten-Briefing für die nächste Gremiumssitzung.`,
+      keyTrends:
+        topTopics.length > 0
+          ? topTopics
+          : ['Zwingende Mitbestimmung (§ 87 BetrVG)', 'Betriebsratsarbeit & Einigungsstelle'],
+      topRulingIds: top5.map((r) => r.id),
+      focusTip:
+        'Prüft in der kommenden Sitzung vor allem die Top-Entscheidungen zu § 87 BetrVG und bestehenden Betriebsvereinbarungen auf Anpassungsbedarf.',
+      mode: 'heuristic',
+    };
+  };
+
+  if (topCandidates.length === 0) return fallbackBriefing();
+
+  const provider = (config.provider || process.env.LLM_PROVIDER || 'gemini').toLowerCase();
+  const geminiKey = config.geminiApiKey || process.env.GEMINI_API_KEY || '';
+  const openaiKey = config.openaiApiKey || process.env.OPENAI_API_KEY || '';
+
+  const digestInput = topCandidates
+    .map(
+      (r) =>
+        `- ID: ${r.id} | ${r.courtLevel} ${r.aktenzeichen} (${r.date}) | Relevanz: ${r.relevanceScore}/5 | Themen: ${(r.topics || []).join(', ')} | Titel: ${r.headline} | BR-Bedeutung: ${r.brImpact}`
+    )
+    .join('\n');
+
+  const sysPrompt = `Du bist Redakteur eines täglichen Briefings für deutsche Betriebsräte.
+Erstelle aus den übergebenen aktuellen Top-Entscheidungen einen kompakten, praxisnahen "BR-Wochenrückblick".
+STRIKTE REGEL: Nutze bei "topRulingIds" AUSSCHLIESSLICH exakte IDs aus der übergebenen Liste (genau 5 IDs, falls mindestens 5 vorliegen).
+Antworte ausschließlich als valides JSON-Objekt:
+{
+  "title": "Prägnanter Wochenrückblick-Titel (max 85 Zeichen)",
+  "intro": "2-3 motivierende, sachliche Sätze zur aktuellen Rechtsprechungswoche für Betriebsräte",
+  "keyTrends": ["3 kurze Trend-Stichpunkte (je max 70 Zeichen)"],
+  "topRulingIds": ["id1", "id2", "id3", "id4", "id5"],
+  "focusTip": "1-2 Sätze konkreter Sitzungs-Fokus-Tipp für diese Woche"
+}`;
+
+  try {
+    let text = '';
+    if (provider === 'gemini' && geminiKey) {
+      const model = config.geminiModel || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: sysPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: digestInput }] }],
+          generationConfig: { temperature: 0.25, responseMimeType: 'application/json' },
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!res.ok) throw new Error(`Gemini Weekly HTTP ${res.status}`);
+      const data = await res.json();
+      text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    } else if (provider === 'openai' && openaiKey) {
+      const baseUrl = (config.openaiBaseUrl || process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
+      const model = config.openaiModel || process.env.OPENAI_MODEL || 'gpt-4o-mini';
+      const res = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${openaiKey}` },
+        body: JSON.stringify({
+          model,
+          temperature: 0.25,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: sysPrompt },
+            { role: 'user', content: digestInput },
+          ],
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!res.ok) throw new Error(`OpenAI Weekly HTTP ${res.status}`);
+      const data = await res.json();
+      text = data.choices?.[0]?.message?.content || '';
+    } else {
+      return fallbackBriefing();
+    }
+
+    const parsed = JSON.parse(text.replace(/^```json\s*|\s*```$/g, '').trim());
+    const validIds = new Set(rulings.map((r) => r.id));
+    const chosenIds = Array.isArray(parsed.topRulingIds)
+      ? [...new Set(parsed.topRulingIds.map(String).filter((id) => validIds.has(id)))].slice(0, 5)
+      : [];
+
+    return {
+      generatedAt: now.toISOString(),
+      periodLabel: weekLabel,
+      title: truncateAtWord(String(parsed.title || 'BR-Wochenrückblick: Top 5 im Fokus'), 95),
+      intro: String(parsed.intro || fallbackBriefing().intro),
+      keyTrends:
+        Array.isArray(parsed.keyTrends) && parsed.keyTrends.length > 0
+          ? parsed.keyTrends.slice(0, 4).map(String)
+          : fallbackBriefing().keyTrends,
+      topRulingIds: chosenIds.length >= 3 ? chosenIds : top5.map((r) => r.id),
+      focusTip: String(parsed.focusTip || fallbackBriefing().focusTip),
+      mode: 'llm',
+    };
+  } catch (err) {
+    console.warn(`  ⚠ Wochenrückblick LLM-Fallback: ${err.message}`);
+    return fallbackBriefing();
+  }
+}

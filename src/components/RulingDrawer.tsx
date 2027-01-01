@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bookmark,
   BookmarkCheck,
@@ -7,32 +7,68 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  FileText,
   FileWarning,
+  Link2,
+  Mail,
+  Megaphone,
   MessageSquareQuote,
   Scale,
   ShieldAlert,
+  StickyNote,
   X,
 } from 'lucide-react';
 import type { Ruling } from '../types';
 import { formatDateDe } from '../utils/format';
+import {
+  buildEmployeeNotice,
+  buildEmployerInquiryEmail,
+  buildProtocolSnippet,
+} from '../utils/templates';
 
 interface RulingDrawerProps {
   ruling: Ruling | null;
   isSaved: boolean;
+  note: string;
   copiedId: string | null;
+  copiedLinkId: string | null;
   onClose: () => void;
   onToggleSave: (id: string) => void;
+  onChangeNote: (id: string, note: string) => void;
   onCopyProtocol: (ruling: Ruling) => void;
+  onCopyLink: (ruling: Ruling) => void;
+}
+
+type TemplateTab = 'top' | 'employer' | 'employees';
+
+async function copyToClipboard(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
 }
 
 export function RulingDrawer({
   ruling,
   isSaved,
+  note,
   copiedId,
+  copiedLinkId,
   onClose,
   onToggleSave,
+  onChangeNote,
   onCopyProtocol,
+  onCopyLink,
 }: RulingDrawerProps) {
+  const [activeTemplate, setActiveTemplate] = useState<TemplateTab>('employer');
+  const [copiedTemplate, setCopiedTemplate] = useState<TemplateTab | null>(null);
+
   useEffect(() => {
     if (!ruling) return;
     const prevOverflow = document.body.style.overflow;
@@ -50,6 +86,26 @@ export function RulingDrawer({
   if (!ruling) return null;
 
   const isCopied = copiedId === ruling.id;
+  const isLinkCopied = copiedLinkId === ruling.id;
+
+  const templateContent =
+    activeTemplate === 'employer'
+      ? buildEmployerInquiryEmail(ruling, note)
+      : activeTemplate === 'employees'
+        ? buildEmployeeNotice(ruling)
+        : buildProtocolSnippet(ruling, note);
+
+  const handleCopyTemplate = async (tab: TemplateTab) => {
+    const text =
+      tab === 'employer'
+        ? buildEmployerInquiryEmail(ruling, note)
+        : tab === 'employees'
+          ? buildEmployeeNotice(ruling)
+          : buildProtocolSnippet(ruling, note);
+    await copyToClipboard(text);
+    setCopiedTemplate(tab);
+    setTimeout(() => setCopiedTemplate((cur) => (cur === tab ? null : cur)), 2000);
+  };
 
   return (
     <div
@@ -112,7 +168,7 @@ export function RulingDrawer({
               href={ruling.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500"
             >
               Originalentscheidung ({ruling.sourceName})
               <ExternalLink className="h-3.5 w-3.5" />
@@ -121,23 +177,36 @@ export function RulingDrawer({
             <button
               type="button"
               onClick={() => onToggleSave(ruling.id)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium ${
                 isSaved
                   ? 'border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-indigo-500/60 dark:bg-indigo-950/70 dark:text-indigo-200'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               {isSaved ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
-              {isSaved ? 'Für BR-Sitzung gemerkt' : 'Für BR-Sitzung merken'}
+              {isSaved ? 'Gemerkt' : 'Merken'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onCopyLink(ruling)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              {isLinkCopied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              ) : (
+                <Link2 className="h-3.5 w-3.5" />
+              )}
+              {isLinkCopied ? 'Direktlink kopiert!' : 'Direktlink kopieren'}
             </button>
 
             <button
               type="button"
               onClick={() => onCopyProtocol(ruling)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-              {isCopied ? 'Protokoll-Baustein kopiert' : 'Protokoll-Baustein kopieren'}
+              {isCopied ? 'TOP kopiert!' : 'TOP kopieren'}
             </button>
           </div>
 
@@ -155,6 +224,36 @@ export function RulingDrawer({
               Was bedeutet das für den Betriebsrat?
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-900 dark:text-slate-100">{ruling.brImpact}</p>
+          </section>
+
+          {/* Eigene BR-Notiz (persisted in localStorage & exported to PDF/Word) */}
+          <section className="rounded-xl border border-amber-200/90 bg-amber-50/50 p-4 dark:border-amber-900/70 dark:bg-amber-950/30">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="br-personal-note"
+                className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300"
+              >
+                <StickyNote className="h-3.5 w-3.5" />
+                Eigene BR-Notiz (lokal gespeichert & im PDF-/Word-Export enthalten)
+              </label>
+              {note.trim() && (
+                <button
+                  type="button"
+                  onClick={() => onChangeNote(ruling.id, '')}
+                  className="text-[11px] font-medium text-amber-800 hover:underline dark:text-amber-400"
+                >
+                  Löschen
+                </button>
+              )}
+            </div>
+            <textarea
+              id="br-personal-note"
+              rows={2}
+              value={note}
+              onChange={(e) => onChangeNote(ruling.id, e.target.value)}
+              placeholder="z. B. Betrifft unsere BV Arbeitszeit (2022) – im nächsten Monatsgespräch mit HR klären ..."
+              className="mt-2 w-full rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-amber-900/80 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+            />
           </section>
 
           {/* 3. Handlungsempfehlungen */}
@@ -175,11 +274,78 @@ export function RulingDrawer({
             </ul>
           </section>
 
-          {/* 4. Betroffene BetrVG-Paragraphen */}
+          {/* 4. Textbausteine & Vorlagen-Generator */}
+          <section className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Praxis-Vorlagen & Mustertexte (1-Klick-Kopie)
+              </h3>
+              <button
+                type="button"
+                onClick={() => handleCopyTemplate(activeTemplate)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+              >
+                {copiedTemplate === activeTemplate ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" /> Vorlage kopiert!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" /> Vorlage kopieren
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveTemplate('employer')}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  activeTemplate === 'employer'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/70 dark:text-indigo-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Mail className="h-3.5 w-3.5" />
+                Anfrage Arbeitgeber (§ 80 Abs. 2)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTemplate('employees')}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  activeTemplate === 'employees'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/70 dark:text-indigo-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Megaphone className="h-3.5 w-3.5" />
+                Belegschafts-Info / Aushang
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTemplate('top')}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  activeTemplate === 'top'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/70 dark:text-indigo-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Tagesordnungspunkt (TOP)
+              </button>
+            </div>
+
+            <pre className="mt-3 max-h-52 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-3 font-sans text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              {templateContent}
+            </pre>
+          </section>
+
+          {/* 5. Betroffene BetrVG-Paragraphen */}
           {ruling.betrvgRefs.length > 0 && (
             <section>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Betroffene BetrVG-Paragraphen
+                Betroffene Rechtsnormen
               </h3>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {ruling.betrvgRefs.map((ref) => (
@@ -201,7 +367,7 @@ export function RulingDrawer({
             </section>
           )}
 
-          {/* 5. BV-Radar */}
+          {/* 6. BV-Radar */}
           {ruling.affectedBVs.length > 0 && (
             <section>
               <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -221,7 +387,7 @@ export function RulingDrawer({
             </section>
           )}
 
-          {/* 6. Argumentationshilfe */}
+          {/* 7. Argumentationshilfe */}
           <section className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-800/70 dark:bg-emerald-950/40">
             <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
               Argumentationshilfe fürs Monatsgespräch
@@ -231,7 +397,7 @@ export function RulingDrawer({
             </p>
           </section>
 
-          {/* 7. Wörtliches Kernzitat */}
+          {/* 8. Wörtliches Kernzitat */}
           {ruling.keyQuote && (
             <section>
               <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">

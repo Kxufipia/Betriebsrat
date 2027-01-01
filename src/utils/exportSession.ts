@@ -9,7 +9,12 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
-function buildReportHtml(rulings: Ruling[], title: string, forWord = false) {
+function buildReportHtml(
+  rulings: Ruling[],
+  title: string,
+  notes: Record<string, string> = {},
+  forWord = false
+) {
   const todayDe = new Date().toLocaleDateString('de-DE', {
     day: '2-digit',
     month: '2-digit',
@@ -22,7 +27,7 @@ function buildReportHtml(rulings: Ruling[], title: string, forWord = false) {
       <tr>
         <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${idx + 1}.</td>
         <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:600;">${escapeHtml(r.courtLevel)} · ${escapeHtml(r.aktenzeichen)}</td>
-        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(r.headline)}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(r.headline)}${notes[r.id]?.trim() ? ' <span style="color:#b45309;font-size:10px;font-weight:700;">[+ NOTIZ]</span>' : ''}</td>
         <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-transform:uppercase;font-size:11px;font-weight:700;">${escapeHtml(r.relevance)} (${r.relevanceScore}/5)</td>
       </tr>`
     )
@@ -34,6 +39,7 @@ function buildReportHtml(rulings: Ruling[], title: string, forWord = false) {
       const industries = (r.industries || ['Branchenübergreifend']).join(', ');
       const actions = r.actionItems.map((a) => `<li style="margin-bottom:4px;">${escapeHtml(a)}</li>`).join('');
       const bvs = r.affectedBVs.length > 0 ? r.affectedBVs.map(escapeHtml).join(', ') : 'Keine spezifische BV genannt';
+      const personalNote = notes[r.id]?.trim();
 
       return `
       <div class="ruling-block" style="page-break-inside:avoid;margin-bottom:24px;padding:16px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;">
@@ -45,11 +51,18 @@ function buildReportHtml(rulings: Ruling[], title: string, forWord = false) {
         <div style="font-size:11px;color:#334155;margin-bottom:10px;">
           <strong>Branchen:</strong> ${escapeHtml(industries)} &nbsp;|&nbsp; <strong>Themen:</strong> ${escapeHtml(r.topics.join(', '))}
         </div>
+        ${
+          personalNote
+            ? `<div style="margin:8px 0 10px 0;padding:10px 12px;background:#fffbeb;border-left:4px solid #d97706;font-size:12px;line-height:1.45;color:#78350f;">
+          <strong>Eigene BR-Notiz:</strong><br/>${escapeHtml(personalNote).replace(/\n/g, '<br/>')}
+        </div>`
+            : ''
+        }
         <p style="margin:0 0 8px 0;font-size:13px;line-height:1.5;"><strong>Klartext:</strong> ${escapeHtml(r.summary)}</p>
         <div style="margin:10px 0;padding:10px 12px;background:#eef2ff;border-left:4px solid #4338ca;font-size:13px;line-height:1.5;">
           <strong>Bedeutung für den Betriebsrat:</strong><br/>${escapeHtml(r.brImpact)}
         </div>
-        <p style="margin:8px 0 4px 0;font-size:12px;"><strong>Betroffene BetrVG-Normen:</strong> ${escapeHtml(refs)}</p>
+        <p style="margin:8px 0 4px 0;font-size:12px;"><strong>Betroffene Normen:</strong> ${escapeHtml(refs)}</p>
         <p style="margin:4px 0 8px 0;font-size:12px;"><strong>BV-Radar:</strong> ${bvs}</p>
         <div style="margin:8px 0;font-size:12px;">
           <strong>Handlungsempfehlungen / Checkliste:</strong>
@@ -122,11 +135,14 @@ function buildReportHtml(rulings: Ruling[], title: string, forWord = false) {
 </html>`;
 }
 
-export function exportSessionAsPdf(rulings: Ruling[], title = 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung') {
+export function exportSessionAsPdf(
+  rulings: Ruling[],
+  title = 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung',
+  notes: Record<string, string> = {}
+) {
   if (rulings.length === 0) return;
-  const html = buildReportHtml(rulings, title, false);
+  const html = buildReportHtml(rulings, title, notes, false);
 
-  // Use a hidden iframe so browser popup blockers never block printing to PDF
   const iframe = document.createElement('iframe');
   iframe.style.position = 'fixed';
   iframe.style.right = '0';
@@ -155,15 +171,23 @@ export function exportSessionAsPdf(rulings: Ruling[], title = 'BR-Sitzungsvorlag
   }, 250);
 }
 
-export function exportSessionAsWord(rulings: Ruling[], title = 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung') {
+export function exportSessionAsWord(
+  rulings: Ruling[],
+  title = 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung',
+  notes: Record<string, string> = {}
+) {
   if (rulings.length === 0) return;
-  const html = buildReportHtml(rulings, title, true);
+  const html = buildReportHtml(rulings, title, notes, true);
   const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
   const dateStr = new Date().toISOString().slice(0, 10);
   triggerDownload(blob, `BR-Sitzungs-Briefing-${dateStr}.doc`);
 }
 
-export function exportSessionAsMarkdown(rulings: Ruling[], title = 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung') {
+export function exportSessionAsMarkdown(
+  rulings: Ruling[],
+  title = 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung',
+  notes: Record<string, string> = {}
+) {
   if (rulings.length === 0) return;
   const dateStr = new Date().toISOString().slice(0, 10);
   const lines = [
@@ -175,10 +199,14 @@ export function exportSessionAsMarkdown(rulings: Ruling[], title = 'BR-Sitzungsv
   rulings.forEach((r, idx) => {
     const refs = r.betrvgRefs.map((b) => b.paragraph).join(', ') || '§ 80 BetrVG';
     const industries = (r.industries || ['Branchenübergreifend']).join(', ');
+    const personalNote = notes[r.id]?.trim();
     lines.push(`## ${idx + 1}. ${r.headline}`);
     lines.push(`- **Gericht & Az.:** ${r.court}, \`${r.aktenzeichen}\` (${formatDateDe(r.date)})`);
     lines.push(`- **Relevanz:** ${r.relevance.toUpperCase()} (${r.relevanceScore}/5) | **Branchen:** ${industries}`);
-    lines.push(`- **BetrVG-Normen:** ${refs}`);
+    lines.push(`- **Normen:** ${refs}`);
+    if (personalNote) {
+      lines.push(`- **Eigene BR-Notiz:** ${personalNote}`);
+    }
     lines.push(`- **Klartext:** ${r.summary}`);
     lines.push(`- **Bedeutung für den BR:** ${r.brImpact}`);
     lines.push(`- **Checkliste / To-dos:**`);

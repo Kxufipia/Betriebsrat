@@ -57,3 +57,14 @@ export interface PipelineMeta {
   }[];
   analysisMode: 'llm' | 'heuristic' | 'mixed';
 }
+
+export interface WeeklyBriefing {
+  generatedAt: string;
+  periodLabel: string;
+  title: string;
+  intro: string;
+  keyTrends: string[];
+  topRulingIds: string[];
+  focusTip: string;
+  mode: 'llm' | 'heuristic';
+}

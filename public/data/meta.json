@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T09:31:36.499Z",
+  "lastUpdated": "2027-01-01T09:39:25.450Z",
   "totalRulings": 21,
   "sources": [
     {
@@ -15,7 +15,7 @@
     {
       "name": "EuGH (EUR-Lex RSS)",
       "status": "ok",
-      "fetchedCount": 6
+      "fetchedCount": 5
     }
   ],
   "analysisMode": "heuristic"

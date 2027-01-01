@@ -1,4 +1,4 @@
-import { fetchJson, htmlToPlainText, normalizeId, sleep, toIsoDate } from '../utils.mjs';
+import { fetchJson, htmlToPlainText, normalizeId, sleep, toIsoDate, truncateAtWord } from '../utils.mjs';
 
 // Active major German Landesarbeitsgerichte (IDs verified live via https://de.openlegaldata.io/api/courts/?court_type=LAG)
 const DEFAULT_LAG_COURTS = [
@@ -83,10 +83,10 @@ export async function fetchOldpLaborRulings({ maxTotal = 8, apiToken = '' } = {}
         sourceName: 'Open Legal Data (LAG/ArbG)',
         sourceUrl: `https://de.openlegaldata.io/case/${detail.slug || c.slug}/`,
         documentStage: 'volltext',
-        originalTitle: originalTitle.slice(0, 220),
-        leitsatz: leitsatzMatch?.[1]?.trim() || firstLines[0]?.slice(0, 320),
+        originalTitle: truncateAtWord(originalTitle, 220),
+        leitsatz: leitsatzMatch?.[1]?.trim() || (firstLines[0] ? truncateAtWord(firstLines[0], 320) : undefined),
         fullText: fullText.slice(0, 18000),
-        rawExcerpt: fullText.slice(0, 600),
+        rawExcerpt: truncateAtWord(fullText, 600),
       });
 
       await sleep(200);

@@ -1,4 +1,4 @@
-import { buildBetrVGUrl } from './utils.mjs';
+import { buildBetrVGUrl, truncateAtWord } from './utils.mjs';
 
 const STANDARD_TOPICS = [
   'Mitbestimmung',
@@ -178,8 +178,8 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
     brRelevant: parsed.brRelevant !== false,
     relevance,
     relevanceScore,
-    headline: String(parsed.headline || raw.originalTitle).slice(0, 140),
-    summary: String(parsed.summary || raw.leitsatz || raw.rawExcerpt.slice(0, 320)),
+    headline: truncateAtWord(String(parsed.headline || raw.originalTitle), 130),
+    summary: String(parsed.summary || raw.leitsatz || truncateAtWord(raw.rawExcerpt, 320)),
     brImpact: String(
       parsed.brImpact ||
         'Die Entscheidung kann Auswirkungen auf die betriebliche Praxis und Überwachungspflichten des Betriebsrats (§ 80 BetrVG) haben.'
@@ -198,7 +198,7 @@ function sanitizeAnalysis(parsed, raw, mode, modelName) {
       parsed.argumentationTip ||
         `Verweis auf ${raw.court} (${raw.aktenzeichen}, ${raw.date}) als aktuelle Rechtsprechungs-Leitlinie im Monatsgespräch.`
     ),
-    keyQuote: parsed.keyQuote ? String(parsed.keyQuote).slice(0, 260) : undefined,
+    keyQuote: parsed.keyQuote ? truncateAtWord(String(parsed.keyQuote), 250) : undefined,
   };
 }
 
@@ -276,12 +276,12 @@ function extractSentences(text, maxChars = 420) {
   let out = '';
   for (const s of sentences) {
     if ((out + ' ' + s).trim().length > maxChars) {
-      if (!out) out = s.slice(0, maxChars - 1) + '…';
+      if (!out) out = truncateAtWord(s, maxChars);
       break;
     }
     out = (out + ' ' + s).trim();
   }
-  return out || cleaned.slice(0, maxChars);
+  return out || truncateAtWord(cleaned, maxChars);
 }
 
 export function analyzeHeuristic(raw) {
@@ -344,7 +344,7 @@ export function analyzeHeuristic(raw) {
 
   const cleanHeadline =
     raw.originalTitle.length > 12 && !/^\d+\s+[A-Z]+\s+\d+\/\d+/.test(raw.originalTitle)
-      ? raw.originalTitle.slice(0, 120)
+      ? truncateAtWord(raw.originalTitle, 115)
       : `${matchedTopics[0]}: ${raw.court} entscheidet (${raw.aktenzeichen})`;
 
   return sanitizeAnalysis(

@@ -9,8 +9,19 @@
       content="Tägliche Übersicht und Betriebsrats-Bewertung aktueller Entscheidungen von BAG, LAG, Arbeitsgerichten und EuGH."
     />
     <link rel="alternate" type="application/rss+xml" title="BR-Rechtsprechungs-Radar RSS" href="rss.xml" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('br-radar-theme-v1');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
+  <body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

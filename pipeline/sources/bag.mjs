@@ -6,6 +6,7 @@ import {
   parseRssItems,
   sleep,
   toIsoDate,
+  truncateAtWord,
 } from '../utils.mjs';
 
 const BAG_FEEDS = [
@@ -79,7 +80,7 @@ export async function fetchBagRulings({ maxPerFeed = 8 } = {}) {
             originalTitle,
             leitsatz,
             fullText: fullText.slice(0, 18000),
-            rawExcerpt: fullText.slice(0, 600),
+            rawExcerpt: truncateAtWord(fullText, 600),
           });
 
           await sleep(180);

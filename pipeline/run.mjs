@@ -146,10 +146,24 @@ async function main() {
   const modes = new Set(allRulings.map((r) => r.analysisMode));
   const analysisMode = modes.size > 1 ? 'mixed' : modes.has('llm') ? 'llm' : 'heuristic';
 
+  // Ensure header source counts match the actual deduplicated rulings stored per court group
+  const bagCount = allRulings.filter((r) => r.courtLevel === 'BAG').length;
+  const lagArbgCount = allRulings.filter((r) => r.courtLevel === 'LAG' || r.courtLevel === 'ArbG').length;
+  const eughCount = allRulings.filter((r) => r.courtLevel === 'EuGH').length;
+  const normalizedSources = [
+    { ...sourceSummaries[0], fetchedCount: bagCount },
+    { ...sourceSummaries[1], fetchedCount: lagArbgCount },
+    {
+      ...sourceSummaries[2],
+      fetchedCount: eughCount,
+      status: eurlexRes.errors.length > 0 ? 'error' : 'ok',
+    },
+  ];
+
   const meta = {
     lastUpdated: new Date().toISOString(),
     totalRulings: allRulings.length,
-    sources: sourceSummaries,
+    sources: normalizedSources,
     analysisMode,
   };
 

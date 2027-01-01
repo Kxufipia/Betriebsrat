@@ -4,16 +4,21 @@ import {
   Bookmark,
   BookOpen,
   Building2,
+  Calculator,
+  CalendarClock,
   CalendarRange,
   Check,
   CheckCheck,
   CheckCircle2,
   ChevronDown,
+  Compass,
   Download,
+  FileCheck2,
   FileDown,
   FileText,
   Flame,
   FolderKanban,
+  Gavel,
   Info,
   LayoutGrid,
   List,
@@ -31,13 +36,17 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { CourtLevel, PipelineMeta, RelevanceLevel, Ruling, WeeklyBriefing } from './types';
+import type { BagTermin, CourtLevel, PipelineMeta, RelevanceLevel, Ruling, WeeklyBriefing } from './types';
 import { CompactRulingRow } from './components/CompactRulingRow';
 import { FilterSelect } from './components/FilterSelect';
 import { LegalModal, type LegalTab } from './components/LegalModal';
 import { RulingCard } from './components/RulingCard';
 import { RulingDrawer } from './components/RulingDrawer';
 import { WeeklyBriefingCard } from './components/WeeklyBriefingCard';
+import { BagTerminePage } from './pages/BagTerminePage';
+import { BvRadarPage } from './pages/BvRadarPage';
+import { MitbestimmungPage } from './pages/MitbestimmungPage';
+import { RechnerPage } from './pages/RechnerPage';
 import {
   exportSessionAsMarkdown,
   exportSessionAsPdf,
@@ -56,6 +65,15 @@ const PROFILE_STORAGE_KEY = 'br-radar-profile-v1';
 const FILTERS_OPEN_STORAGE_KEY = 'br-radar-filters-open-v1';
 
 const PAGE_SIZE = 15;
+
+type PageTab = 'urteile' | 'termine' | 'kompass' | 'rechner' | 'bv-radar';
+
+const PAGE_HASH_MAP: Record<string, PageTab> = {
+  termine: 'termine',
+  kompass: 'kompass',
+  rechner: 'rechner',
+  'bv-radar': 'bv-radar',
+};
 
 type CourtFilterValue = CourtLevel | 'LAG_ARBG' | 'ALL';
 type TimeRangeValue = 'ALL' | '7d' | '30d' | '90d';
@@ -165,7 +183,12 @@ async function copyText(text: string) {
 }
 
 export default function App() {
+  const [activePage, setActivePage] = useState<PageTab>(() => {
+    const h = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
+    return PAGE_HASH_MAP[h] || 'urteile';
+  });
   const [rulings, setRulings] = useState<Ruling[]>([]);
+  const [termine, setTermine] = useState<BagTermin[]>([]);
   const [meta, setMeta] = useState<PipelineMeta | null>(null);
   const [weekly, setWeekly] = useState<WeeklyBriefing | null>(null);
   const [loading, setLoading] = useState(true);
@@ -320,7 +343,7 @@ export default function App() {
           target.tagName === 'SELECT' ||
           target.isContentEditable);
 
-      if (e.key === '/' && !isInput && !selectedRuling && !legalTab) {
+      if (e.key === '/' && !isInput && !selectedRuling && !legalTab && activePage === 'urteile') {
         e.preventDefault();
         e.stopPropagation();
         requestAnimationFrame(() => searchInputRef.current?.focus());
@@ -330,9 +353,9 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedRuling, legalTab]);
+  }, [selectedRuling, legalTab, activePage]);
 
-  // Load data (rulings, meta, weekly briefing)
+  // Load data (rulings, meta, weekly briefing, BAG termine)
   useEffect(() => {
     const base = import.meta.env.BASE_URL || '/';
     Promise.all([
@@ -346,16 +369,22 @@ export default function App() {
       fetch(`${base}data/weekly.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
+      fetch(`${base}data/termine.json`)
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
     ])
-      .then(([rulingsData, metaData, weeklyData]) => {
+      .then(([rulingsData, metaData, weeklyData, termineData]) => {
         const list: Ruling[] = Array.isArray(rulingsData) ? rulingsData : [];
         setRulings(list);
         setMeta(metaData);
         setWeekly(weeklyData);
+        setTermine(Array.isArray(termineData) ? termineData : []);
 
         const hashId = window.location.hash.replace(/^#/, '');
         if (hashId === 'hinweise' || hashId === 'datenschutz' || hashId === 'barrierefreiheit') {
           setLegalTab(hashId);
+        } else if (PAGE_HASH_MAP[hashId]) {
+          setActivePage(PAGE_HASH_MAP[hashId]);
         } else if (hashId) {
           const found = list.find((r) => r.id === hashId);
           if (found) setSelectedRuling(found);
@@ -373,9 +402,14 @@ export default function App() {
       if (!hashId) {
         setSelectedRuling(null);
         setLegalTab(null);
+        setActivePage('urteile');
       } else if (hashId === 'hinweise' || hashId === 'datenschutz' || hashId === 'barrierefreiheit') {
         setSelectedRuling(null);
         setLegalTab(hashId);
+      } else if (PAGE_HASH_MAP[hashId]) {
+        setSelectedRuling(null);
+        setLegalTab(null);
+        setActivePage(PAGE_HASH_MAP[hashId]);
       } else {
         setLegalTab(null);
         const found = rulings.find((r) => r.id === hashId);
@@ -403,6 +437,34 @@ export default function App() {
     onlySaved,
   ]);
 
+  const navigateToPage = (page: PageTab) => {
+    setActivePage(page);
+    setSelectedRuling(null);
+    setLegalTab(null);
+    try {
+      const targetUrl =
+        page === 'urteile'
+          ? window.location.pathname + window.location.search
+          : `#${page}`;
+      window.history.replaceState(null, '', targetUrl);
+    } catch {
+      // ignore
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const restorePageHash = () => {
+    try {
+      const targetUrl =
+        activePage === 'urteile'
+          ? window.location.pathname + window.location.search
+          : `#${activePage}`;
+      window.history.replaceState(null, '', targetUrl);
+    } catch {
+      // ignore
+    }
+  };
+
   const openRuling = (ruling: Ruling) => {
     setLegalTab(null);
     setSelectedRuling(ruling);
@@ -415,13 +477,7 @@ export default function App() {
 
   const closeRuling = () => {
     setSelectedRuling(null);
-    try {
-      if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    } catch {
-      // ignore
-    }
+    restorePageHash();
   };
 
   const openLegal = (tab: LegalTab) => {
@@ -436,13 +492,7 @@ export default function App() {
 
   const closeLegal = () => {
     setLegalTab(null);
-    try {
-      if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    } catch {
-      // ignore
-    }
+    restorePageHash();
   };
 
   const clearAllLocalData = () => {
@@ -908,9 +958,12 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setOnlySaved((v) => !v)}
+                onClick={() => {
+                  if (activePage !== 'urteile') navigateToPage('urteile');
+                  setOnlySaved((v) => !v);
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
-                  onlySaved
+                  onlySaved && activePage === 'urteile'
                     ? 'bg-indigo-500 text-white'
                     : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
                 }`}
@@ -978,6 +1031,50 @@ export default function App() {
               </div>
             </div>
           )}
+
+          {/* Hauptnavigation (Unterseiten) */}
+          <nav
+            aria-label="Hauptnavigation"
+            className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-3"
+          >
+            {(
+              [
+                { id: 'urteile', label: 'Urteile', icon: Gavel, count: rulings.length },
+                { id: 'termine', label: 'BAG-Termine', icon: CalendarClock, count: termine.length },
+                { id: 'kompass', label: 'Mitbestimmungs-Kompass', icon: Compass },
+                { id: 'rechner', label: 'Fristen & Rechner', icon: Calculator },
+                { id: 'bv-radar', label: 'BV-Radar', icon: FileCheck2 },
+              ] as const
+            ).map((item) => {
+              const Icon = item.icon;
+              const active = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigateToPage(item.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                    active
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'bg-slate-900/70 text-slate-300 hover:bg-slate-800 hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{item.label}</span>
+                  {'count' in item && item.count > 0 && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                        active ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
@@ -1019,6 +1116,20 @@ export default function App() {
           )}
         </div>
 
+        {/* Subpage Routing */}
+        {activePage === 'termine' && <BagTerminePage termine={termine} loading={loading} />}
+        {activePage === 'kompass' && (
+          <MitbestimmungPage rulings={rulings} onSelectRuling={openRuling} />
+        )}
+        {activePage === 'rechner' && (
+          <RechnerPage rulings={rulings} onSelectRuling={openRuling} />
+        )}
+        {activePage === 'bv-radar' && (
+          <BvRadarPage rulings={rulings} onSelectRuling={openRuling} />
+        )}
+
+        {activePage === 'urteile' && (
+          <>
         {/* Heuristic info banner when running without LLM API key */}
         {meta?.analysisMode === 'heuristic' && (
           <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-indigo-950 dark:border-indigo-900/80 dark:bg-indigo-950/40 dark:text-indigo-200">
@@ -1742,6 +1853,8 @@ export default function App() {
                 </button>
               </div>
             )}
+          </>
+        )}
           </>
         )}
       </main>

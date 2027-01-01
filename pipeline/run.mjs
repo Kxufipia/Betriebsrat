@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchBagRulings } from './sources/bag.mjs';
+import { fetchBagTermine } from './sources/bagTermine.mjs';
 import { fetchOldpLaborRulings } from './sources/oldp.mjs';
 import { fetchEurlexRulings } from './sources/eurlex.mjs';
 import { analyzeRuling, generateWeeklyBriefing } from './analyzer.mjs';
@@ -13,6 +14,7 @@ const DATA_DIR = path.join(ROOT, 'public', 'data');
 const RULINGS_FILE = path.join(DATA_DIR, 'rulings.json');
 const META_FILE = path.join(DATA_DIR, 'meta.json');
 const WEEKLY_FILE = path.join(DATA_DIR, 'weekly.json');
+const TERMINE_FILE = path.join(DATA_DIR, 'termine.json');
 const RSS_FILE = path.join(ROOT, 'public', 'rss.xml');
 
 // Simple .env loader (zero dependencies)
@@ -73,8 +75,8 @@ async function main() {
   );
 
   // 1. Fetch live from all sources in parallel
-  console.log('\n[1/3] Rufe aktuelle Entscheidungen von BAG, allen 18 LAGs + ArbGs (Open Legal Data) und EuGH (EUR-Lex) ab...');
-  const [bagRes, oldpRes, eurlexRes] = await Promise.all([
+  console.log('\n[1/4] Rufe aktuelle Entscheidungen & BAG-Termine von BAG, allen 18 LAGs + ArbGs und EuGH ab...');
+  const [bagRes, oldpRes, eurlexRes, termineRes] = await Promise.all([
     fetchBagRulings({ maxPerFeed: Math.min(maxPerSource, 6) }),
     fetchOldpLaborRulings({
       maxLag: Math.min(maxPerSource, 10),
@@ -82,6 +84,7 @@ async function main() {
       apiToken: process.env.OLDP_API_TOKEN || '',
     }),
     fetchEurlexRulings({ maxItems: Math.min(maxPerSource, 6) }),
+    fetchBagTermine({ maxDetailFetch: 24 }),
   ]);
 
   const sourceSummaries = [
@@ -218,6 +221,13 @@ async function main() {
   fs.writeFileSync(RULINGS_FILE, JSON.stringify(allRulings, null, 2), 'utf8');
   fs.writeFileSync(META_FILE, JSON.stringify(meta, null, 2), 'utf8');
   fs.writeFileSync(RSS_FILE, generateRssXml(allRulings), 'utf8');
+
+  if (termineRes.items.length > 0) {
+    fs.writeFileSync(TERMINE_FILE, JSON.stringify(termineRes.items, null, 2), 'utf8');
+    console.log(`  ✓ BAG-Terminvorschau gespeichert: ${termineRes.items.length} anstehende Termine`);
+  } else if (termineRes.errors.length > 0) {
+    console.warn(`  ⚠ BAG-Termine: ${termineRes.errors[0]}`);
+  }
 
   // Generate or refresh BR-Wochenrückblick (if missing, stale > 24h, or new rulings arrived)
   let shouldRefreshWeekly = !fs.existsSync(WEEKLY_FILE) || analyzedCount > 0;

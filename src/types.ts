@@ -68,3 +68,19 @@ export interface WeeklyBriefing {
   focusTip: string;
   mode: 'llm' | 'heuristic';
 }
+
+export interface BagTermin {
+  id: string;
+  aktenzeichen: string;
+  senat: string;
+  hearingDate: string; // YYYY-MM-DD
+  hearingTime: string; // e.g. "10:30 Uhr"
+  subject: string;
+  vorinstanz?: string;
+  sourceUrl: string;
+  isDirectBetrVG: boolean; // true for ABR / explicit Betriebsrat proceedings
+  relevance: RelevanceLevel;
+  brPreview: string;
+  topics: string[];
+  betrvgRefs: BetrVGReference[];
+}

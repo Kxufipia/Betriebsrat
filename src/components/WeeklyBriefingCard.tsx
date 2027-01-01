@@ -26,7 +26,7 @@ export function WeeklyBriefingCard({
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left transition-colors hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30"
+        className="flex w-full flex-col items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-indigo-50/50 sm:flex-row sm:items-center sm:justify-between sm:gap-4 dark:hover:bg-indigo-950/30"
         aria-expanded={expanded}
       >
         <div className="min-w-0">

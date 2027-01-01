@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CalendarClock,
   Check,
@@ -11,7 +11,10 @@ import {
 } from 'lucide-react';
 import type { BagTermin } from '../types';
 import { FilterSelect } from '../components/FilterSelect';
+import { copyToClipboard } from '../utils/clipboard';
 import { formatDateDe } from '../utils/format';
+
+const TERMINE_PAGE_SIZE = 20;
 
 interface BagTerminePageProps {
   termine: BagTermin[];
@@ -51,7 +54,12 @@ export function BagTerminePage({ termine, loading }: BagTerminePageProps) {
   const [search, setSearch] = useState('');
   const [senatFilter, setSenatFilter] = useState('ALL');
   const [onlyBetrVG, setOnlyBetrVG] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(TERMINE_PAGE_SIZE);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setVisibleCount(TERMINE_PAGE_SIZE);
+  }, [search, senatFilter, onlyBetrVG]);
 
   const senates = useMemo(() => {
     const counts = new Map<string, number>();
@@ -81,20 +89,13 @@ export function BagTerminePage({ termine, loading }: BagTerminePageProps) {
   }, [termine, search, senatFilter, onlyBetrVG]);
 
   const copyPrompt = async (t: BagTermin) => {
-    const text = buildTerminResearchPrompt(t);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(buildTerminResearchPrompt(t));
     setCopiedId(t.id);
     setTimeout(() => setCopiedId((cur) => (cur === t.id ? null : cur)), 2000);
   };
+
+  const visibleTermine = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const remainingCount = Math.max(0, filtered.length - visibleTermine.length);
 
   return (
     <div className="space-y-4">
@@ -144,7 +145,7 @@ export function BagTerminePage({ termine, loading }: BagTerminePageProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Suche nach Thema, Aktenzeichen (z. B. 1 ABR), Vorinstanz ..."
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-500 dark:focus:bg-slate-950"
             />
           </div>
           <div className="w-full sm:w-[190px]">
@@ -185,8 +186,13 @@ export function BagTerminePage({ termine, loading }: BagTerminePageProps) {
           Keine anstehenden Termine für diese Filterauswahl gefunden.
         </div>
       ) : (
-        <div className="grid gap-3">
-          {filtered.slice(0, 40).map((t) => {
+        <>
+          <div className="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
+            Zeige <strong className="text-slate-800 dark:text-slate-200">{visibleTermine.length}</strong> von{' '}
+            <strong className="text-slate-800 dark:text-slate-200">{filtered.length}</strong> anstehenden Terminen
+          </div>
+          <div className="grid grid-cols-1 gap-3">
+            {visibleTermine.map((t) => {
             const diff = daysUntil(t.hearingDate);
             const countdown =
               diff === 0 ? 'Heute' : diff === 1 ? 'Morgen' : diff > 1 ? `In ${diff} Tagen` : 'Kürzlich';
@@ -300,7 +306,27 @@ export function BagTerminePage({ termine, loading }: BagTerminePageProps) {
               </article>
             );
           })}
-        </div>
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + TERMINE_PAGE_SIZE)}
+                className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-indigo-300 hover:bg-indigo-50/50 hover:text-indigo-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/50"
+              >
+                Weitere {Math.min(TERMINE_PAGE_SIZE, remainingCount)} Termine laden (noch {remainingCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filtered.length)}
+                className="rounded-xl px-4 py-2.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              >
+                Alle {filtered.length} anzeigen
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

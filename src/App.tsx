@@ -52,6 +52,7 @@ import {
   exportSessionAsPdf,
   exportSessionAsWord,
 } from './utils/exportSession';
+import { copyToClipboard } from './utils/clipboard';
 import { normalizeBetrVGSection } from './utils/format';
 import { buildProtocolSnippet, buildShareUrl } from './utils/templates';
 import ALL_INDUSTRIES from '../shared/industries.json';
@@ -168,19 +169,6 @@ const RELEVANCE_LABELS: Record<RelevanceLevel, string> = {
   mittel: 'Mittlere Relevanz',
   gering: 'Zur Kenntnis',
 };
-
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-  }
-}
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageTab>(() => {
@@ -555,13 +543,13 @@ export default function App() {
   };
 
   const handleCopyProtocol = async (ruling: Ruling) => {
-    await copyText(buildProtocolSnippet(ruling, notes[ruling.id]));
+    await copyToClipboard(buildProtocolSnippet(ruling, notes[ruling.id]));
     setCopiedId(ruling.id);
     setTimeout(() => setCopiedId((cur) => (cur === ruling.id ? null : cur)), 2000);
   };
 
   const handleCopyLink = async (ruling: Ruling) => {
-    await copyText(buildShareUrl(ruling.id));
+    await copyToClipboard(buildShareUrl(ruling.id));
     setCopiedLinkId(ruling.id);
     setTimeout(() => setCopiedLinkId((cur) => (cur === ruling.id ? null : cur)), 2000);
   };

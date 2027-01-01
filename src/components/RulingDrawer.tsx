@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Ruling } from '../types';
+import { copyToClipboard } from '../utils/clipboard';
 import { formatDateDe } from '../utils/format';
 import {
   buildAiResearchPrompt,
@@ -42,19 +43,6 @@ interface RulingDrawerProps {
 }
 
 type TemplateTab = 'top' | 'employer' | 'employees' | 'ai-prompt';
-
-async function copyToClipboard(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-  }
-}
 
 export function RulingDrawer({
   ruling,

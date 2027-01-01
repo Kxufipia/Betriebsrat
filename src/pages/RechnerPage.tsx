@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { Ruling } from '../types';
 import { FilterSelect } from '../components/FilterSelect';
+import { copyToClipboard } from '../utils/clipboard';
 import {
   BUNDESLAENDER,
   calculateBetrVGDeadline,
@@ -122,16 +123,7 @@ export function RechnerPage({ rulings, onSelectRuling }: RechnerPageProps) {
       'Abstimmungsergebnis: [JA] Ja-Stimmen, [NEIN] Nein-Stimmen, [ENTH] Enthaltungen.',
     ].join('\n');
 
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(text);
     setCopiedResolution(true);
     setTimeout(() => setCopiedResolution(false), 2000);
   };
@@ -166,7 +158,7 @@ export function RechnerPage({ rulings, onSelectRuling }: RechnerPageProps) {
               type="date"
               value={receivedDate}
               onChange={(e) => setReceivedDate(e.target.value)}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-indigo-500 dark:focus:bg-slate-950"
             />
           </div>
 
@@ -298,7 +290,7 @@ export function RechnerPage({ rulings, onSelectRuling }: RechnerPageProps) {
               max={50000}
               value={employees}
               onChange={(e) => setEmployees(Math.max(0, Math.min(50000, Number(e.target.value) || 0)))}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-indigo-500 dark:focus:bg-slate-950"
             />
           </div>
         </div>
@@ -351,7 +343,7 @@ export function RechnerPage({ rulings, onSelectRuling }: RechnerPageProps) {
       </section>
 
       {/* 3. Interaktive Schulungsbeschluss-Checkliste (§ 37 Abs. 6 BetrVG) */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
@@ -421,15 +413,15 @@ export function RechnerPage({ rulings, onSelectRuling }: RechnerPageProps) {
             <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Aktuelle Urteile zu BR-Schulungen & Kosten (§ 37 / § 40 BetrVG)
             </div>
-            <div className="grid gap-1.5">
+            <div className="grid grid-cols-1 gap-1.5">
               {trainingRulings.map((r) => (
                 <button
                   key={r.id}
                   type="button"
                   onClick={() => onSelectRuling(r)}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-left text-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-indigo-500/60"
+                  className="flex w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-left text-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-indigo-500/60"
                 >
-                  <span className="min-w-0 truncate font-semibold text-slate-800 dark:text-slate-200">
+                  <span className="min-w-0 flex-1 truncate font-semibold text-slate-800 dark:text-slate-200">
                     <span className="mr-1.5 font-mono text-indigo-700 dark:text-indigo-400">
                       {r.courtLevel} {r.aktenzeichen}
                     </span>

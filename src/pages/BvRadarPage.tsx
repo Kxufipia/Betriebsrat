@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { Ruling } from '../types';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface BvTopic {
   id: string;
@@ -257,17 +258,7 @@ export function BvRadarPage({ rulings, onSelectRuling }: BvRadarPageProps) {
   }, [search]);
 
   const handleCopyAuditPrompt = async (bv: BvTopic, linked: Ruling[]) => {
-    const text = buildBvAuditPrompt(bv, linked);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(buildBvAuditPrompt(bv, linked));
     setCopiedId(bv.id);
     setTimeout(() => setCopiedId((cur) => (cur === bv.id ? null : cur)), 2200);
   };
@@ -295,12 +286,12 @@ export function BvRadarPage({ rulings, onSelectRuling }: BvRadarPageProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="BV-Thema durchsuchen (z. B. KI, Arbeitszeit, BEM, Urlaub, Sozialplan, Leiharbeit) ..."
-            className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-500 dark:focus:bg-slate-950"
           />
         </div>
       </section>
 
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {filtered.map((bv) => {
           const linked = rulings.filter(bv.matchRuling).slice(0, 4);
           const isCopied = copiedId === bv.id;
@@ -308,7 +299,7 @@ export function BvRadarPage({ rulings, onSelectRuling }: BvRadarPageProps) {
           return (
             <article
               key={bv.id}
-              className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+              className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -372,15 +363,15 @@ export function BvRadarPage({ rulings, onSelectRuling }: BvRadarPageProps) {
                   <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Betroffene aktuelle Urteile im Radar ({linked.length})
                   </div>
-                  <div className="grid gap-1.5">
+                  <div className="grid grid-cols-1 gap-1.5">
                     {linked.map((r) => (
                       <button
                         key={r.id}
                         type="button"
                         onClick={() => onSelectRuling(r)}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-left text-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-indigo-500/60"
+                        className="flex w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-left text-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-indigo-500/60"
                       >
-                        <span className="min-w-0 truncate font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="min-w-0 flex-1 truncate font-semibold text-slate-800 dark:text-slate-200">
                           <span className="mr-1.5 font-mono text-indigo-700 dark:text-indigo-400">
                             {r.courtLevel} {r.aktenzeichen}
                           </span>

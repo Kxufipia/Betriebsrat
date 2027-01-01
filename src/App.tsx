@@ -8,6 +8,7 @@ import {
   Check,
   CheckCheck,
   CheckCircle2,
+  ChevronDown,
   Download,
   FileDown,
   FileText,
@@ -51,6 +52,7 @@ const THEME_STORAGE_KEY = 'br-radar-theme-v1';
 const LAST_VISIT_STORAGE_KEY = 'br-radar-last-visit-v1';
 const VIEW_MODE_STORAGE_KEY = 'br-radar-view-mode-v1';
 const PROFILE_STORAGE_KEY = 'br-radar-profile-v1';
+const FILTERS_OPEN_STORAGE_KEY = 'br-radar-filters-open-v1';
 
 const PAGE_SIZE = 15;
 
@@ -126,6 +128,28 @@ const COURT_RANK: Record<CourtLevel, number> = {
   ArbG: 1,
 };
 
+const COURT_LABELS: Record<CourtFilterValue, string> = {
+  ALL: 'Alle Gerichte',
+  BAG: 'BAG',
+  LAG_ARBG: 'LAG & ArbG',
+  LAG: 'Nur LAG',
+  ArbG: 'Nur ArbG',
+  EuGH: 'EuGH',
+};
+
+const TIME_LABELS: Record<TimeRangeValue, string> = {
+  ALL: 'Alle Zeiträume',
+  '7d': 'Letzte 7 Tage',
+  '30d': 'Letzte 30 Tage',
+  '90d': 'Letzte 90 Tage',
+};
+
+const RELEVANCE_LABELS: Record<RelevanceLevel, string> = {
+  hoch: 'Hohe BR-Relevanz',
+  mittel: 'Mittlere Relevanz',
+  gering: 'Zur Kenntnis',
+};
+
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
@@ -166,6 +190,16 @@ export default function App() {
       return localStorage.getItem(VIEW_MODE_STORAGE_KEY) === 'compact' ? 'compact' : 'cards';
     } catch {
       return 'cards';
+    }
+  });
+
+  // Collapsible disclaimer & collapsible filter panel (collapsed by default for fast above-the-fold view)
+  const [disclaimerExpanded, setDisclaimerExpanded] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(FILTERS_OPEN_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
     }
   });
 
@@ -235,11 +269,11 @@ export default function App() {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [darkMode]);
 
-  // Sync View Mode
+  // Sync View Mode & Filters Open State
   useEffect(() => {
     try {
       localStorage.setItem(VIEW_MODE_STORAGE_KEY, viewMode);
@@ -247,6 +281,14 @@ export default function App() {
       // ignore
     }
   }, [viewMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FILTERS_OPEN_STORAGE_KEY, String(filtersOpen));
+    } catch {
+      // ignore
+    }
+  }, [filtersOpen]);
 
   // Sync savedIds & notes
   useEffect(() => {
@@ -309,7 +351,6 @@ export default function App() {
         setMeta(metaData);
         setWeekly(weeklyData);
 
-        // Open ruling directly if shareable URL hash is present (e.g. #bag-1-abr-4-26)
         const hashId = window.location.hash.replace(/^#/, '');
         if (hashId) {
           const found = list.find((r) => r.id === hashId);
@@ -322,7 +363,6 @@ export default function App() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Listen for hashchange (e.g. browser back/forward or clicking shared link)
   useEffect(() => {
     const onHashChange = () => {
       const hashId = window.location.hash.replace(/^#/, '');
@@ -337,7 +377,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [rulings]);
 
-  // Reset pagination whenever filters/sort change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
   }, [
@@ -471,12 +510,12 @@ export default function App() {
     const parts: string[] = [];
     if (savedProfile.industryFilter !== 'ALL') parts.push(savedProfile.industryFilter);
     if (savedProfile.betrvgFilter !== 'ALL') parts.push(savedProfile.betrvgFilter);
-    if (savedProfile.courtFilter !== 'ALL') parts.push(savedProfile.courtFilter);
+    if (savedProfile.courtFilter !== 'ALL') parts.push(COURT_LABELS[savedProfile.courtFilter]);
     if (savedProfile.dossierFilter !== 'ALL') {
       const d = DOSSIERS.find((x) => x.id === savedProfile.dossierFilter);
       if (d) parts.push(d.label.split(' ')[0]);
     }
-    if (savedProfile.relevanceFilter !== 'ALL') parts.push(`Relevanz: ${savedProfile.relevanceFilter}`);
+    if (savedProfile.relevanceFilter !== 'ALL') parts.push(RELEVANCE_LABELS[savedProfile.relevanceFilter]);
     if (savedProfile.topicFilter !== 'ALL') parts.push(savedProfile.topicFilter);
     return parts.slice(0, 2).join(' · ') || 'Standard-Profil';
   }, [savedProfile]);
@@ -551,7 +590,6 @@ export default function App() {
     const q = search.trim().toLowerCase();
     const activeDossier = DOSSIERS.find((d) => d.id === dossierFilter);
 
-    // Reference date for Zeitraum filter: use newest ruling date or today (handles clock/archive nicely)
     const nowMs = Date.now();
     const timeCutoffMs =
       timeRange === '7d'
@@ -610,7 +648,6 @@ export default function App() {
       return true;
     });
 
-    // Apply sort order
     return [...result].sort((a, b) => {
       if (sortBy === 'relevance') {
         const relDiff = (b.relevanceScore || 0) - (a.relevanceScore || 0);
@@ -622,7 +659,6 @@ export default function App() {
         if (cDiff !== 0) return cDiff;
         return (b.date || '').localeCompare(a.date || '');
       }
-      // default: newest date first
       const dateDiff = (b.date || '').localeCompare(a.date || '');
       if (dateDiff !== 0) return dateDiff;
       return (b.relevanceScore || 0) - (a.relevanceScore || 0);
@@ -649,6 +685,101 @@ export default function App() {
   const visibleRulings = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
   const remainingCount = Math.max(0, filtered.length - visibleRulings.length);
 
+  // Active removable filter chips (shown even when filter drawer is collapsed!)
+  const activeFilterChips = useMemo(() => {
+    const chips: { key: string; label: string; onRemove: () => void }[] = [];
+    if (courtFilter !== 'ALL') {
+      chips.push({
+        key: 'court',
+        label: `Gericht: ${COURT_LABELS[courtFilter]}`,
+        onRemove: () => setCourtFilter('ALL'),
+      });
+    }
+    if (industryFilter !== 'ALL') {
+      chips.push({
+        key: 'industry',
+        label: `Branche: ${industryFilter}`,
+        onRemove: () => {
+          setIndustryFilter('ALL');
+          setIncludeCrossIndustry(false);
+        },
+      });
+    }
+    if (betrvgFilter !== 'ALL') {
+      chips.push({
+        key: 'betrvg',
+        label: betrvgFilter,
+        onRemove: () => setBetrvgFilter('ALL'),
+      });
+    }
+    if (relevanceFilter !== 'ALL') {
+      chips.push({
+        key: 'relevance',
+        label: RELEVANCE_LABELS[relevanceFilter],
+        onRemove: () => setRelevanceFilter('ALL'),
+      });
+    }
+    if (topicFilter !== 'ALL') {
+      chips.push({
+        key: 'topic',
+        label: `Thema: ${topicFilter}`,
+        onRemove: () => setTopicFilter('ALL'),
+      });
+    }
+    if (dossierFilter !== 'ALL') {
+      const d = DOSSIERS.find((x) => x.id === dossierFilter);
+      if (d) {
+        chips.push({
+          key: 'dossier',
+          label: `Dossier: ${d.label}`,
+          onRemove: () => setDossierFilter('ALL'),
+        });
+      }
+    }
+    if (timeRange !== 'ALL') {
+      chips.push({
+        key: 'time',
+        label: TIME_LABELS[timeRange],
+        onRemove: () => setTimeRange('ALL'),
+      });
+    }
+    if (onlyNew) {
+      chips.push({
+        key: 'new',
+        label: 'Nur neue Urteile',
+        onRemove: () => setOnlyNew(false),
+      });
+    }
+    if (onlySaved) {
+      chips.push({
+        key: 'saved',
+        label: 'Sitzungs-Merkliste',
+        onRemove: () => setOnlySaved(false),
+      });
+    }
+    return chips;
+  }, [
+    courtFilter,
+    industryFilter,
+    betrvgFilter,
+    relevanceFilter,
+    topicFilter,
+    dossierFilter,
+    timeRange,
+    onlyNew,
+    onlySaved,
+  ]);
+
+  // Count of filters specifically inside the collapsible filter panel (for the "Filter (N)" badge)
+  const panelActiveFilterCount =
+    (courtFilter !== 'ALL' ? 1 : 0) +
+    (industryFilter !== 'ALL' ? 1 : 0) +
+    (betrvgFilter !== 'ALL' ? 1 : 0) +
+    (relevanceFilter !== 'ALL' ? 1 : 0) +
+    (topicFilter !== 'ALL' ? 1 : 0) +
+    (dossierFilter !== 'ALL' ? 1 : 0) +
+    (timeRange !== 'ALL' ? 1 : 0);
+
   const hasProfileWorthyFilters =
     courtFilter !== 'ALL' ||
     relevanceFilter !== 'ALL' ||
@@ -657,8 +788,7 @@ export default function App() {
     betrvgFilter !== 'ALL' ||
     dossierFilter !== 'ALL';
 
-  const hasActiveFilters =
-    search !== '' || hasProfileWorthyFilters || timeRange !== 'ALL' || onlyNew || onlySaved;
+  const hasActiveFilters = search !== '' || activeFilterChips.length > 0;
 
   const resetFilters = () => {
     setSearch('');
@@ -678,28 +808,27 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
       {/* Header */}
       <header className="border-b border-slate-200 bg-slate-950 text-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+          <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-indigo-400/30">
-                <Scale className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-200 ring-1 ring-indigo-400/30">
+                <Scale className="h-3 w-3" />
                 Tägliches Rechtsprechungs-Briefing
               </div>
-              <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
                 BR-Rechtsprechungs-Radar
               </h1>
-              <p className="mt-1 max-w-2xl text-sm text-slate-300">
-                Aktuelle Urteile & Beschlüsse von <strong>BAG</strong>, allen{' '}
-                <strong>18 LAGs & Arbeitsgerichten</strong> und dem <strong>EuGH</strong> – täglich
-                abgerufen und aufbereitet für Betriebsräte.
+              <p className="mt-1 max-w-2xl text-xs text-slate-300 sm:text-sm">
+                Aktuelle Urteile von <strong>BAG</strong>, allen <strong>18 LAGs & ArbG</strong> und{' '}
+                <strong>EuGH</strong> – täglich aufbereitet für Betriebsräte.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setDarkMode((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-700"
                 aria-label={darkMode ? 'In den Hellmodus wechseln' : 'In den Dark Mode wechseln'}
               >
                 {darkMode ? (
@@ -718,7 +847,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setOnlySaved((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                   onlySaved
                     ? 'bg-indigo-500 text-white'
                     : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
@@ -735,7 +864,7 @@ export default function App() {
                 href={`${import.meta.env.BASE_URL || '/'}rss.xml`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-700"
               >
                 <Rss className="h-3.5 w-3.5 text-amber-400" />
                 RSS-Feed
@@ -745,7 +874,7 @@ export default function App() {
 
           {/* Pipeline Status Strip */}
           {meta && (
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-800 pt-4 text-xs text-slate-400">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-800 pt-3 text-xs text-slate-400">
               <span>
                 Letzter Abruf:{' '}
                 <strong className="text-slate-200">
@@ -790,36 +919,143 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        {/* KI- & Rechtsberatungs-Disclaimer prominent oben */}
+      <main className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+        {/* 1-zeiliger kompakter KI-Disclaimer (aufklappbar für Langtext) */}
         <div
           role="note"
-          className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/75 px-4 py-3 text-xs leading-relaxed text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/35 dark:text-amber-100"
+          className="mb-3 rounded-xl border border-amber-200/90 bg-amber-50/75 text-xs text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/35 dark:text-amber-100"
         >
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-          <div>
-            <strong className="font-semibold">Hinweis – Mit KI erstellt:</strong> Die
-            Zusammenfassungen, Betriebsrats-Bewertungen, Branchen-Einordnungen und Mustervorlagen
-            auf dieser Seite werden automatisiert mit künstlicher Intelligenz (KI) auf Basis
-            amtlicher, gemeinfreier Gerichtsentscheidungen (§ 5 UrhG) erstellt. Dies ersetzt{' '}
-            <strong>keine Rechtsberatung</strong> nach RDG – bitte im Einzelfall stets die
-            verlinkte Originalentscheidung prüfen sowie Fachanwalt, Gewerkschaft oder
-            Sachverständigen (§ 80 Abs. 3 BetrVG) hinzuziehen.
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2">
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>
+                <strong>Mit KI erstellt</strong> · Automatisierte BR-Aufbereitung amtlicher Urteile (§ 5 UrhG) ·{' '}
+                <strong>Keine Rechtsberatung</strong> nach RDG
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDisclaimerExpanded((v) => !v)}
+              aria-expanded={disclaimerExpanded}
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-amber-800 transition-colors hover:bg-amber-200/50 dark:text-amber-300 dark:hover:bg-amber-900/50"
+            >
+              {disclaimerExpanded ? 'Weniger' : 'Details'}
+              <ChevronDown
+                className={`h-3 w-3 transition-transform duration-150 ${disclaimerExpanded ? 'rotate-180' : ''}`}
+              />
+            </button>
           </div>
+          {disclaimerExpanded && (
+            <div className="border-t border-amber-200/80 px-3.5 py-2.5 leading-relaxed text-amber-900/90 dark:border-amber-900/60 dark:text-amber-200/90">
+              Die Zusammenfassungen, Betriebsrats-Bewertungen, Branchen-Einordnungen und Mustervorlagen
+              auf dieser Seite werden automatisiert mit künstlicher Intelligenz (KI) auf Basis
+              amtlicher, gemeinfreier Gerichtsentscheidungen erstellt. Sie dienen ausschließlich als
+              Informations- und Arbeitshilfe und ersetzen keine Rechtsberatung nach RDG. Bitte im
+              Einzelfall stets die verlinkte Originalentscheidung prüfen sowie Fachanwalt,
+              Gewerkschaft oder Sachverständigen (§ 80 Abs. 3 BetrVG) hinzuziehen.
+            </div>
+          )}
         </div>
 
         {/* Heuristic info banner when running without LLM API key */}
         {meta?.analysisMode === 'heuristic' && (
-          <div className="mb-5 flex items-start gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-xs text-indigo-950 dark:border-indigo-900/80 dark:bg-indigo-950/40 dark:text-indigo-200">
+          <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-indigo-950 dark:border-indigo-900/80 dark:bg-indigo-950/40 dark:text-indigo-200">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
             <div>
-              <strong>Live-Daten aktiv (Basis-Modus):</strong> Die Urteile wurden live abgerufen und
-              regelbasiert nach BetrVG-Bezügen ausgewertet. Mit{' '}
+              <strong>Basis-Modus:</strong> Regelbasierte Auswertung aktiv – mit{' '}
               <code className="rounded bg-white px-1 py-0.5 font-mono dark:bg-slate-900">GEMINI_API_KEY</code>{' '}
               werden vollwertige KI-Klartext-Analysen erzeugt.
             </div>
           </div>
         )}
+
+        {/* Kompakte 1-zeilige KPI-Schnellfilter-Leiste */}
+        <section className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <button
+            type="button"
+            onClick={() => {
+              setCourtFilter('ALL');
+              setRelevanceFilter(relevanceFilter === 'hoch' ? 'ALL' : 'hoch');
+            }}
+            className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+              relevanceFilter === 'hoch'
+                ? 'border-rose-400 bg-rose-50 ring-2 ring-rose-200 dark:border-rose-500 dark:bg-rose-950/50 dark:ring-rose-900/60'
+                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="truncate text-[11px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-400">
+                Hohe Relevanz
+              </div>
+              <div className="truncate text-[11px] text-slate-500 dark:text-slate-400">Sofort prüfen</div>
+            </div>
+            <span className="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+              {stats.high}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCourtFilter(courtFilter === 'BAG' ? 'ALL' : 'BAG')}
+            className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+              courtFilter === 'BAG'
+                ? 'border-indigo-400 bg-indigo-50 ring-2 ring-indigo-200 dark:border-indigo-500 dark:bg-indigo-950/50 dark:ring-indigo-900/60'
+                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="truncate text-[11px] font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-400">
+                BAG
+              </div>
+              <div className="truncate text-[11px] text-slate-500 dark:text-slate-400">Bundesarbeitsgericht</div>
+            </div>
+            <span className="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+              {stats.bag}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCourtFilter(courtFilter === 'LAG_ARBG' ? 'ALL' : 'LAG_ARBG')}
+            className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+              courtFilter === 'LAG_ARBG' || courtFilter === 'LAG' || courtFilter === 'ArbG'
+                ? 'border-slate-500 bg-slate-100 ring-2 ring-slate-200 dark:border-slate-500 dark:bg-slate-800 dark:ring-slate-700'
+                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="truncate text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
+                18 LAGs & ArbG
+              </div>
+              <div className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+                {stats.lag} LAG · {stats.arbg} ArbG
+              </div>
+            </div>
+            <span className="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+              {stats.lag + stats.arbg}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCourtFilter(courtFilter === 'EuGH' ? 'ALL' : 'EuGH')}
+            className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+              courtFilter === 'EuGH'
+                ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-200 dark:border-blue-500 dark:bg-blue-950/50 dark:ring-blue-900/60'
+                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="truncate text-[11px] font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+                EuGH
+              </div>
+              <div className="truncate text-[11px] text-slate-500 dark:text-slate-400">EU-Arbeitsrecht</div>
+            </div>
+            <span className="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+              {stats.eugh}
+            </span>
+          </button>
+        </section>
 
         {/* BR-Wochenrückblick (Top 5) */}
         {weekly && (
@@ -830,34 +1066,34 @@ export default function App() {
           />
         )}
 
-        {/* "Neu seit letztem Besuch" Banner */}
+        {/* "Neu seit letztem Besuch" Banner (compact) */}
         {newCount > 0 && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs text-emerald-950 dark:border-emerald-900/80 dark:bg-emerald-950/40 dark:text-emerald-200">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-xs text-emerald-950 dark:border-emerald-900/80 dark:bg-emerald-950/40 dark:text-emerald-200">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>
                 <strong>{newCount} neue Entscheidungen</strong> seit deinem letzten Besuch.
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setOnlyNew((v) => !v)}
-                className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
                   onlyNew
                     ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950'
                     : 'bg-white text-emerald-800 ring-1 ring-emerald-300 hover:bg-emerald-100 dark:bg-slate-900 dark:text-emerald-300 dark:ring-emerald-800 dark:hover:bg-emerald-950'
                 }`}
               >
-                {onlyNew ? 'Alle anzeigen' : `Nur neue anzeigen (${newCount})`}
+                {onlyNew ? 'Alle anzeigen' : `Nur neue (${newCount})`}
               </button>
               <button
                 type="button"
                 onClick={markAllAsRead}
-                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-medium text-emerald-800 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-medium text-emerald-800 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
-                Alle als gelesen markieren
+                Als gelesen markieren
               </button>
             </div>
           </div>
@@ -865,7 +1101,7 @@ export default function App() {
 
         {/* Sammel-Export Bar für Sitzungs-Merkliste */}
         {(savedRulings.length > 0 || onlySaved) && (
-          <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/80 px-4 py-3.5 dark:border-indigo-800/80 dark:bg-indigo-950/50">
+          <section className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50/80 px-4 py-3 dark:border-indigo-800/80 dark:bg-indigo-950/50">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white">
                 <Bookmark className="h-4 w-4" />
@@ -877,7 +1113,7 @@ export default function App() {
                 </div>
                 <div className="text-xs text-indigo-800/80 dark:text-indigo-300/80">
                   {savedRulings.length > 0
-                    ? 'Fertige Sitzungsvorlage inkl. eigener BR-Notizen, Checklisten & BetrVG-Normen exportieren'
+                    ? 'Sitzungsvorlage inkl. eigener BR-Notizen, Checklisten & BetrVG-Normen exportieren'
                     : 'Klicke bei relevanten Urteilen auf „Merken“, um sie für die nächste BR-Sitzung zu sammeln'}
                 </div>
               </div>
@@ -890,17 +1126,17 @@ export default function App() {
                   onClick={() =>
                     exportSessionAsPdf(savedRulings, 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung', notes)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-800 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-800 dark:bg-indigo-500 dark:hover:bg-indigo-400"
                 >
                   <Printer className="h-3.5 w-3.5" />
-                  Als PDF drucken / speichern
+                  PDF drucken / speichern
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     exportSessionAsWord(savedRulings, 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung', notes)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 dark:border-indigo-700 dark:bg-slate-900 dark:text-indigo-200 dark:hover:bg-indigo-950"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-300 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 dark:border-indigo-700 dark:bg-slate-900 dark:text-indigo-200 dark:hover:bg-indigo-950"
                 >
                   <FileDown className="h-3.5 w-3.5" />
                   Word (.doc)
@@ -910,7 +1146,7 @@ export default function App() {
                   onClick={() =>
                     exportSessionAsMarkdown(savedRulings, 'BR-Sitzungsvorlage: Aktuelle Rechtsprechung', notes)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 dark:border-indigo-700 dark:bg-slate-900 dark:text-indigo-200 dark:hover:bg-indigo-950"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-300 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 dark:border-indigo-700 dark:bg-slate-900 dark:text-indigo-200 dark:hover:bg-indigo-950"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Markdown
@@ -918,7 +1154,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={clearSaved}
-                  className="inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100/70 dark:text-rose-300 dark:hover:bg-rose-950/60"
+                  className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100/70 dark:text-rose-300 dark:hover:bg-rose-950/60"
                   title="Merkliste leeren"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -929,336 +1165,389 @@ export default function App() {
           </section>
         )}
 
-        {/* Stats Cards (clickable filters) */}
-        <section className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <button
-            type="button"
-            onClick={() => {
-              setCourtFilter('ALL');
-              setRelevanceFilter(relevanceFilter === 'hoch' ? 'ALL' : 'hoch');
-            }}
-            className={`rounded-2xl border p-4 text-left transition-all ${
-              relevanceFilter === 'hoch'
-                ? 'border-rose-400 bg-rose-50 ring-2 ring-rose-200 dark:border-rose-500 dark:bg-rose-950/50 dark:ring-rose-900/60'
-                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
-            }`}
-          >
-            <div className="text-xs font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-400">
-              Hohe BR-Relevanz
-            </div>
-            <div className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{stats.high}</div>
-            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Sofort für BR prüfen</div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCourtFilter(courtFilter === 'BAG' ? 'ALL' : 'BAG')}
-            className={`rounded-2xl border p-4 text-left transition-all ${
-              courtFilter === 'BAG'
-                ? 'border-indigo-400 bg-indigo-50 ring-2 ring-indigo-200 dark:border-indigo-500 dark:bg-indigo-950/50 dark:ring-indigo-900/60'
-                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
-            }`}
-          >
-            <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-400">
-              Bundesarbeitsgericht
-            </div>
-            <div className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{stats.bag}</div>
-            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Presse & Volltexte</div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCourtFilter(courtFilter === 'LAG_ARBG' ? 'ALL' : 'LAG_ARBG')}
-            className={`rounded-2xl border p-4 text-left transition-all ${
-              courtFilter === 'LAG_ARBG' || courtFilter === 'LAG' || courtFilter === 'ArbG'
-                ? 'border-slate-500 bg-slate-100 ring-2 ring-slate-200 dark:border-slate-500 dark:bg-slate-800 dark:ring-slate-700'
-                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
-            }`}
-          >
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-300">
-              18 LAGs & ArbG
-            </div>
-            <div className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
-              {stats.lag + stats.arbg}
-            </div>
-            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              {stats.lag} LAG · {stats.arbg} ArbG
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCourtFilter(courtFilter === 'EuGH' ? 'ALL' : 'EuGH')}
-            className={`rounded-2xl border p-4 text-left transition-all ${
-              courtFilter === 'EuGH'
-                ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-200 dark:border-blue-500 dark:bg-blue-950/50 dark:ring-blue-900/60'
-                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
-            }`}
-          >
-            <div className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
-              EuGH (EU-Recht)
-            </div>
-            <div className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{stats.eugh}</div>
-            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">EUR-Lex Arbeitsrecht</div>
-          </button>
-        </section>
-
-        {/* Themen-Dossiers Strip */}
-        <section className="mb-5 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            <FolderKanban className="h-3.5 w-3.5 text-indigo-500" />
-            Themen-Dossiers:
-          </span>
-          {DOSSIERS.map((d) => {
-            const active = dossierFilter === d.id;
-            const count = dossierCounts.get(d.id) || 0;
-            return (
-              <button
-                key={d.id}
-                type="button"
-                onClick={() => setDossierFilter(active && d.id !== 'ALL' ? 'ALL' : d.id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all ${
-                  active
-                    ? 'border-indigo-500 bg-indigo-600 text-white shadow-2xs dark:border-indigo-400 dark:bg-indigo-500'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/40'
-                }`}
-              >
-                <span>{d.label}</span>
-                <span
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
-                    active
-                      ? 'bg-white/20 text-white'
-                      : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </section>
-
-        {/* Search & Filter Controls */}
-        <section className="mb-5 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          {/* Row 1: Search + Profile Preset + Reset */}
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Suche nach Thema, Branche (z. B. Callcenter, Retail), Aktenzeichen, § 87 BetrVG, eigener Notiz ..."
-                className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/90 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 dark:border-slate-700/90 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600 dark:focus:border-indigo-500 dark:focus:bg-slate-950 dark:focus:ring-indigo-500/30"
-              />
-              {!search && (
-                <kbd
-                  title="Tastatur-Shortcut: / drücken zum Suchen"
-                  className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-400 sm:inline-block dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500"
-                >
-                  /
-                </kbd>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {savedProfile && (
-                <div className="inline-flex items-center overflow-hidden rounded-xl border border-indigo-200 bg-indigo-50/80 dark:border-indigo-800 dark:bg-indigo-950/60">
-                  <button
-                    type="button"
-                    onClick={applySavedProfile}
-                    title={`Gespeichertes Betriebs-Profil anwenden: ${profileLabel}`}
-                    className="inline-flex h-10 items-center gap-1.5 px-3 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 dark:text-indigo-200 dark:hover:bg-indigo-900/70"
+        {/* STICKY Search + Collapsible Filter Bar */}
+        <section className="sticky top-0 z-30 -mx-4 mb-4 border-y border-slate-200/90 bg-slate-50/92 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 dark:border-slate-800/90 dark:bg-slate-950/92">
+          <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            {/* Row 1: Compact Single-Row Control Bar (always visible) */}
+            <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+              {/* Search Input */}
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Suche nach Thema, Branche, Aktenzeichen, § 87 BetrVG, eigener Notiz ..."
+                  className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/90 pl-9 pr-9 text-xs text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 sm:text-sm dark:border-slate-700/90 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600 dark:focus:border-indigo-500 dark:focus:bg-slate-950 dark:focus:ring-indigo-500/30"
+                />
+                {!search && (
+                  <kbd
+                    title="Tastatur-Shortcut: / drücken zum Suchen"
+                    className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-400 sm:inline-block dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500"
                   >
-                    <SlidersHorizontal className="h-3.5 w-3.5" />
-                    Mein Profil
-                    <span className="hidden max-w-[140px] truncate text-[11px] font-normal opacity-80 xl:inline">
-                      ({profileLabel})
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={deleteSavedProfile}
-                    title="Betriebs-Profil löschen"
-                    className="flex h-10 items-center border-l border-indigo-200 px-2 text-indigo-500 hover:bg-rose-50 hover:text-rose-600 dark:border-indigo-800 dark:text-indigo-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-300"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              )}
+                    /
+                  </kbd>
+                )}
+              </div>
 
-              {hasProfileWorthyFilters && (
+              {/* Right Controls: Filter Toggle + Mein Profil + Sortierung + View Toggle */}
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={saveCurrentAsProfile}
-                  title="Aktuelle Filter-Auswahl als Mein Betriebs-Profil speichern"
-                  className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/40"
+                  onClick={() => setFiltersOpen((v) => !v)}
+                  aria-expanded={filtersOpen}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all ${
+                    filtersOpen || panelActiveFilterCount > 0
+                      ? 'border-indigo-500 bg-indigo-600 text-white shadow-2xs hover:bg-indigo-700 dark:border-indigo-400 dark:bg-indigo-600 dark:text-white dark:hover:bg-indigo-500'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800'
+                  }`}
                 >
-                  {profileJustSaved ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" />
-                      Profil gespeichert
-                    </>
-                  ) : (
-                    <>
-                      <Save className="h-3.5 w-3.5" />
-                      Als Profil speichern
-                    </>
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <span>Filter</span>
+                  {panelActiveFilterCount > 0 && (
+                    <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+                      {panelActiveFilterCount}
+                    </span>
                   )}
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-150 ${filtersOpen ? 'rotate-180' : ''}`}
+                  />
                 </button>
-              )}
 
-              {hasActiveFilters && (
+                {savedProfile && (
+                  <div className="inline-flex h-9 items-center overflow-hidden rounded-xl border border-indigo-200 bg-indigo-50/80 dark:border-indigo-800 dark:bg-indigo-950/60">
+                    <button
+                      type="button"
+                      onClick={applySavedProfile}
+                      title={`Mein Betriebs-Profil anwenden: ${profileLabel}`}
+                      className="inline-flex h-full items-center gap-1.5 px-2.5 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 dark:text-indigo-200 dark:hover:bg-indigo-900/70"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Mein Profil</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={deleteSavedProfile}
+                      title="Betriebs-Profil löschen"
+                      className="flex h-full items-center border-l border-indigo-200 px-1.5 text-indigo-500 hover:bg-rose-50 hover:text-rose-600 dark:border-indigo-800 dark:text-indigo-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-300"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+
+                <div className="w-[170px]">
+                  <FilterSelect
+                    label="Sortierung wählen"
+                    icon={ArrowDownUp}
+                    align="right"
+                    value={sortBy}
+                    isActive={sortBy !== 'date'}
+                    onChange={(v) => setSortBy(v as SortByValue)}
+                    options={[
+                      { value: 'date', label: 'Neueste zuerst' },
+                      { value: 'relevance', label: 'Höchste BR-Relevanz' },
+                      { value: 'court', label: 'Gerichtsebene (EuGH→ArbG)' },
+                    ]}
+                  />
+                </div>
+
+                <div
+                  className="inline-flex h-9 items-center rounded-xl border border-slate-200 bg-slate-50/90 p-0.5 dark:border-slate-700/90 dark:bg-slate-950"
+                  role="group"
+                  aria-label="Ansicht wechseln"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('cards')}
+                    title="Karten-Ansicht"
+                    className={`inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs font-medium transition-colors ${
+                      viewMode === 'cards'
+                        ? 'bg-indigo-600 text-white shadow-2xs dark:bg-indigo-500'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    <span className="hidden xl:inline">Karten</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('compact')}
+                    title="Kompakt-Liste"
+                    className={`inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs font-medium transition-colors ${
+                      viewMode === 'compact'
+                        ? 'bg-indigo-600 text-white shadow-2xs dark:bg-indigo-500'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <List className="h-3.5 w-3.5" />
+                    <span className="hidden xl:inline">Kompakt</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Active Filter Chips (ALWAYS visible even when filter panel is collapsed!) */}
+            {activeFilterChips.length > 0 && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                  Aktiv:
+                </span>
+                {activeFilterChips.map((chip) => (
+                  <span
+                    key={chip.key}
+                    className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50/80 px-2 py-0.5 text-xs font-medium text-indigo-900 dark:border-indigo-800/80 dark:bg-indigo-950/60 dark:text-indigo-200"
+                  >
+                    <span>{chip.label}</span>
+                    <button
+                      type="button"
+                      onClick={chip.onRemove}
+                      aria-label={`${chip.label} entfernen`}
+                      className="rounded p-0.5 text-indigo-500 hover:bg-indigo-200/60 hover:text-indigo-900 dark:text-indigo-400 dark:hover:bg-indigo-900 dark:hover:text-white"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+                  className="ml-auto text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                 >
-                  <X className="h-3.5 w-3.5" />
-                  Zurücksetzen
+                  Alle zurücksetzen
                 </button>
-              )}
-            </div>
-          </div>
+              </div>
+            )}
 
-          {/* Row 2: Uniform 5-Column Dropdown Grid */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-            <FilterSelect
-              label="Gerichtsebene filtern"
-              icon={Scale}
-              value={courtFilter}
-              isActive={courtFilter !== 'ALL'}
-              onChange={(v) => setCourtFilter(v as CourtFilterValue)}
-              options={[
-                { value: 'ALL', label: 'Alle Gerichte', count: stats.total },
-                { value: 'BAG', label: 'BAG', count: stats.bag },
-                { value: 'LAG_ARBG', label: 'LAG & ArbG', count: stats.lag + stats.arbg },
-                { value: 'LAG', label: 'Nur LAG', count: stats.lag },
-                { value: 'ArbG', label: 'Nur ArbG', count: stats.arbg },
-                { value: 'EuGH', label: 'EuGH', count: stats.eugh },
-              ]}
-            />
+            {/* Cross-industry helper toggle when a specific industry is active */}
+            {industryFilter !== 'ALL' && industryFilter !== 'Branchenübergreifend' && (
+              <label className="mt-2.5 flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200/70 bg-indigo-50/50 px-3 py-1.5 text-xs text-slate-700 dark:border-indigo-900/70 dark:bg-indigo-950/35 dark:text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={includeCrossIndustry}
+                  onChange={(e) => setIncludeCrossIndustry(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded border-slate-300 accent-indigo-600 focus:ring-indigo-500"
+                />
+                <Building2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <span>
+                  Auch <strong>branchenübergreifende Grundsatzurteile</strong> für {industryFilter} mit anzeigen
+                </span>
+              </label>
+            )}
 
-            <FilterSelect
-              label="Branche filtern"
-              icon={Building2}
-              value={industryFilter}
-              isActive={industryFilter !== 'ALL'}
-              onChange={setIndustryFilter}
-              options={[
-                { value: 'ALL', label: 'Alle Branchen' },
-                ...industryCounts.map(([ind, count]) => ({
-                  value: ind,
-                  label: ind,
-                  count,
-                })),
-              ]}
-            />
+            {/* Collapsible Filter Panel */}
+            {filtersOpen && (
+              <div className="mt-3 space-y-3.5 border-t border-slate-200/90 pt-3.5 dark:border-slate-800">
+                {/* 6 Uniform Dropdowns in clean 3x2 grid */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  <FilterSelect
+                    label="Gerichtsebene filtern"
+                    icon={Scale}
+                    value={courtFilter}
+                    isActive={courtFilter !== 'ALL'}
+                    onChange={(v) => setCourtFilter(v as CourtFilterValue)}
+                    options={[
+                      { value: 'ALL', label: 'Alle Gerichte', count: stats.total },
+                      { value: 'BAG', label: 'BAG', count: stats.bag },
+                      { value: 'LAG_ARBG', label: 'LAG & ArbG', count: stats.lag + stats.arbg },
+                      { value: 'LAG', label: 'Nur LAG', count: stats.lag },
+                      { value: 'ArbG', label: 'Nur ArbG', count: stats.arbg },
+                      { value: 'EuGH', label: 'EuGH', count: stats.eugh },
+                    ]}
+                  />
 
-            <FilterSelect
-              label="BetrVG-Paragraph filtern"
-              icon={BookOpen}
-              value={betrvgFilter}
-              isActive={betrvgFilter !== 'ALL'}
-              onChange={setBetrvgFilter}
-              options={[
-                { value: 'ALL', label: 'Alle BetrVG-§' },
-                ...betrvgSections.map(([sec, count]) => ({
-                  value: sec,
-                  label: sec,
-                  count,
-                })),
-              ]}
-            />
+                  <FilterSelect
+                    label="Branche filtern"
+                    icon={Building2}
+                    value={industryFilter}
+                    isActive={industryFilter !== 'ALL'}
+                    onChange={setIndustryFilter}
+                    options={[
+                      { value: 'ALL', label: 'Alle Branchen' },
+                      ...industryCounts.map(([ind, count]) => ({
+                        value: ind,
+                        label: ind,
+                        count,
+                      })),
+                    ]}
+                  />
 
-            <FilterSelect
-              label="Relevanz filtern"
-              icon={Flame}
-              value={relevanceFilter}
-              isActive={relevanceFilter !== 'ALL'}
-              onChange={(v) => setRelevanceFilter(v as RelevanceLevel | 'ALL')}
-              options={[
-                { value: 'ALL', label: 'Alle Relevanzen', count: stats.total },
-                { value: 'hoch', label: 'Hohe BR-Relevanz', count: stats.high },
-                {
-                  value: 'mittel',
-                  label: 'Mittlere Relevanz',
-                  count: rulings.filter((r) => r.relevance === 'mittel').length,
-                },
-                {
-                  value: 'gering',
-                  label: 'Zur Kenntnis',
-                  count: rulings.filter((r) => r.relevance === 'gering').length,
-                },
-              ]}
-            />
+                  <FilterSelect
+                    label="BetrVG-Paragraph filtern"
+                    icon={BookOpen}
+                    align="right"
+                    value={betrvgFilter}
+                    isActive={betrvgFilter !== 'ALL'}
+                    onChange={setBetrvgFilter}
+                    options={[
+                      { value: 'ALL', label: 'Alle BetrVG-§' },
+                      ...betrvgSections.map(([sec, count]) => ({
+                        value: sec,
+                        label: sec,
+                        count,
+                      })),
+                    ]}
+                  />
 
-            <FilterSelect
-              label="Thema filtern"
-              icon={Tag}
-              align="right"
-              value={topicFilter}
-              isActive={topicFilter !== 'ALL'}
-              onChange={setTopicFilter}
-              options={[
-                { value: 'ALL', label: 'Alle Themen' },
-                ...allTopics.map(([topic, count]) => ({
-                  value: topic,
-                  label: topic,
-                  count,
-                })),
-              ]}
-            />
-          </div>
+                  <FilterSelect
+                    label="Relevanz filtern"
+                    icon={Flame}
+                    value={relevanceFilter}
+                    isActive={relevanceFilter !== 'ALL'}
+                    onChange={(v) => setRelevanceFilter(v as RelevanceLevel | 'ALL')}
+                    options={[
+                      { value: 'ALL', label: 'Alle Relevanzen', count: stats.total },
+                      { value: 'hoch', label: 'Hohe BR-Relevanz', count: stats.high },
+                      {
+                        value: 'mittel',
+                        label: 'Mittlere Relevanz',
+                        count: rulings.filter((r) => r.relevance === 'mittel').length,
+                      },
+                      {
+                        value: 'gering',
+                        label: 'Zur Kenntnis',
+                        count: rulings.filter((r) => r.relevance === 'gering').length,
+                      },
+                    ]}
+                  />
 
-          {/* Optional cross-industry helper when a specific industry is chosen */}
-          {industryFilter !== 'ALL' && industryFilter !== 'Branchenübergreifend' && (
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200/70 bg-indigo-50/50 px-3 py-2 text-xs text-slate-700 dark:border-indigo-900/70 dark:bg-indigo-950/35 dark:text-slate-300">
-              <input
-                type="checkbox"
-                checked={includeCrossIndustry}
-                onChange={(e) => setIncludeCrossIndustry(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 accent-indigo-600 focus:ring-indigo-500"
-              />
-              <Building2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span>
-                Auch <strong>branchenübergreifende Grundsatzurteile</strong> mit anzeigen (relevant für{' '}
-                {industryFilter})
-              </span>
-            </label>
-          )}
+                  <FilterSelect
+                    label="Thema filtern"
+                    icon={Tag}
+                    value={topicFilter}
+                    isActive={topicFilter !== 'ALL'}
+                    onChange={setTopicFilter}
+                    options={[
+                      { value: 'ALL', label: 'Alle Themen' },
+                      ...allTopics.map(([topic, count]) => ({
+                        value: topic,
+                        label: topic,
+                        count,
+                      })),
+                    ]}
+                  />
 
-          {/* Row 3: Quick BetrVG Paragraph Chips */}
-          {betrvgSections.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
-              <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
-                BetrVG-Schnellfilter:
-              </span>
-              {betrvgSections.slice(0, 7).map(([sec, count]) => {
-                const active = betrvgFilter === sec;
-                return (
+                  <FilterSelect
+                    label="Zeitraum filtern"
+                    icon={CalendarRange}
+                    align="right"
+                    value={timeRange}
+                    isActive={timeRange !== 'ALL'}
+                    onChange={(v) => setTimeRange(v as TimeRangeValue)}
+                    options={[
+                      { value: 'ALL', label: 'Alle Zeiträume' },
+                      { value: '7d', label: 'Letzte 7 Tage' },
+                      { value: '30d', label: 'Letzte 30 Tage' },
+                      { value: '90d', label: 'Letzte 90 Tage' },
+                    ]}
+                  />
+                </div>
+
+                {/* Themen-Dossiers inside panel */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                    <FolderKanban className="h-3.5 w-3.5 text-indigo-500" />
+                    Dossiers:
+                  </span>
+                  {DOSSIERS.map((d) => {
+                    const active = dossierFilter === d.id;
+                    const count = dossierCounts.get(d.id) || 0;
+                    return (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => setDossierFilter(active && d.id !== 'ALL' ? 'ALL' : d.id)}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-all ${
+                          active
+                            ? 'border-indigo-500 bg-indigo-600 text-white shadow-2xs dark:border-indigo-400 dark:bg-indigo-500'
+                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/50'
+                        }`}
+                      >
+                        <span>{d.label}</span>
+                        <span className="opacity-70">({count})</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* BetrVG-Schnellfilter inside panel */}
+                {betrvgSections.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                      BetrVG-§:
+                    </span>
+                    {betrvgSections.slice(0, 7).map(([sec, count]) => {
+                      const active = betrvgFilter === sec;
+                      return (
+                        <button
+                          key={sec}
+                          type="button"
+                          onClick={() => setBetrvgFilter(active ? 'ALL' : sec)}
+                          className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-all ${
+                            active
+                              ? 'border-indigo-500 bg-indigo-600 text-white shadow-2xs dark:border-indigo-400 dark:bg-indigo-500'
+                              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/50'
+                          }`}
+                        >
+                          {sec} <span className="opacity-70">({count})</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Panel Footer Actions */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {hasProfileWorthyFilters && (
+                      <button
+                        type="button"
+                        onClick={saveCurrentAsProfile}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-indigo-500/60"
+                      >
+                        {profileJustSaved ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-500" />
+                            Als Profil gespeichert
+                          </>
+                        ) : (
+                          <>
+                            <Save className="h-3.5 w-3.5" />
+                            Als Mein Betriebs-Profil speichern
+                          </>
+                        )}
+                      </button>
+                    )}
+
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={resetFilters}
+                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        Alle zurücksetzen
+                      </button>
+                    )}
+                  </div>
+
                   <button
-                    key={sec}
                     type="button"
-                    onClick={() => setBetrvgFilter(active ? 'ALL' : sec)}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-all ${
-                      active
-                        ? 'border-indigo-500 bg-indigo-600 text-white shadow-2xs dark:border-indigo-400 dark:bg-indigo-500'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/70 hover:text-indigo-800 dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-200'
-                    }`}
+                    onClick={() => setFiltersOpen(false)}
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500"
                   >
-                    {sec} <span className="opacity-70">({count})</span>
+                    Filter schließen ({filtered.length} Treffer)
                   </button>
-                );
-              })}
-            </div>
-          )}
+                </div>
+              </div>
+            )}
+          </div>
         </section>
 
-        {/* Results Toolbar: Count + Zeitraum + Sortierung + Ansicht (Karten/Kompakt) + Export */}
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs text-slate-500 dark:text-slate-400">
+        {/* Results Count + Quick Export Row */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span>
             Zeige{' '}
             <strong className="text-slate-800 dark:text-slate-200">{visibleRulings.length}</strong>
             {visibleRulings.length < filtered.length ? (
@@ -1274,107 +1563,37 @@ export default function App() {
                 Entscheidungen
               </>
             )}
-            {onlySaved ? ' (Sitzungs-Merkliste)' : ''}
-            {onlyNew ? ' (nur neue)' : ''}
-          </div>
+          </span>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Zeitraum */}
-            <div className="w-[155px]">
-              <FilterSelect
-                label="Zeitraum filtern"
-                icon={CalendarRange}
-                value={timeRange}
-                isActive={timeRange !== 'ALL'}
-                onChange={(v) => setTimeRange(v as TimeRangeValue)}
-                options={[
-                  { value: 'ALL', label: 'Alle Zeiträume' },
-                  { value: '7d', label: 'Letzte 7 Tage' },
-                  { value: '30d', label: 'Letzte 30 Tage' },
-                  { value: '90d', label: 'Letzte 90 Tage' },
-                ]}
-              />
-            </div>
-
-            {/* Sortierung */}
-            <div className="w-[180px]">
-              <FilterSelect
-                label="Sortierung wählen"
-                icon={ArrowDownUp}
-                align="right"
-                value={sortBy}
-                isActive={sortBy !== 'date'}
-                onChange={(v) => setSortBy(v as SortByValue)}
-                options={[
-                  { value: 'date', label: 'Neueste zuerst' },
-                  { value: 'relevance', label: 'Höchste BR-Relevanz' },
-                  { value: 'court', label: 'Gerichtsebene (EuGH→ArbG)' },
-                ]}
-              />
-            </div>
-
-            {/* View Toggle: Karten vs Kompakt-Liste */}
-            <div
-              className="inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white p-0.5 dark:border-slate-700/90 dark:bg-slate-950"
-              role="group"
-              aria-label="Ansicht wechseln"
-            >
+          {filtered.length > 0 && savedRulings.length === 0 && (
+            <div className="flex items-center gap-1.5">
+              <span className="hidden text-slate-400 sm:inline dark:text-slate-500">
+                Ansicht exportieren:
+              </span>
               <button
                 type="button"
-                onClick={() => setViewMode('cards')}
-                title="Karten-Ansicht"
-                className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition-colors ${
-                  viewMode === 'cards'
-                    ? 'bg-indigo-600 text-white shadow-2xs dark:bg-indigo-500'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                }`}
+                onClick={() =>
+                  exportSessionAsPdf(filtered, 'BR-Rechtsprechungs-Übersicht (Gefiltert)', notes)
+                }
+                title="Aktuelle Ansicht als PDF drucken/speichern"
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">Karten</span>
+                <Printer className="h-3 w-3" />
+                PDF
               </button>
               <button
                 type="button"
-                onClick={() => setViewMode('compact')}
-                title="Kompakt-Liste"
-                className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition-colors ${
-                  viewMode === 'compact'
-                    ? 'bg-indigo-600 text-white shadow-2xs dark:bg-indigo-500'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                }`}
+                onClick={() =>
+                  exportSessionAsWord(filtered, 'BR-Rechtsprechungs-Übersicht (Gefiltert)', notes)
+                }
+                title="Aktuelle Ansicht als Word-Dokument herunterladen"
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                <List className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">Kompakt</span>
+                <Download className="h-3 w-3" />
+                Word
               </button>
             </div>
-
-            {/* Quick export when nothing is bookmarked yet */}
-            {filtered.length > 0 && savedRulings.length === 0 && (
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    exportSessionAsPdf(filtered, 'BR-Rechtsprechungs-Übersicht (Gefiltert)', notes)
-                  }
-                  title="Aktuelle Ansicht als PDF drucken/speichern"
-                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700/90 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900"
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">PDF</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    exportSessionAsWord(filtered, 'BR-Rechtsprechungs-Übersicht (Gefiltert)', notes)
-                  }
-                  title="Aktuelle Ansicht als Word-Dokument herunterladen"
-                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700/90 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Word</span>
-                </button>
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Feed */}

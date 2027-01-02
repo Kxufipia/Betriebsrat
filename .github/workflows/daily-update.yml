@@ -2,8 +2,11 @@ name: Tägliches Rechtsprechungs-Update & Deploy
 
 on:
   schedule:
-    # Täglich 05:00 UTC (06:00 MEZ / 07:00 MESZ)
-    - cron: '0 5 * * *'
+    # Off-Peak-Minuten statt :00, damit GitHub Actions Crons nicht unter Spitzenlast droppt:
+    # Täglich 05:17 UTC (06:17 MEZ / 07:17 MESZ)
+    - cron: '17 5 * * *'
+    # Backup + frische BAG-Pressemitteilungen: 12:43 UTC (13:43 MEZ / 14:43 MESZ)
+    - cron: '43 12 * * *'
   workflow_dispatch:
 
 permissions:
